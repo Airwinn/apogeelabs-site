@@ -240,5 +240,104 @@
   "tiktok_title": "What if all 1,350 volcanoes erupted at once?",
   "cover_ms": 1200,
   "uses_ai_images": true
+ },
+ {
+  "file": "wib-country-07.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 36.1,
+  "yt_title": "Do Humans Really Share 50% of Their DNA With Bananas? Fact Tested",
+  "caption": "Sixty percent of genes does not mean sixty percent of your DNA.\nHere is the real genome math.\n#science #biology #whichisbigger",
+  "tiktok_title": "Do you actually share half your DNA with a banana?",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-08.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 33.2,
+  "yt_title": "Does Canada Really Have More Lakes Than the Rest of the World Combined?",
+  "caption": "Satellite maps counted 1.42 million lakes across the planet.\nOne country holds 62 percent of them.\n#canada #geography #whichisbigger",
+  "tiktok_title": "Canada's lakes vs every other country on Earth combined",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-toy-06.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 26.5,
+  "yt_title": "The Leaning Tower of Pisa vs One Passenger Plane's Wingspan",
+  "caption": "Airport gates hide just how wide a double-decker airliner's wings really stretch.\n#aviation #sizecomparison #whichisbigger",
+  "tiktok_title": "Leaning Tower of Pisa vs the largest passenger plane's wingspan?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "wib-toy-08.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 25.9,
+  "yt_title": "Earth's Tallest Ostrich vs One Painted White Highway Dash",
+  "caption": "Driving at highway speed tricks your brain into thinking road dashes are tiny.\n#opticalillusion #everydayfacts #whichisbigger",
+  "tiktok_title": "Peel ONE white highway dash off the road and stand it next to an ostrich!",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-08.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 39.0,
+  "yt_title": "What If Earth's Magnetic Field Vanished Tonight?",
+  "caption": "Auroras over palm trees look magical until the power grids go dark.\nOur thick air buys time, not forever.\n#whatif #space #rippleclock",
+  "tiktok_title": "What if Earth's magnetic shield vanished?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-07.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 37.0,
+  "yt_title": "What If Earth's Magnetic Field Flipped Tonight?",
+  "caption": "Auroras would light up tropical beaches.\nSatellites, grids, and migrating birds would feel it first.\n#space #earthscience #rippleclock",
+  "tiktok_title": "What if north and south poles flipped overnight?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-08.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 36.2,
+  "yt_title": "What If Every Outdoor Light on Earth Turned Off?",
+  "caption": "Over a third of people cannot see the Milky Way from home.\nOne switch brings the night sky back.\n#astronomy #cities #rippleclock",
+  "tiktok_title": "What if every outdoor light shut off at night?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-01.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 33.0,
+  "yt_title": "What If Humans Stopped Blinking Right Now?",
+  "caption": "Your tear film breaks in ten seconds.\nTry getting through this without blinking.\n#humanbody #whatif #rippleclock",
+  "tiktok_title": "What if you could never blink again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-02.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 36.5,
+  "yt_title": "What If Humans Stopped Sweating Forever?",
+  "caption": "Sweating is humanity's built-in radiator.\nWithout it, summer noon turns into a hazard.\n#humanbody #science #rippleclock",
+  "tiktok_title": "What if your body could never sweat again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
  }
 ]
