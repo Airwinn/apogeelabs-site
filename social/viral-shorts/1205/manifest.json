@@ -383,5 +383,16 @@
   "tiktok_title": "Testing the timeline claim: Oxford University vs the Aztec Empire",
   "cover_ms": 1200,
   "uses_ai_images": false
+ },
+ {
+  "file": "wib-toy-12.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 30.1,
+  "yt_title": "Humanity's First Airplane Flight vs the Length of One Jumbo Jet",
+  "caption": "In little more than a century, aviation leaped from 36.5 meters to giant skies.\n#aviation #history #whichisbigger",
+  "tiktok_title": "Humanity's entire first flight vs ONE modern jumbo jet!",
+  "cover_ms": 1200,
+  "uses_ai_images": true
  }
 ]
