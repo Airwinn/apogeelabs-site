@@ -1,5 +1,49 @@
 [
  {
+  "file": "rc-tiny-01.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 37.5,
+  "yt_title": "What If You Stopped Blinking Forever?",
+  "caption": "Ten seconds is all it takes for your eye's shield to break.\nWould you survive a day without blinking?\n#whatif #humanbody #rippleclock",
+  "tiktok_title": "What if you never blinked again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-03.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 41.9,
+  "yt_title": "What If You Could Never Feel Pain Again?",
+  "caption": "No pain sounds like a superpower until your body's alarm goes silent.\nWould you still want it?\n#whatif #humanbody #rippleclock",
+  "tiktok_title": "What if you never felt pain again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "wib-country-03.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 34.1,
+  "yt_title": "Do More Tourists Visit New York City in a Year Than Live in Italy?",
+  "caption": "Sixty five million people visit New York City in a single year.\nHow does your country stack up?\n#travel #geography #whichisbigger",
+  "tiktok_title": "One year of NYC tourists vs whole countries",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-04.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 38.5,
+  "yt_title": "Is the Amazon Rainforest Bigger Than India and the Entire European Union?",
+  "caption": "One rainforest covers 5.5 million square kilometers.\nOnly six countries on Earth are larger.\n#geography #maps #whichisbigger",
+  "tiktok_title": "The Amazon Rainforest vs the size of your country",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
   "file": "wib-country-01.mp4",
   "channel": "WIB",
   "format": "WIB-COUNTRY",
@@ -22,24 +66,24 @@
   "uses_ai_images": false
  },
  {
-  "file": "rc-tiny-01.mp4",
+  "file": "rc-tiny-05.mp4",
   "channel": "RC",
   "format": "RC-TINY",
-  "duration": 37.5,
-  "yt_title": "What If You Stopped Blinking Forever?",
-  "caption": "Ten seconds is all it takes for your eye's shield to break.\nWould you survive a day without blinking?\n#whatif #humanbody #rippleclock",
-  "tiktok_title": "What if you never blinked again?",
+  "duration": 40.8,
+  "yt_title": "What If All Air Conditioning Stopped Working Tomorrow?",
+  "caption": "Modern glass cities and the cloud depend on constant cooling.\nWithin fifteen minutes, the heat takes over.\n#whatif #infrastructure #rippleclock",
+  "tiktok_title": "What if every AC stopped working?",
   "cover_ms": 1200,
   "uses_ai_images": true
  },
  {
-  "file": "rc-tiny-03.mp4",
+  "file": "rc-tiny-06.mp4",
   "channel": "RC",
   "format": "RC-TINY",
-  "duration": 41.9,
-  "yt_title": "What If You Could Never Feel Pain Again?",
-  "caption": "No pain sounds like a superpower until your body's alarm goes silent.\nWould you still want it?\n#whatif #humanbody #rippleclock",
-  "tiktok_title": "What if you never felt pain again?",
+  "duration": 38.8,
+  "yt_title": "What If Clouds Stopped Forming On Earth Forever?",
+  "caption": "A spotless blue sky sounds nice until Earth loses its mirror and its rain.\nHot days, icy nights, and empty rivers.\n#whatif #earthscience #rippleclock",
+  "tiktok_title": "What if clouds vanished forever?",
   "cover_ms": 1200,
   "uses_ai_images": true
  }
