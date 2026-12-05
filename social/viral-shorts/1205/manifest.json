@@ -339,5 +339,49 @@
   "tiktok_title": "What if your body could never sweat again?",
   "cover_ms": 1200,
   "uses_ai_images": true
+ },
+ {
+  "file": "wib-country-09.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 36.6,
+  "yt_title": "Are More Babies Born in One Year Than Live in Your Entire Country?",
+  "caption": "Earth welcomes 132 million babies every single year.\nOnly nine countries on Earth have more people.\n#population #geography #whichisbigger",
+  "tiktok_title": "One year of babies born on Earth vs your country's population",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-10.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 36.0,
+  "yt_title": "Is California's Economy Really Bigger Than Your Entire Country?",
+  "caption": "Thirty nine million residents produce a $4.3 trillion economy.\nDid your country beat California?\n#economics #geography #whichisbigger",
+  "tiktok_title": "One US state's economy vs the biggest countries on Earth",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-11.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 34.5,
+  "yt_title": "Can You Actually See the Great Wall of China From Space? Tested",
+  "caption": "Twenty one thousand kilometers long, yet barely six meters wide.\nEven astronauts in low orbit cannot spot it unaided.\n#space #myths #whichisbigger",
+  "tiktok_title": "Testing the famous myth: Great Wall of China from space",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-12.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 39.1,
+  "yt_title": "Is Oxford University Really Older Than the Aztec Empire? Tested",
+  "caption": "Oxford was hosting classes in 1096, over two centuries before Tenochtitlan.\nAnd Morocco's oldest university beat Oxford too.\n#history #timeline #whichisbigger",
+  "tiktok_title": "Testing the timeline claim: Oxford University vs the Aztec Empire",
+  "cover_ms": 1200,
+  "uses_ai_images": false
  }
 ]
