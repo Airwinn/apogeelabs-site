@@ -86,5 +86,71 @@
   "tiktok_title": "What if clouds vanished forever?",
   "cover_ms": 1200,
   "uses_ai_images": true
+ },
+ {
+  "file": "wib-toy-01.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 24.5,
+  "yt_title": "The Statue of Liberty vs One Single Wind Turbine Blade",
+  "caption": "Even with her huge stone pedestal included, one single blade wins.\n#sizecomparison #scale #whichisbigger",
+  "tiktok_title": "Statue of Liberty (pedestal included) vs ONE wind turbine blade?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "wib-toy-02.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 24.2,
+  "yt_title": "Could a Space Shuttle Fit Inside an Olympic Swimming Pool?",
+  "caption": "Launch footage makes the orbiter look way bigger than it really is.\n#spacefacts #sizecomparison #whichisbigger",
+  "tiktok_title": "Which is longer: a Space Shuttle or an Olympic swimming pool?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "wib-toy-03.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 25.7,
+  "yt_title": "The Great Sphinx vs a Basketball Court Stood on End",
+  "caption": "Desert angles make ancient monuments look twice their real height.\n#ancientegypt #scale #whichisbigger",
+  "tiktok_title": "Tip a basketball court upright next to the Great Sphinx: which wins?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-03.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 35.1,
+  "yt_title": "What If Humans Could See Ultraviolet Light?",
+  "caption": "Flowers hide bullseyes and sunscreen turns jet black.\nYour own eye lens is the only thing hiding it.\n#vision #whatif #rippleclock",
+  "tiktok_title": "What if you could see UV light like a bee?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-04.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 35.2,
+  "yt_title": "What If Every Human Woke Up Without Thumbs?",
+  "caption": "One tiny digit does 40% of your hand's work.\nAlmost every object in your house would break.\n#humanbody #anatomy #rippleclock",
+  "tiktok_title": "What if you woke up tomorrow with no thumbs?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-05.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 34.9,
+  "yt_title": "What If Every Dam on Earth Vanished Tonight?",
+  "caption": "First comes a wall of water.\nThen 15% of global power and farm irrigation vanish.\n#engineering #infrastructure #rippleclock",
+  "tiktok_title": "What if all 60,000 large dams disappeared overnight?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
  }
 ]
