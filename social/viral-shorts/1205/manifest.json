@@ -152,5 +152,93 @@
   "tiktok_title": "What if all 60,000 large dams disappeared overnight?",
   "cover_ms": 1200,
   "uses_ai_images": true
+ },
+ {
+  "file": "wib-country-05.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 36.2,
+  "yt_title": "Does Sudan Really Have More Pyramids Than Egypt? Famous Fact Tested",
+  "caption": "Egypt has the biggest pyramids, not the most.\nOne desert site in Sudan beats all of Egypt.\n#history #geography #whichisbigger",
+  "tiktok_title": "Testing the claim that Sudan has more pyramids than Egypt",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-06.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 35.6,
+  "yt_title": "Is Russia Really Bigger Than Pluto? A Space Probe Changed the Answer",
+  "caption": "Everyone learned Russia had more surface area than Pluto.\nThen a 2015 spacecraft flyby measured Pluto up close.\n#space #geography #whichisbigger",
+  "tiktok_title": "Testing the famous claim that Russia is bigger than Pluto",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-toy-04.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 27.4,
+  "yt_title": "Is a Real T. Rex Actually Taller Than a Giraffe?",
+  "caption": "Dinosaurs walked with horizontal backs, not upright like movie monsters.\n#dinosaurs #animals #whichisbigger",
+  "tiktok_title": "Standing side by side: a real T. rex or an adult giraffe?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "wib-toy-05.mp4",
+  "channel": "WIB",
+  "format": "WIB-TOY",
+  "duration": 28.3,
+  "yt_title": "Big Ben vs the International Space Station Stood on End",
+  "caption": "Floating alone in black space makes our orbiting lab look tiny.\n#space #scale #whichisbigger",
+  "tiktok_title": "Stand the International Space Station next to Big Ben: which is taller?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-02.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 39.8,
+  "yt_title": "What If Your Body Stopped Sweating Overnight?",
+  "caption": "Your skin has around three million hidden cooling vents.\nHow long would you last on a summer afternoon?\n#whatif #humanbody #rippleclock",
+  "tiktok_title": "What if you could never sweat again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-04.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 37.0,
+  "yt_title": "What If Humans Were Cold-Blooded Like Lizards?",
+  "caption": "You would barely buy groceries, but mornings would belong to the sun.\nCould you survive a cold winter?\n#whatif #biology #rippleclock",
+  "tiktok_title": "What if humans were cold-blooded?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-07.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 40.9,
+  "yt_title": "What If Earth's Tectonic Plates Stopped Moving?",
+  "caption": "No earthquakes sounds peaceful until Earth's carbon cycle shuts down.\nWithout moving plates, even Everest flattens.\n#whatif #geology #rippleclock",
+  "tiktok_title": "What if tectonic plates stopped?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-06.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 37.2,
+  "yt_title": "What If Every Volcano on Earth Erupted at Once?",
+  "caption": "Planes ground in hours.\nThen a global volcanic winter dims the sun for years.\n#volcano #earthscience #rippleclock",
+  "tiktok_title": "What if all 1,350 volcanoes erupted at once?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
  }
 ]
