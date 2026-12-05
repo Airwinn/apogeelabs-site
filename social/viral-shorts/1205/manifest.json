@@ -482,5 +482,49 @@
   "tiktok_title": "What if every human hibernated through winter?",
   "cover_ms": 1200,
   "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-11.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 44.5,
+  "yt_title": "What If Every Elevator on Earth Stopped Working Forever?",
+  "caption": "Before the safety elevator in 1853, the top floor was the cheapest room.\nWithout elevators, skylines flip upside down.\n#whatif #cities #rippleclock",
+  "tiktok_title": "What if all 21 million elevators stopped forever?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-12.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 45.1,
+  "yt_title": "What If Earth's Ozone Layer Vanished Overnight?",
+  "caption": "High in the sky sits a thin shield stopping ultraviolet fire.\nWithout it, five minutes outside burns bare skin.\n#whatif #earthscience #rippleclock",
+  "tiktok_title": "What if the ozone layer disappeared this morning?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-11.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 39.7,
+  "yt_title": "What If Every Bridge on Earth Vanished Tonight?",
+  "caption": "Over 620,000 bridges vanish in the United States alone.\nSuddenly every river becomes a wall again.\n#infrastructure #cities #rippleclock",
+  "tiktok_title": "What if every bridge in the world disappeared tonight?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-fast-12.mp4",
+  "channel": "RC",
+  "format": "RC-FAST",
+  "duration": 39.5,
+  "yt_title": "What If All Concrete on Earth Vanished Overnight?",
+  "caption": "We pour 30 billion tons of concrete every year.\nAlmost everything under your feet depends on it.\n#engineering #cities #rippleclock",
+  "tiktok_title": "What if every drop of concrete disappeared tonight?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
  }
 ]
