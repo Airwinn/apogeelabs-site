@@ -1,0 +1,46 @@
+[
+ {
+  "file": "wib-country-01.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 33.4,
+  "yt_title": "Have More People Bought Minecraft Than Live in Your Country?",
+  "caption": "One video game outnumbers almost every nation on Earth.\nDid your country beat 350 million?\n#geography #gaming #whichisbigger",
+  "tiktok_title": "Minecraft copies sold vs your country's entire population",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "wib-country-02.mp4",
+  "channel": "WIB",
+  "format": "WIB-COUNTRY",
+  "duration": 33.2,
+  "yt_title": "WhatsApp Users vs Your Country: Bigger Than India and China Combined?",
+  "caption": "Three billion monthly users on a single chat app.\nEven India and China together fall short.\n#countries #population #whichisbigger",
+  "tiktok_title": "One messaging app vs the biggest countries on Earth",
+  "cover_ms": 1200,
+  "uses_ai_images": false
+ },
+ {
+  "file": "rc-tiny-01.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 37.5,
+  "yt_title": "What If You Stopped Blinking Forever?",
+  "caption": "Ten seconds is all it takes for your eye's shield to break.\nWould you survive a day without blinking?\n#whatif #humanbody #rippleclock",
+  "tiktok_title": "What if you never blinked again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ },
+ {
+  "file": "rc-tiny-03.mp4",
+  "channel": "RC",
+  "format": "RC-TINY",
+  "duration": 41.9,
+  "yt_title": "What If You Could Never Feel Pain Again?",
+  "caption": "No pain sounds like a superpower until your body's alarm goes silent.\nWould you still want it?\n#whatif #humanbody #rippleclock",
+  "tiktok_title": "What if you never felt pain again?",
+  "cover_ms": 1200,
+  "uses_ai_images": true
+ }
+]
