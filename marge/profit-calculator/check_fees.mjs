@@ -3,6 +3,8 @@
 // plus ad-rate and StockX-level cases, plus a scan of index.html for banned words.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { feeCents, adFeeCents, STOCKX_LEVELS } = require("./fees.js");
 let pass = 0, fail = 0;
@@ -40,6 +42,17 @@ eq("ad rate clamp", adFeeCents("ebay", 4000, 0, 500), 4000);
 eq("ad NaN", adFeeCents("ebay", 4000, 0, NaN), 0);
 // page text
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+// default example: $45 eBay clothing flip, $12 cost, $6 label, $0.50 supplies
+eq("default fee", feeCents("ebay", 4500), 652);
+eq("default profit", 4500 - 652 - 1200 - 600 - 50, 1998);
+eq("whatnot item+ship", feeCents("whatnot", 5000, null, 1000), 575 + 29);
+for (const t of ["$6.52 platform fee", "$25.02", "$19.98", "44% margin", "167% ROI", "8% commission", "Verified Marketplace", "$7,500", "2.35%", "15.3%", "vinyl", "ct=marge_us_calc", "utm_campaign%3Dmarge_us_calc", "does not import orders"])
+  eq("text has " + t, html.includes(t), true);
+for (const u of ["https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822", "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164", "https://support.poshmark.com/s/article/297755057", "https://www.mercari.com/us/help_center/article/169/", "https://depophelp.zendesk.com/hc/en-us/articles/360001791127-Seller-fees-and-charges", "https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers", "https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees", "https://www.facebook.com/legal/merchant_policies"])
+  eq("source " + u, html.includes('href="' + u + '"'), true);
+eq("no stale dates", /December [0-9], 2026|checked December/.test(html), false);
+eq("no stale whatnot", /Whatnot \(standard\)|Whatnot standard/.test(html), false);
+eq("static fallback fresh", spawnSync("node", [fileURLToPath(new URL("./build_static.mjs", import.meta.url)), "--check"]).status, 0);
 const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
 for (const w of [/free/i, /trial/i, /gratuit/i, /flipfolio/i])
   eq("banned " + w, w.test(visible), false);

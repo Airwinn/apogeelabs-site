@@ -78,7 +78,7 @@ const MARGE_FEES = {
     levels: STOCKX_LEVELS,
   },
   whatnot: {
-    label: "Whatnot (standard)",
+    label: "Whatnot (entry tier)",
     pct: 10.9,
     shipPct: 2.9,
     flat: 0.3,
