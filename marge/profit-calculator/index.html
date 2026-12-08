@@ -37,6 +37,7 @@
       </svg>
       <span>Apogee Labs</span>
     </a>
+    <a href="../../#marge">Marge</a>
     <a href="../../#ribh">Ribh</a>
     <a href="../../#notch">Notch</a>
     <a href="../../#kept">Kept</a>
@@ -60,11 +61,20 @@
             <option value="poshmark">Poshmark (20%; under $15: $2.95 flat)</option>
             <option value="mercari">Mercari (10%)</option>
             <option value="depop">Depop US (3.3% + $0.45)</option>
-            <option value="stockx">StockX Level 1 (12%, $5.00 min)</option>
+            <option value="stockx">StockX (3% + level rate, $5.00 min)</option>
             <option value="whatnot">Whatnot standard (10.9% + $0.30)</option>
             <option value="facebook">Facebook Marketplace shipped (10%, $0.80 min)</option>
             <option value="facebook_local">Facebook Marketplace local pickup (no fee)</option>
             <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label id="stockx-level-wrap" hidden style="display:none">StockX seller level
+          <select name="stockxLevel">
+            <option value="1" selected>Level 1 (9% + 3% = 12%)</option>
+            <option value="2">Level 2 (8.5% + 3% = 11.5%)</option>
+            <option value="3">Level 3 (8% + 3% = 11%)</option>
+            <option value="4">Level 4 (7.5% + 3% = 10.5%)</option>
+            <option value="5">Level 5 (7% + 3% = 10%)</option>
           </select>
         </label>
         <div class="row" id="custom-row" hidden style="display:none">
@@ -79,6 +89,10 @@
           <label>Shipping the buyer pays ($)<input name="buyerShip" type="text" inputmode="decimal" value="0" aria-describedby="buyer-ship-hint"></label>
           <p class="meta" id="buyer-ship-hint" style="margin:6px 0 0">What the buyer pays you for shipping. The fee is charged on it too.</p>
         </div>
+        <div id="ad-wrap">
+          <label>Promoted listing ad rate (%)<input name="adRate" type="text" inputmode="decimal" value="0" aria-describedby="ad-hint"></label>
+          <p class="meta" id="ad-hint" style="margin:6px 0 0">eBay Promoted Listings only. Charged on item price plus buyer shipping for sales that come through the ad. Leave at 0 if you do not promote.</p>
+        </div>
         <p class="meta" id="platform-ship-hint" hidden style="display:none;margin:0"></p>
         <div class="row">
           <label>Item cost ($)<input name="cost" type="text" inputmode="decimal" value="12"></label>
@@ -87,11 +101,14 @@
         <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0.50"></label>
         <dl aria-live="polite">
           <div><dt>Platform fee</dt><dd id="o-fee">$5.84</dd></div>
+          <div id="o-ad-row" hidden style="display:none"><dt>Promoted listing ad fee</dt><dd id="o-ad">$0.00</dd></div>
           <div><dt>Total costs</dt><dd id="o-costs">$18.34</dd></div>
           <div><dt>Profit</dt><dd id="o-profit">$21.66</dd></div>
           <div><dt>Margin (profit &divide; what the buyer paid)</dt><dd id="o-margin">54%</dd></div>
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">181%</dd></div>
         </dl>
+        <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$40.00 sale &times; 13.6% + $0.40 = $5.84 platform fee. Profit = $40.00 &minus; $5.84 &minus; $12.00 item cost &minus; $0.50 supplies = $21.66.</span></p>
+        <p class="meta" style="margin:0">Fee rules last checked 8 Dec 2026. Sales tax is not included: US marketplaces collect and remit it, and this calculator does not add it to the price (on eBay the fee is also charged on the tax, so the real eBay fee is a little higher).</p>
       </form>
       <noscript><p class="meta">This calculator needs JavaScript. You can run the same math by hand using the formula and fee table below.</p></noscript>
 
@@ -119,7 +136,7 @@
       </div>
 
       <h2 id="fees">Platform fees and worked examples</h2>
-      <p class="meta">Rates checked December 6, 2026 on each platform's seller-fee page. Examples show the platform fee on a single order before item cost, shipping label you pay and supplies (except StockX, which deducts shipping from your payout).</p>
+      <p class="meta">Fee rules last checked 8 December 2026 on each platform's seller-fee page. Examples show the platform fee on a single order before item cost, shipping label you pay and supplies (except StockX, which deducts shipping from your payout).</p>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Reseller platform fees and worked examples">
         <table>
           <thead><tr><th>Platform</th><th>Fee rule</th><th>Worked example</th></tr></thead>
@@ -129,7 +146,7 @@
           <tr><td><strong>Poshmark</strong></td><td>20% (under $15.00: flat $2.95)</td><td>$40.00 sale: $8.00 fee ($32.00 left). $14.00 sale: $2.95 fee ($11.05 left).</td></tr>
           <tr><td><strong>Mercari</strong></td><td>10%</td><td>$40.00 sale: $4.00 fee ($36.00 left).</td></tr>
           <tr><td><strong>Depop (US)</strong></td><td>3.3% + $0.45 (payment processing; no selling fee)</td><td>$40.00 sale: $1.77 fee ($38.23 left).</td></tr>
-          <tr><td><strong>StockX (Level 1)</strong></td><td>12%, $5.00 minimum (plus seller shipping deducted from payout)</td><td>$100.00 sale: $12.00 fee and about $5.00 shipping deducted ($83.00 left).</td></tr>
+          <tr><td><strong>StockX</strong></td><td>3% payment processing + transaction fee by seller level: Level 1 9% (12% total), Level 2 8.5% (11.5%), Level 3 8% (11%), Level 4 7.5% (10.5%), Level 5 7% (10%); $5.00 minimum (plus seller shipping deducted from payout)</td><td>$100.00 sale at Level 1: $12.00 fee and about $5.00 shipping deducted ($83.00 left). At Level 5: $10.00 fee ($85.00 left).</td></tr>
           <tr><td><strong>Whatnot (standard)</strong></td><td>10.9% + $0.30</td><td>$50.00 sale: $5.75 fee ($44.25 left).</td></tr>
           <tr><td><strong>Facebook Marketplace (shipped)</strong></td><td>10%, $0.80 minimum</td><td>$40.00 sale: $4.00 fee ($36.00 left). $5.00 sale: $0.80 fee ($4.20 left).</td></tr>
           <tr><td><strong>Facebook Marketplace (local pickup)</strong></td><td>0% (no fee)</td><td>$40.00 sale: $0.00 fee ($40.00 left).</td></tr>
@@ -142,8 +159,8 @@
       <ul>
         <li><strong>Sales tax handling differs per platform.</strong> Some marketplaces calculate percentage fees on the buyer's total, including sales tax and shipping. On eBay the fee is also charged on the sales tax the buyer pays. Others apply fees to the item price alone.</li>
         <li><strong>Category exceptions.</strong> Rates can differ by category, such as eBay trading cards or other specialty categories. eBay books, movies and music pay 15.3%.</li>
-        <li><strong>Seller levels.</strong> Higher seller tiers, store subscriptions and Top Rated discounts can lower your actual percentage.</li>
-        <li><strong>Promoted listings.</strong> Optional ad fees, boosts and shipping discounts you offer come out of your profit on top of the base fee.</li>
+        <li><strong>Seller levels.</strong> The calculator covers StockX Levels 1 to 5. Store subscriptions and Top Rated discounts on other platforms can lower your actual percentage.</li>
+        <li><strong>Promoted listings.</strong> The ad rate field covers eBay Promoted Listings only. Boosts on other platforms and shipping discounts you offer come out of your profit on top of the base fee.</li>
         <li><strong>Texas seller fee tax.</strong> Some platforms collect Texas state sales tax on seller fees for sellers in Texas.</li>
       </ul>
       <p>Every rate above is an estimate. Check your platform's fee schedule before you list or accept an offer.</p>
@@ -165,26 +182,31 @@
 
       <div class="answer">
         <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory, ROI per item and a year view for tax time.</p>
+        <div style="display:flex;gap:10px;margin:16px 0 0">
+          <img src="img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="img/marge-inventory.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge inventory list with days held and cost for each item" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+        </div>
         <div class="cta">
           <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_calc">Download on the App Store</a>
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_calc">Get it on Google Play</a>
         </div>
-        <p class="meta" style="margin-top:14px">Try it now on the App Store and Google Play</p>
+        <p class="meta" style="margin-top:14px">Try it now on the App Store and Google Play. Pro plan inside the app.</p>
       </div>
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked December 6, 2026</li>
+        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked December 8, 2026</li>
         <li>Poshmark Support: <a href="https://support.poshmark.com/" rel="nofollow noopener">https://support.poshmark.com/</a>, checked December 6, 2026</li>
         <li>Mercari Help Center: <a href="https://www.mercari.com/us/help_center/" rel="nofollow noopener">https://www.mercari.com/us/help_center/</a>, checked December 6, 2026</li>
         <li>Depop Help Centre: <a href="https://depophelp.zendesk.com/" rel="nofollow noopener">https://depophelp.zendesk.com/</a>, checked December 6, 2026</li>
-        <li>StockX, What are StockX's fees for sellers?: <a href="https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers</a>, checked December 6, 2026</li>
+        <li>StockX, What are StockX's fees for sellers?: <a href="https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers</a>, checked December 8, 2026 (3% processing; transaction fee Level 1 9%, Level 2 8.5%, Level 3 8%, Level 4 7.5%, Level 5 7%; $5.00 minimum)</li>
         <li>StockX, How much does shipping cost for sellers?: <a href="https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers</a>, checked December 6, 2026</li>
         <li>Whatnot Help Center: <a href="https://help.whatnot.com/" rel="nofollow noopener">https://help.whatnot.com/</a>, checked December 6, 2026</li>
         <li>Facebook Help Center: <a href="https://www.facebook.com/help" rel="nofollow noopener">https://www.facebook.com/help</a>, checked December 6, 2026</li>
         <li>IRS, Understanding your Form 1099-K: <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/understanding-your-form-1099-k</a>, checked December 6, 2026</li>
       </ul>
-      <p class="meta">Updated December 6, 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Informational only; not tax or accounting advice.</p>
+      <p class="meta">Updated December 8, 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Informational only; not tax or accounting advice.</p>
 <script src="fees.js"></script>
 <script>
 (function () {
@@ -198,6 +220,12 @@
   var compareBody = document.getElementById("compare-body");
   var PRESETS = Object.keys(MARGE_FEES).filter(function (k) { return k !== "custom"; });
   var stockxAutoShip = false;
+  var stockxLevelWrap = document.getElementById("stockx-level-wrap");
+  var adWrap = document.getElementById("ad-wrap");
+  var adRow = document.getElementById("o-ad-row");
+  function opts() { return { stockxLevel: f.elements.stockxLevel.value }; }
+  function setShown(el, on) { el.hidden = !on; el.style.display = on ? "" : "none"; }
+  function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
   function num(name) {
     var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
@@ -217,14 +245,14 @@
     if (!compareBody) return;
     var rows = PRESETS.map(function (key) {
       var rule = MARGE_FEES[key];
-      var fee = feeCents(key, saleCents);
+      var fee = feeCents(key, saleCents, null, 0, opts());
       var feeText = usd(fee);
       var profit = saleCents - fee; // "left after fees": the costs and shipping stay in the result above
       if (key === "stockx") {
         feeText = usd(fee) + " + $5.00 shipping";
         profit -= 500;
       }
-      return { key: key, label: rule.label, feeText: feeText, profit: profit };
+      return { key: key, label: platformLabel(key, opts()), feeText: feeText, profit: profit };
     });
     rows.sort(function (a, b) { return b.profit - a.profit; });
     compareBody.textContent = "";
@@ -289,11 +317,18 @@
     var costCents = Math.round(num("cost") * 100);
     var effectiveShipCents = showShipLabel ? Math.round(num("ship") * 100) : 0;
     var suppliesCents = Math.round(num("supplies") * 100);
-    var fee = feeCents(platform, saleCents, {
+    var parts = feeParts(platform, saleCents, {
       pct: num("customPct"),
       flat: num("customFlat")
-    }, effectiveBuyerShipCents);
-    var totalCostsCents = costCents + effectiveShipCents + suppliesCents + fee;
+    }, effectiveBuyerShipCents, opts());
+    var fee = parts.fee;
+    var hasAd = Boolean(rule.adBase);
+    setShown(adWrap, hasAd);
+    setShown(adRow, hasAd);
+    setShown(stockxLevelWrap, platform === "stockx");
+    var adCents = hasAd ? adFeeCents(platform, saleCents, effectiveBuyerShipCents, num("adRate")) : 0;
+    document.getElementById("o-ad").textContent = usd(adCents);
+    var totalCostsCents = costCents + effectiveShipCents + suppliesCents + fee + adCents;
     var buyerPaidCents = saleCents + effectiveBuyerShipCents;
     var profitCents = buyerPaidCents - totalCostsCents;
 
@@ -302,6 +337,20 @@
     document.getElementById("o-profit").textContent = usd(profitCents);
     document.getElementById("o-margin").textContent = buyerPaidCents > 0 ? pct(profitCents / buyerPaidCents) : "n/a";
     document.getElementById("o-roi").textContent = costCents > 0 ? pct(profitCents / costCents) : "\u2014";
+
+    var how;
+    if (saleCents <= 0) how = "Enter a sale price to see the working.";
+    else {
+      var item = usd(saleCents);
+      var calc = parts.shipPct !== null
+        ? item + " \u00d7 " + trimNum(parts.pct) + "% + " + usd(parts.ship) + " shipping \u00d7 " + trimNum(parts.shipPct) + "%"
+        : usd(parts.baseCents) + " \u00d7 " + trimNum(parts.pct) + "%";
+      if (parts.flat) calc += " + " + usd(Math.round(parts.flat * 100));
+      how = item + " sale: " + calc + " = " + usd(fee) + " platform fee" + (parts.minApplied ? " (the " + usd(Math.round(parts.minFee * 100)) + " minimum applies)" : "") + ".";
+      if (adCents) how += " Ad fee " + usd(adCents) + ".";
+      how += " Profit = " + usd(buyerPaidCents) + " \u2212 " + usd(fee) + " fee" + (adCents ? " \u2212 " + usd(adCents) + " ad" : "") + " \u2212 " + usd(costCents) + " item cost" + (effectiveShipCents ? " \u2212 " + usd(effectiveShipCents) + " label" : "") + " \u2212 " + usd(suppliesCents) + " supplies = " + usd(profitCents) + ".";
+    }
+    document.getElementById("o-working-text").textContent = how;
 
     renderCompare(platform, saleCents, costCents, suppliesCents);
   }
