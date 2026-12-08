@@ -99,7 +99,7 @@ function build() {
       head: ["Sale price", "Seller Level", "Total fee", "$5.00 minimum?", "Left after fee and shipping"],
       rows: rows.map(({ e, p }) => ({ e, cells: [usd(e.sale), `Level ${e.level} (${trim(p.pct)}%)`, usd(p.fee), p.minApplied ? "Yes, minimum applies" : "No", usd(e.sale - p.fee - 500)] })),
       gotchas: [
-        `<strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays ${usd(L(9000, 1).fee)} and Level 3 pays ${usd(L(9000, 3).fee)}, both above ${usd(500)}. The minimum only matters on cheap items: a ${usd(4000)} sale pays ${usd(L(4000, 1).fee)} at Level 1 and ${usd(L(4000, 3).fee)} at Level 3 by percentage, so both are lifted to ${usd(feeParts("stockx", 4000, null, 0, { stockxLevel: 1 }).fee)}.`,
+        `<strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays ${usd(L(9000, 1).fee)} and Level 3 pays ${usd(L(9000, 3).fee)}, both above ${usd(500)}. The minimum only matters on cheap items: a ${usd(4000)} sale works out to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the ${usd(500)} minimum on both: ${usd(L(4000, 1).fee)} and ${usd(L(4000, 3).fee)}.`,
         `<strong>Your Level is worth real money.</strong> On the ${usd(32000)} sale, Level 3 keeps ${usd(L(32000, 1).fee - L(32000, 3).fee)} more than Level 1. Level 5 pays ${usd(fee("stockx", 32000, 0, 5).fee)} on the same sale.`,
         `<strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.`,
         `<strong>Verified Marketplace only.</strong> These are the Verified Marketplace rates. Sales tax is not included.`,
