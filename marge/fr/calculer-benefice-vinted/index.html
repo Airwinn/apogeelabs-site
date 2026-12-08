@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculer son bénéfice sur Vinted : formule et exemple</title>
+<meta name="description" content="Prix d&#x27;achat, port, emballage, frais et cotisations : la formule du bénéfice net sur Vinted et Leboncoin, avec un exemple chiffré et un calculateur.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/fr/calculer-benefice-vinted/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/fr/calculer-benefice-vinted/">
+<meta property="og:title" content="Calculer son bénéfice sur Vinted : formule et exemple">
+<meta property="og:description" content="Prix d&#x27;achat, port, emballage, frais et cotisations : la formule du bénéfice net sur Vinted et Leboncoin, avec un exemple chiffré et un calculateur.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculer son bénéfice sur Vinted : formule et exemple">
+<meta name="twitter:description" content="Prix d&#x27;achat, port, emballage, frais et cotisations : la formule du bénéfice net sur Vinted et Leboncoin, avec un exemple chiffré et un calculateur.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../../#ribh">Ribh</a>
+    <a href="../../../#notch">Notch</a>
+    <a href="../../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/fr/">Marge</a> &rsaquo; Bénéfice Vinted</p>
+      <h1>Calculer son bénéfice sur Vinted : formule et exemple</h1>
+      <p class="lead">Combien vous reste-t-il vraiment après une vente ? La formule, un exemple chiffré et un calculateur, pour les particuliers et les micro-entrepreneurs.</p>
+
+      <div class="answer">
+        <p><strong>La formule.</strong> Bénéfice net = prix de vente − prix d'achat − port à votre charge − emballage − frais de plateforme − cotisations.</p>
+        <p>Exemple : vendu 25 €, acheté 8 €, 0,40 € d'emballage, port payé par l'acheteur. Particulier : 16,60 € de bénéfice. Micro-entrepreneur : environ 13,5 €, après 3,08 € de cotisations.</p>
+      </div>
+
+      <h2 id="calculateur">Calculateur</h2>
+      <form class="calc" id="calc" onsubmit="return false">
+        <div class="row">
+          <label>Prix de vente (€)<input name="sale" type="text" inputmode="decimal" value="25"></label>
+          <label>Prix d'achat (€)<input name="buy" type="text" inputmode="decimal" value="8"></label>
+        </div>
+        <div class="row">
+          <label>Port à votre charge (€)<input name="ship" type="text" inputmode="decimal" value="0"></label>
+          <label>Emballage (€)<input name="pack" type="text" inputmode="decimal" value="0,40"></label>
+        </div>
+        <div class="row">
+          <label>Frais de plateforme côté vendeur (€)<input name="fee" type="text" inputmode="decimal" value="0"></label>
+          <label>Cotisations sur le chiffre d'affaires
+            <select name="rate">
+              <option value="0">Particulier : 0 %</option>
+              <option value="12.3">Micro-entrepreneur, vente de marchandises : 12,3 %</option>
+            </select>
+          </label>
+        </div>
+        <dl aria-live="polite">
+          <div><dt>Cotisations</dt><dd id="o-contrib">0,00 €</dd></div>
+          <div><dt>Bénéfice net</dt><dd id="o-net">16,60 €</dd></div>
+          <div><dt>Marge (bénéfice ÷ prix de vente)</dt><dd id="o-margin">66 %</dd></div>
+          <div><dt>Rentabilité (bénéfice ÷ sommes dépensées)</dt><dd id="o-roi">198 %</dd></div>
+        </dl>
+      </form>
+      <noscript><p class="meta">Le calculateur demande JavaScript. La formule ci-dessus suffit pour le faire à la main.</p></noscript>
+
+      <h2 id="exemple">L'exemple pas à pas</h2>
+      <ol>
+        <li>Prix de vente : 25 €.</li>
+        <li>Moins le prix d'achat : 25 − 8 = 17 €.</li>
+        <li>Moins l'emballage : 17 − 0,40 = 16,60 €. Le port est payé par l'acheteur, les frais Vinted aussi : rien à retirer.</li>
+        <li>Particulier : le bénéfice est de 16,60 €.</li>
+        <li>Micro-entrepreneur : cotisations de 12,3 % × 25 € = 3,075 €, soit environ 3,08 €. Bénéfice : environ 13,5 €.</li>
+      </ol>
+      <p class="meta">Les cotisations se calculent sur le chiffre d'affaires, pas sur le bénéfice : c'est pourquoi elles pèsent plus sur les petites marges.</p>
+
+      <h2 id="frais">Qui paie quoi sur Vinted</h2>
+      <p>La page des tarifs de Vinted (relevée le 30 novembre 2026) indique que les frais Vinted sont à la charge de l'acheteur, généralement 5 % + 0,70 €, ajoutés au paiement. Pour le vendeur, elle ne liste que des options : Boost et Vitrine, dont le coût s'affiche au paiement. Sur d'autres plateformes, les frais changent : consultez leurs conditions.</p>
+
+      <h2 id="cotisations">Cotisations de micro-entrepreneur</h2>
+      <p>Pour la vente de marchandises, service-public.gouv.fr donne un taux de cotisations sociales de 12,3 % du chiffre d'affaires, et 13,3 % au total avec l'option du versement libératoire de l'impôt sur le revenu (page vérifiée le 1er janvier 2026, relevée le 30 novembre 2026). Selon votre situation, d'autres règles peuvent s'appliquer. Ceci n'est pas un conseil fiscal.</p>
+
+      <h2 id="faq">Questions fréquentes</h2>
+      <h3>Qui paie les frais Vinted : le vendeur ou l'acheteur ?</h3>
+      <p>Sur la page des tarifs de Vinted, les frais Vinted sont payés par l'acheteur au paiement (généralement 5 % + 0,70 € à la date du relevé). Côté vendeur, la page ne liste que des options payantes : Boost et Vitrine. Si vous prenez le port à votre charge, il se déduit de votre bénéfice.</p>
+      <h3>Dois-je payer des cotisations sur mes ventes ?</h3>
+      <p>Cela dépend de votre situation. Vinted indique que la vente d'objets personnels n'est généralement pas imposable. Si vous revendez de façon habituelle sous le régime de la micro-entreprise, service-public.gouv.fr indique pour la vente de marchandises des cotisations sociales de 12,3 % du chiffre d'affaires (page vérifiée le 1er janvier 2026). Ce n'est pas un conseil fiscal : renseignez-vous sur votre cas.</p>
+      <h3>Quelle différence entre marge et rentabilité ?</h3>
+      <p>La marge nette est le bénéfice divisé par le prix de vente. La rentabilité (ou retour sur mise) est le bénéfice divisé par ce que vous avez dépensé : achat, emballage, port et frais. Sur notre exemple, 16,60 € de bénéfice pour 25 € vendus donnent une marge de 66 %, et 198 % de rentabilité sur 8,40 € dépensés.</p>
+      <h3>Comment compter le port ?</h3>
+      <p>Si l'acheteur paie le port, il ne compte pas. Si vous l'absorbez (livraison offerte, remise), mettez-le dans le champ « Port à votre charge » : c'est un coût comme un autre.</p>
+      <h3>Marge fait-elle ce calcul à ma place ?</h3>
+      <p>Oui : Marge reprend cette formule pour chaque article, avec des frais préréglés pour Vinted, Leboncoin et eBay, et affiche le bénéfice net, la marge et la rentabilité. Vous pouvez aussi garder votre tableur : la formule est la même.</p>
+
+      <div class="cta">
+  <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_fr_calcul">Télécharger sur l'App Store</a>
+  <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_fr_calcul">Disponible sur Google Play</a>
+</div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>Vinted, page des tarifs : <a href="https://www.vinted.fr/pricelist" rel="nofollow noopener">https://www.vinted.fr/pricelist</a>, relevé le 30 novembre 2026</li>
+        <li>Vinted, page DAC7 : <a href="https://www.vinted.fr/dac7" rel="nofollow noopener">https://www.vinted.fr/dac7</a>, relevé le 30 novembre 2026</li>
+        <li>Service-public.gouv.fr, cotisations de la micro-entreprise : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="nofollow noopener">https://entreprendre.service-public.gouv.fr/vosdroits/F36232</a>, relevé le 30 novembre 2026</li>
+      </ul>
+      <p class="meta">Mis à jour le 30 novembre 2026. Apogee Labs n'est pas affilié à Vinted. Contenu informatif, sans valeur de conseil fiscal ou comptable.</p>
+<script>
+(function () {
+  var f = document.getElementById("calc");
+  if (!f) return;
+  function num(id) {
+    var v = parseFloat(String(f.elements[id].value).replace(",", "."));
+    return isFinite(v) ? v : 0;
+  }
+  function eur(x) { return x.toLocaleString("fr-FR", { style: "currency", currency: "EUR" }); }
+  function pct(x) { return isFinite(x) ? Math.round(x * 100) + "\u00a0%" : "n/a"; }
+  function run() {
+    var sale = num("sale"), buy = num("buy"), ship = num("ship"), pack = num("pack"), fee = num("fee"), rate = num("rate");
+    var contrib = sale * rate / 100;
+    var spent = buy + ship + pack + fee;
+    var net = sale - spent - contrib;
+    document.getElementById("o-contrib").textContent = eur(contrib);
+    document.getElementById("o-net").textContent = eur(net);
+    document.getElementById("o-margin").textContent = sale > 0 ? pct(net / sale) : "n/a";
+    document.getElementById("o-roi").textContent = spent > 0 ? pct(net / spent) : "n/a";
+  }
+  f.addEventListener("input", run);
+  run();
+})();
+</script>
+      <p class="fine"><a href="/marge/fr/">Marge en français</a> &middot; <a href="/marge/privacy.html">Confidentialité</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qui paie les frais Vinted : le vendeur ou l'acheteur ?","acceptedAnswer":{"@type":"Answer","text":"Sur la page des tarifs de Vinted, les frais Vinted sont payés par l'acheteur au paiement (généralement 5 % + 0,70 € à la date du relevé). Côté vendeur, la page ne liste que des options payantes : Boost et Vitrine. Si vous prenez le port à votre charge, il se déduit de votre bénéfice."}},{"@type":"Question","name":"Dois-je payer des cotisations sur mes ventes ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend de votre situation. Vinted indique que la vente d'objets personnels n'est généralement pas imposable. Si vous revendez de façon habituelle sous le régime de la micro-entreprise, service-public.gouv.fr indique pour la vente de marchandises des cotisations sociales de 12,3 % du chiffre d'affaires (page vérifiée le 1er janvier 2026). Ce n'est pas un conseil fiscal : renseignez-vous sur votre cas."}},{"@type":"Question","name":"Quelle différence entre marge et rentabilité ?","acceptedAnswer":{"@type":"Answer","text":"La marge nette est le bénéfice divisé par le prix de vente. La rentabilité (ou retour sur mise) est le bénéfice divisé par ce que vous avez dépensé : achat, emballage, port et frais. Sur notre exemple, 16,60 € de bénéfice pour 25 € vendus donnent une marge de 66 %, et 198 % de rentabilité sur 8,40 € dépensés."}},{"@type":"Question","name":"Comment compter le port ?","acceptedAnswer":{"@type":"Answer","text":"Si l'acheteur paie le port, il ne compte pas. Si vous l'absorbez (livraison offerte, remise), mettez-le dans le champ « Port à votre charge » : c'est un coût comme un autre."}},{"@type":"Question","name":"Marge fait-elle ce calcul à ma place ?","acceptedAnswer":{"@type":"Answer","text":"Oui : Marge reprend cette formule pour chaque article, avec des frais préréglés pour Vinted, Leboncoin et eBay, et affiche le bénéfice net, la marge et la rentabilité. Vous pouvez aussi garder votre tableur : la formule est la même."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/fr/"},{"@type":"ListItem","position":3,"name":"Bénéfice Vinted","item":"https://apogeelabs.org/marge/fr/calculer-benefice-vinted/"}]}</script>
+
+<script src="../../../assets/js/site.js" defer></script>
+</body>
+</html>
