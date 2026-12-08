@@ -52,7 +52,7 @@ const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 eq("default fee", feeCents("ebay", 4500), 652);
 eq("default profit", 4500 - 652 - 1200 - 600 - 50, 1998);
 eq("whatnot item+ship", feeCents("whatnot", 5000, null, 1000), 575 + 29);
-for (const t of ["$6.52 platform fee", "$25.02", "$19.98", "44% margin", "167% ROI", "8% commission", "Verified Marketplace", "$7,500", "2.35%", "15.3%", "vinyl", "ct=marge_us_calc", "utm_campaign%3Dmarge_us_calc", "does not import orders"])
+for (const t of ["$6.52 platform fee", "$25.02", "$19.98", "44% margin", "167% ROI", "8% commission", "Verified Marketplace", "$7,500", "2.35%", "15.3%", "vinyl", "ct=marge_us_calc", "utm_campaign%3Dmarge_us_calc", "does not connect to your eBay"])
   eq("text has " + t, html.includes(t), true);
 for (const u of ["https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822", "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164", "https://support.poshmark.com/s/article/297755057", "https://www.mercari.com/us/help_center/article/169/", "https://depophelp.zendesk.com/hc/en-us/articles/360001791127-Seller-fees-and-charges", "https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers", "https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees", "https://www.facebook.com/legal/merchant_policies"])
   eq("source " + u, html.includes('href="' + u + '"'), true);
