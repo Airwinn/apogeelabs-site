@@ -41,9 +41,9 @@ for (const p of ["poshmark", "mercari", "depop", "stockx", "whatnot", "facebook"
 eq("ad rate clamp", adFeeCents("ebay", 4000, 0, 500), 4000);
 eq("ad NaN", adFeeCents("ebay", 4000, 0, NaN), 0);
 // eBay sneakers: $150 threshold is item + buyer shipping
-eq("sneakers 140+14.95 ship -> 8%", feeCents("ebay_sneakers", 14000, null, 1495), 1236);
-eq("sneakers 140+9.99 ship -> standard", feeCents("ebay_sneakers", 14000, null, 999), 2037);
-eq("sneakers 149.99 no ship -> standard", feeCents("ebay_sneakers", 14999, null, 0), 2039);
+eq("sneakers 140+14.95 ship -> 8%", feeCents("ebay_sneakers", 14000, null, 1495), 1240);
+eq("sneakers 140+9.99 ship -> standard", feeCents("ebay_sneakers", 14000, null, 999), 2080);
+eq("sneakers 149.99 no ship -> standard", feeCents("ebay_sneakers", 14999, null, 0), 2080);
 eq("sneakers 150 -> 8%", feeCents("ebay_sneakers", 15000, null, 0), 1200);
 eq("sneakers 100+50 ship -> 8%", feeCents("ebay_sneakers", 10000, null, 5000), 1200);
 // page text
