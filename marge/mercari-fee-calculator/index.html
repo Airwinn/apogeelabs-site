@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercari Fee Calculator (2026): 10% on Shipping Too</title>
+<meta name="description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/mercari-fee-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/mercari-fee-calculator/">
+<meta property="og:title" content="Mercari Fee Calculator (2026): 10% on Shipping Too">
+<meta property="og:description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mercari Fee Calculator (2026): 10% on Shipping Too">
+<meta name="twitter:description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../#marge">Marge</a>
+    <a href="../../#ribh">Ribh</a>
+    <a href="../../#notch">Notch</a>
+    <a href="../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; Mercari</p>
+      <h1>Mercari fee calculator: 10% on item and shipping</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 8 Dec 2026.</p>
+      <div class="answer"><p>Mercari charges 10% of the sale, and here the 10% is taken on the item price plus the shipping the buyer pays. A $45.00 item with $8.00 buyer shipping pays a $5.30 fee, not $4.50.</p></div>
+
+      <h2 id="calculator">Mercari calculator</h2>
+      <form class="calc" id="calc" onsubmit="return false">
+        <label>Platform
+          <select name="platform">
+            <option value="ebay">eBay (13.6% + $0.40; $10 or less: + $0.30)</option>
+            <option value="ebay_sneakers">eBay sneakers (total sale $150 or more: 8%, no per-order fee)</option>
+            <option value="poshmark">Poshmark (20%; under $15: $2.95 flat)</option>
+            <option value="mercari" selected>Mercari (10%)</option>
+            <option value="depop">Depop US (3.3% + $0.45)</option>
+            <option value="stockx">StockX (3% + level rate, $5.00 min)</option>
+            <option value="whatnot">Whatnot entry tier (8% + 2.9% + $0.30)</option>
+            <option value="facebook">Facebook Marketplace shipped (10%, $0.80 min)</option>
+            <option value="facebook_local">Facebook Marketplace local pickup (no fee)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label id="stockx-level-wrap" hidden style="display:none">StockX seller level
+          <select name="stockxLevel">
+            <option value="1" selected>Level 1 (9% + 3% = 12%)</option>
+            <option value="2">Level 2 (8.5% + 3% = 11.5%)</option>
+            <option value="3">Level 3 (8% + 3% = 11%)</option>
+            <option value="4">Level 4 (7.5% + 3% = 10.5%)</option>
+            <option value="5">Level 5 (7% + 3% = 10%)</option>
+          </select>
+        </label>
+        <div class="row" id="custom-row" hidden style="display:none">
+          <label>Custom fee (%)<input name="customPct" type="text" inputmode="decimal" value="0"></label>
+          <label>Custom flat fee ($)<input name="customFlat" type="text" inputmode="decimal" value="0"></label>
+        </div>
+        <div>
+          <label>Sale price ($)<input name="sale" type="text" inputmode="decimal" value="45" aria-describedby="sale-hint"></label>
+          <p class="meta" id="sale-hint" style="margin:6px 0 0">The item price, before shipping.</p>
+        </div>
+        <div id="buyer-ship-wrap">
+          <label>Shipping the buyer pays ($)<input name="buyerShip" type="text" inputmode="decimal" value="8" aria-describedby="buyer-ship-hint"></label>
+          <p class="meta" id="buyer-ship-hint" style="margin:6px 0 0">What the buyer pays you for shipping. The fee is charged on it too.</p>
+        </div>
+        <div id="ad-wrap" hidden style="display:none">
+          <label>Promoted listing ad rate (%)<input name="adRate" type="text" inputmode="decimal" value="0" aria-describedby="ad-hint"></label>
+          <p class="meta" id="ad-hint" style="margin:6px 0 0">eBay Promoted Listings only. eBay charges the ad rate on the item's total sale amount, including shipping and applicable taxes. This page uses item price plus buyer shipping and leaves sales tax out, so the real ad fee is slightly higher. Leave at 0 if you do not promote.</p>
+        </div>
+        <p class="meta" id="platform-ship-hint" hidden style="display:none;margin:0"></p>
+        <div class="row">
+          <label>Item cost ($)<input name="cost" type="text" inputmode="decimal" value="15"></label>
+          <label id="ship-label-wrap">Shipping label you pay ($)<input name="ship" type="text" inputmode="decimal" value="8"></label>
+        </div>
+        <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0.5"></label>
+        <dl aria-live="polite">
+          <div><dt>Platform fee</dt><dd id="o-fee">$5.30</dd></div>
+          <div id="o-ad-row" hidden style="display:none"><dt>Promoted listing ad fee</dt><dd id="o-ad">$0.00</dd></div>
+          <div><dt>Total costs</dt><dd id="o-costs">$28.80</dd></div>
+          <div><dt>Profit</dt><dd id="o-profit">$24.20</dd></div>
+          <div><dt>Margin (profit &divide; what the buyer paid)</dt><dd id="o-margin">46%</dd></div>
+          <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">161%</dd></div>
+        </dl>
+        <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$45.00 sale: $53.00 &times; 10% = $5.30 platform fee. Profit = $53.00 &minus; $5.30 fee &minus; $15.00 item cost &minus; $8.00 label &minus; $0.50 supplies = $24.20.</span></p>
+        <p class="meta" style="margin:0">Fee rules checked 8 Dec 2026 on Mercari's seller-fee page (see Sources). Sales tax is not included.</p>
+      </form>
+      <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
+
+      <h2 id="examples">Mercari fee on a $20, $45 and $90 item with buyer shipping</h2>
+      <p class="meta">Fee and what is left from the item plus shipping the buyer paid. The shipping label you pay is not deducted here; enter it in the calculator.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Mercari fee on a $20, $45 and $90 item with buyer shipping">
+        <table style="min-width:0">
+          <thead><tr><th>Item price</th><th>Buyer shipping</th><th>Fee base (item + shipping)</th><th>Mercari fee (10%)</th><th>Left after fee</th></tr></thead>
+          <tbody>
+          <tr data-platform="mercari" data-sale="2000" data-ship="500"><td>$20.00</td><td>$5.00</td><td>$25.00</td><td>$2.50</td><td>$22.50</td></tr>
+          <tr data-platform="mercari" data-sale="4500" data-ship="800"><td>$45.00</td><td>$8.00</td><td>$53.00</td><td>$5.30</td><td>$47.70</td></tr>
+          <tr data-platform="mercari" data-sale="9000" data-ship="1200"><td>$90.00</td><td>$12.00</td><td>$102.00</td><td>$10.20</td><td>$91.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gotchas">Mercari gotchas</h2>
+      <ul>
+        <li><strong>Shipping is part of the fee base.</strong> On the $90.00 item with $12.00 buyer shipping the fee is $10.20; on the item alone it would be $9.00.</li>
+        <li><strong>Prepaid labels.</strong> If you use the platform's prepaid label, enter the same amount under Shipping label you pay, so the shipping nets out and you see the true profit.</li>
+        <li><strong>Nothing else is added.</strong> This page models the 10% rule only. Sales tax is not included, and some platforms collect Texas state sales tax on seller fees for sellers in Texas.</li>
+        <li><strong>Charging less shipping lowers the fee.</strong> On the $45.00 item, $8.00 of buyer shipping adds $0.80 to the fee compared with $0.00; your label cost is the same either way.</li>
+      </ul>
+      <p>Every rate above is an estimate. Check Mercari's fee page before you list or accept an offer.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>How much does Mercari take from a $45 sale?</h3>
+      <p>On the item alone Mercari takes $4.50. With $8.00 buyer shipping the fee base is $53.00, so the fee is $5.30 and $47.70 is left before your label, item cost and supplies.</p>
+      <h3>Does Mercari charge a fee on shipping?</h3>
+      <p>Yes in this calculator: the 10% is charged on the item price plus the shipping the buyer pays. A $20.00 item with $5.00 shipping pays $2.50.</p>
+      <h3>What do I keep on a $90 Mercari sale?</h3>
+      <p>With $12.00 buyer shipping the fee is $10.20 and $91.80 is left before your label, item cost and supplies.</p>
+      <h3>How do I count a prepaid label?</h3>
+      <p>Enter what the buyer pays under Shipping the buyer pays and the same amount under Shipping label you pay, so the shipping cancels out and only the fee on it remains as a cost.</p>
+
+      <p>Selling on more than one platform? Compare them side by side in the <a href="/marge/profit-calculator/">all-platform reseller profit calculator</a>.</p>
+
+      <div class="answer">
+        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory, ROI per item and a year view for tax time.</p>
+        <div style="display:flex;gap:10px;margin:16px 0 0">
+          <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-inventory.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge inventory list with days held and cost for each item" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+        </div>
+        <p class="meta" style="margin:10px 0 0">In the app, "Fees &amp; costs" on a sale adds the marketplace fee, the shipping label and other costs together, so it is higher than the platform fee alone.</p>
+        <div class="cta">
+          <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_mercari_calc">Download on the App Store</a>
+          <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_mercari_calc">Get it on Google Play</a>
+        </div>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro plan inside the app.</p>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>Mercari Help Center, Seller fees: <a href="https://www.mercari.com/us/help_center/article/169/" rel="nofollow noopener">https://www.mercari.com/us/help_center/article/169/</a>, checked 8 Dec 2026</li>
+      </ul>
+      <p class="meta">Updated 8 Dec 2026. Apogee Labs is not affiliated with Mercari. Informational only; not tax or accounting advice.</p>
+<script src="../profit-calculator/fees.js"></script>
+<script>
+(function () {
+  var f = document.getElementById("calc");
+  if (!f) return;
+  var customRow = document.getElementById("custom-row");
+  var buyerShipWrap = document.getElementById("buyer-ship-wrap");
+  var buyerShipHint = document.getElementById("buyer-ship-hint");
+  var platformShipHint = document.getElementById("platform-ship-hint");
+  var shipLabelWrap = document.getElementById("ship-label-wrap");
+  var compareBody = document.getElementById("compare-body");
+  var PRESETS = Object.keys(MARGE_FEES).filter(function (k) { return k !== "custom"; });
+  var stockxAutoShip = false;
+  var stockxLevelWrap = document.getElementById("stockx-level-wrap");
+  var adWrap = document.getElementById("ad-wrap");
+  var adRow = document.getElementById("o-ad-row");
+  function opts() { return { stockxLevel: f.elements.stockxLevel.value }; }
+  function setShown(el, on) { el.hidden = !on; el.style.display = on ? "" : "none"; }
+  function trimNum(n) { return String(Math.round(n * 100) / 100); }
+
+  function num(name) {
+    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    return isFinite(v) ? v : 0;
+  }
+  function usd(cents) {
+    var dollars = (cents === 0 ? 0 : cents) / 100;
+    return dollars.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  }
+  function pct(ratio) {
+    if (!isFinite(ratio)) return "n/a";
+    var rounded = Math.round(Math.abs(ratio) * 100);
+    if (rounded === 0) return "0%";
+    return (ratio < 0 ? "-" : "") + rounded + "%";
+  }
+  function renderCompare(selectedPlatform, saleCents, costCents, suppliesCents) {
+    if (!compareBody) return;
+    var rows = PRESETS.map(function (key) {
+      var rule = MARGE_FEES[key];
+      var fee = feeCents(key, saleCents, null, 0, opts());
+      var feeText = usd(fee);
+      var profit = saleCents - fee; // "left after fees": the costs and shipping stay in the result above
+      if (key === "stockx") {
+        feeText = usd(fee) + " + $5.00 shipping";
+        profit -= 500;
+      }
+      return { key: key, label: platformLabel(key, opts()), feeText: feeText, profit: profit };
+    });
+    rows.sort(function (a, b) { return b.profit - a.profit; });
+    compareBody.textContent = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      if (r.key === selectedPlatform) tr.className = "us";
+      var tdName = document.createElement("td");
+      var strong = document.createElement("strong");
+      strong.textContent = r.label;
+      tdName.appendChild(strong);
+      var tdFee = document.createElement("td");
+      tdFee.textContent = r.feeText;
+      var tdProfit = document.createElement("td");
+      tdProfit.textContent = usd(r.profit);
+      tr.appendChild(tdName);
+      tr.appendChild(tdFee);
+      tr.appendChild(tdProfit);
+      compareBody.appendChild(tr);
+    });
+  }
+  function run() {
+    var platform = f.elements.platform.value;
+    var rule = MARGE_FEES[platform] || MARGE_FEES.ebay;
+    var isCustom = platform === "custom";
+    customRow.hidden = !isCustom;
+    customRow.style.display = isCustom ? "" : "none";
+
+    var showBuyerShip = Boolean(rule.usesBuyerShip);
+    buyerShipWrap.hidden = !showBuyerShip;
+    buyerShipWrap.style.display = showBuyerShip ? "" : "none";
+
+    var showShipLabel = platform !== "facebook_local";
+    shipLabelWrap.hidden = !showShipLabel;
+    shipLabelWrap.style.display = showShipLabel ? "" : "none";
+
+    if (showBuyerShip) {
+      if (platform === "whatnot") {
+        buyerShipHint.textContent = "Only the 2.9% + $0.30 part is charged on it.";
+      } else if (platform === "depop" || platform === "mercari") {
+        buyerShipHint.textContent = "What the buyer pays for shipping. The fee is charged on it too. If you use the platform's prepaid label, enter the same amount under Shipping label you pay.";
+      } else {
+        buyerShipHint.textContent = "What the buyer pays you for shipping. The fee is charged on it too.";
+      }
+      platformShipHint.hidden = true;
+      platformShipHint.style.display = "none";
+    } else if (platform === "poshmark") {
+      platformShipHint.textContent = "Poshmark sends the buyer's shipping straight to the label. If you offer a shipping discount, enter what you cover under Shipping label you pay.";
+      platformShipHint.hidden = false;
+      platformShipHint.style.display = "";
+    } else if (platform === "stockx") {
+      platformShipHint.textContent = "StockX deducts shipping from your payout, about $5.00 base in the US (it varies by item). Enter it under Shipping label you pay.";
+      platformShipHint.hidden = false;
+      platformShipHint.style.display = "";
+    } else {
+      platformShipHint.hidden = true;
+      platformShipHint.style.display = "none";
+    }
+
+    var saleCents = Math.round(num("sale") * 100);
+    var rawBuyerShipCents = Math.max(0, Math.round(num("buyerShip") * 100));
+    var effectiveBuyerShipCents = showBuyerShip ? rawBuyerShipCents : 0;
+    var costCents = Math.round(num("cost") * 100);
+    var effectiveShipCents = showShipLabel ? Math.round(num("ship") * 100) : 0;
+    var suppliesCents = Math.round(num("supplies") * 100);
+    var parts = feeParts(platform, saleCents, {
+      pct: num("customPct"),
+      flat: num("customFlat")
+    }, effectiveBuyerShipCents, opts());
+    var fee = parts.fee;
+    var hasAd = Boolean(rule.adBase);
+    setShown(adWrap, hasAd);
+    setShown(adRow, hasAd);
+    setShown(stockxLevelWrap, platform === "stockx");
+    var adCents = hasAd ? adFeeCents(platform, saleCents, effectiveBuyerShipCents, num("adRate")) : 0;
+    document.getElementById("o-ad").textContent = usd(adCents);
+    var totalCostsCents = costCents + effectiveShipCents + suppliesCents + fee + adCents;
+    var buyerPaidCents = saleCents + effectiveBuyerShipCents;
+    var profitCents = buyerPaidCents - totalCostsCents;
+
+    document.getElementById("o-fee").textContent = usd(fee);
+    document.getElementById("o-costs").textContent = usd(totalCostsCents);
+    document.getElementById("o-profit").textContent = usd(profitCents);
+    document.getElementById("o-margin").textContent = buyerPaidCents > 0 ? pct(profitCents / buyerPaidCents) : "n/a";
+    document.getElementById("o-roi").textContent = costCents > 0 ? pct(profitCents / costCents) : "\u2014";
+
+    var how;
+    if (saleCents <= 0) how = "Enter a sale price to see the working.";
+    else {
+      var item = usd(saleCents);
+      var calc = parts.shipPct !== null
+        ? item + " \u00d7 " + trimNum(parts.pct) + "% + " + usd(parts.ship) + " shipping \u00d7 " + trimNum(parts.shipPct) + "%"
+        : usd(parts.baseCents) + " \u00d7 " + trimNum(parts.pct) + "%";
+      if (parts.flat) calc += " + " + usd(Math.round(parts.flat * 100));
+      how = item + " sale: " + calc + " = " + usd(fee) + " platform fee" + (parts.minApplied ? " (the " + usd(Math.round(parts.minFee * 100)) + " minimum applies)" : "") + ".";
+      if (adCents) how += " Ad fee " + usd(adCents) + ".";
+      how += " Profit = " + usd(buyerPaidCents) + " \u2212 " + usd(fee) + " fee" + (adCents ? " \u2212 " + usd(adCents) + " ad" : "") + " \u2212 " + usd(costCents) + " item cost" + (effectiveShipCents ? " \u2212 " + usd(effectiveShipCents) + " label" : "") + " \u2212 " + usd(suppliesCents) + " supplies = " + usd(profitCents) + ".";
+    }
+    document.getElementById("o-working-text").textContent = how;
+
+    renderCompare(platform, saleCents, costCents, suppliesCents);
+  }
+  f.elements.ship.addEventListener("input", function () {
+    stockxAutoShip = false;
+  });
+  f.elements.platform.addEventListener("change", function () {
+    var platform = f.elements.platform.value;
+    if (platform === "stockx") {
+      if (Math.round(num("ship") * 100) === 0) {
+        f.elements.ship.value = "5.00";
+        stockxAutoShip = true;
+      }
+    } else if (stockxAutoShip) {
+      if (Math.round(num("ship") * 100) === 500) {
+        f.elements.ship.value = "0";
+      }
+      stockxAutoShip = false;
+    }
+    if (platform === "facebook_local" && Math.round(num("supplies") * 100) === 50) {
+      f.elements.supplies.value = "0";
+    }
+    run();
+  });
+  f.addEventListener("input", run);
+  f.addEventListener("change", run);
+  run();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Mercari take from a $45 sale?","acceptedAnswer":{"@type":"Answer","text":"On the item alone Mercari takes $4.50. With $8.00 buyer shipping the fee base is $53.00, so the fee is $5.30 and $47.70 is left before your label, item cost and supplies."}},{"@type":"Question","name":"Does Mercari charge a fee on shipping?","acceptedAnswer":{"@type":"Answer","text":"Yes in this calculator: the 10% is charged on the item price plus the shipping the buyer pays. A $20.00 item with $5.00 shipping pays $2.50."}},{"@type":"Question","name":"What do I keep on a $90 Mercari sale?","acceptedAnswer":{"@type":"Answer","text":"With $12.00 buyer shipping the fee is $10.20 and $91.80 is left before your label, item cost and supplies."}},{"@type":"Question","name":"How do I count a prepaid label?","acceptedAnswer":{"@type":"Answer","text":"Enter what the buyer pays under Shipping the buyer pays and the same amount under Shipping label you pay, so the shipping cancels out and only the fee on it remains as a cost."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"Mercari fee calculator","item":"https://apogeelabs.org/marge/mercari-fee-calculator/"}]}</script>
+      <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

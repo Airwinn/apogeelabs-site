@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StockX Fee Calculator (2026): Levels 1 to 5, $5 Min</title>
+<meta name="description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/stockx-fee-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/stockx-fee-calculator/">
+<meta property="og:title" content="StockX Fee Calculator (2026): Levels 1 to 5, $5 Min">
+<meta property="og:description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StockX Fee Calculator (2026): Levels 1 to 5, $5 Min">
+<meta name="twitter:description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../#marge">Marge</a>
+    <a href="../../#ribh">Ribh</a>
+    <a href="../../#notch">Notch</a>
+    <a href="../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; StockX</p>
+      <h1>StockX fee calculator: Level 1 to Level 5</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 8 Dec 2026.</p>
+      <div class="answer"><p>StockX charges 3% payment processing plus a transaction fee set by your Seller Level (9% at Level 1 down to 7% at Level 5), with a $5.00 minimum fee. On a $180.00 sale that is $21.60 at Level 1 and $19.80 at Level 3.</p></div>
+
+      <h2 id="calculator">StockX calculator</h2>
+      <form class="calc" id="calc" onsubmit="return false">
+        <label>Platform
+          <select name="platform">
+            <option value="ebay">eBay (13.6% + $0.40; $10 or less: + $0.30)</option>
+            <option value="ebay_sneakers">eBay sneakers (total sale $150 or more: 8%, no per-order fee)</option>
+            <option value="poshmark">Poshmark (20%; under $15: $2.95 flat)</option>
+            <option value="mercari">Mercari (10%)</option>
+            <option value="depop">Depop US (3.3% + $0.45)</option>
+            <option value="stockx" selected>StockX (3% + level rate, $5.00 min)</option>
+            <option value="whatnot">Whatnot entry tier (8% + 2.9% + $0.30)</option>
+            <option value="facebook">Facebook Marketplace shipped (10%, $0.80 min)</option>
+            <option value="facebook_local">Facebook Marketplace local pickup (no fee)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label id="stockx-level-wrap">StockX seller level
+          <select name="stockxLevel">
+            <option value="1" selected>Level 1 (9% + 3% = 12%)</option>
+            <option value="2">Level 2 (8.5% + 3% = 11.5%)</option>
+            <option value="3">Level 3 (8% + 3% = 11%)</option>
+            <option value="4">Level 4 (7.5% + 3% = 10.5%)</option>
+            <option value="5">Level 5 (7% + 3% = 10%)</option>
+          </select>
+        </label>
+        <div class="row" id="custom-row" hidden style="display:none">
+          <label>Custom fee (%)<input name="customPct" type="text" inputmode="decimal" value="0"></label>
+          <label>Custom flat fee ($)<input name="customFlat" type="text" inputmode="decimal" value="0"></label>
+        </div>
+        <div>
+          <label>Sale price ($)<input name="sale" type="text" inputmode="decimal" value="180" aria-describedby="sale-hint"></label>
+          <p class="meta" id="sale-hint" style="margin:6px 0 0">The item price, before shipping.</p>
+        </div>
+        <div id="buyer-ship-wrap" hidden style="display:none">
+          <label>Shipping the buyer pays ($)<input name="buyerShip" type="text" inputmode="decimal" value="0" aria-describedby="buyer-ship-hint"></label>
+          <p class="meta" id="buyer-ship-hint" style="margin:6px 0 0">What the buyer pays you for shipping. The fee is charged on it too.</p>
+        </div>
+        <div id="ad-wrap" hidden style="display:none">
+          <label>Promoted listing ad rate (%)<input name="adRate" type="text" inputmode="decimal" value="0" aria-describedby="ad-hint"></label>
+          <p class="meta" id="ad-hint" style="margin:6px 0 0">eBay Promoted Listings only. eBay charges the ad rate on the item's total sale amount, including shipping and applicable taxes. This page uses item price plus buyer shipping and leaves sales tax out, so the real ad fee is slightly higher. Leave at 0 if you do not promote.</p>
+        </div>
+        <p class="meta" id="platform-ship-hint" style="margin:0">StockX deducts shipping from your payout, about $5.00 base in the US (it varies by item). Enter it under Shipping label you pay.</p>
+        <div class="row">
+          <label>Item cost ($)<input name="cost" type="text" inputmode="decimal" value="120"></label>
+          <label id="ship-label-wrap">Shipping label you pay ($)<input name="ship" type="text" inputmode="decimal" value="5"></label>
+        </div>
+        <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0"></label>
+        <dl aria-live="polite">
+          <div><dt>Platform fee</dt><dd id="o-fee">$21.60</dd></div>
+          <div id="o-ad-row" hidden style="display:none"><dt>Promoted listing ad fee</dt><dd id="o-ad">$0.00</dd></div>
+          <div><dt>Total costs</dt><dd id="o-costs">$146.60</dd></div>
+          <div><dt>Profit</dt><dd id="o-profit">$33.40</dd></div>
+          <div><dt>Margin (profit &divide; what the buyer paid)</dt><dd id="o-margin">19%</dd></div>
+          <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">28%</dd></div>
+        </dl>
+        <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$180.00 sale: $180.00 &times; 12% = $21.60 platform fee. Profit = $180.00 &minus; $21.60 fee &minus; $120.00 item cost &minus; $5.00 label &minus; $0.00 supplies = $33.40.</span></p>
+        <p class="meta" style="margin:0">Fee rules checked 8 Dec 2026 on StockX's seller-fee page (see Sources). Sales tax is not included.</p>
+      </form>
+      <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
+
+      <h2 id="examples">StockX fee at Level 1 and Level 3 on a $90, $180 and $320 sale</h2>
+      <p class="meta">Fee and what you receive after the fee and about $5.00 shipping deducted from your payout (the base US amount; it varies by item).</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="StockX fee at Level 1 and Level 3 on a $90, $180 and $320 sale">
+        <table style="min-width:0">
+          <thead><tr><th>Sale price</th><th>Seller Level</th><th>Total fee</th><th>$5.00 minimum?</th><th>Left after fee and shipping</th></tr></thead>
+          <tbody>
+          <tr data-platform="stockx" data-sale="9000" data-ship="0" data-level="1"><td>$90.00</td><td>Level 1 (12%)</td><td>$10.80</td><td>No</td><td>$74.20</td></tr>
+          <tr data-platform="stockx" data-sale="9000" data-ship="0" data-level="3"><td>$90.00</td><td>Level 3 (11%)</td><td>$9.90</td><td>No</td><td>$75.10</td></tr>
+          <tr data-platform="stockx" data-sale="18000" data-ship="0" data-level="1"><td>$180.00</td><td>Level 1 (12%)</td><td>$21.60</td><td>No</td><td>$153.40</td></tr>
+          <tr data-platform="stockx" data-sale="18000" data-ship="0" data-level="3"><td>$180.00</td><td>Level 3 (11%)</td><td>$19.80</td><td>No</td><td>$155.20</td></tr>
+          <tr data-platform="stockx" data-sale="32000" data-ship="0" data-level="1"><td>$320.00</td><td>Level 1 (12%)</td><td>$38.40</td><td>No</td><td>$276.60</td></tr>
+          <tr data-platform="stockx" data-sale="32000" data-ship="0" data-level="3"><td>$320.00</td><td>Level 3 (11%)</td><td>$35.20</td><td>No</td><td>$279.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gotchas">StockX gotchas</h2>
+      <ul>
+        <li><strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays $10.80 and Level 3 pays $9.90, both above $5.00. The minimum only matters on cheap items: a $40.00 sale pays $5.00 at Level 1 and $5.00 at Level 3 by percentage, so both are lifted to $5.00.</li>
+        <li><strong>Your Level is worth real money.</strong> On the $320.00 sale, Level 3 keeps $3.20 more than Level 1. Level 5 pays $32.00 on the same sale.</li>
+        <li><strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.</li>
+        <li><strong>Verified Marketplace only.</strong> These are the Verified Marketplace rates. Sales tax is not included.</li>
+      </ul>
+      <p>Every rate above is an estimate. Check StockX's fee page before you list or accept an offer.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Does the $5.00 StockX minimum apply on a $90 sale?</h3>
+      <p>No. At $90.00 the fee is $10.80 at Level 1 and $9.90 at Level 3, both above the $5.00 minimum. The minimum only applies when the percentage fee comes out below $5.00.</p>
+      <h3>How much is the StockX fee at Level 1 vs Level 3?</h3>
+      <p>Level 1 is 9% plus 3% processing, 12% in total. Level 3 is 8% plus 3%, 11% in total. On a $180.00 sale that is $21.60 against $19.80.</p>
+      <h3>What do I get on a $320 StockX sale?</h3>
+      <p>At Level 1 the fee is $38.40, so you receive $276.60 after about $5.00 shipping. At Level 3 the fee is $35.20 and you receive $279.80.</p>
+      <h3>Who pays for shipping on StockX?</h3>
+      <p>StockX deducts shipping from the seller's payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay in the calculator.</p>
+
+      <p>Selling on more than one platform? Compare them side by side in the <a href="/marge/profit-calculator/">all-platform reseller profit calculator</a>.</p>
+
+      <div class="answer">
+        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory, ROI per item and a year view for tax time.</p>
+        <div style="display:flex;gap:10px;margin:16px 0 0">
+          <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-inventory.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge inventory list with days held and cost for each item" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+        </div>
+        <p class="meta" style="margin:10px 0 0">In the app, "Fees &amp; costs" on a sale adds the marketplace fee, the shipping label and other costs together, so it is higher than the platform fee alone.</p>
+        <div class="cta">
+          <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_stockx_calc">Download on the App Store</a>
+          <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_stockx_calc">Get it on Google Play</a>
+        </div>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro plan inside the app.</p>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>StockX, What are StockX's fees for sellers? (Verified Marketplace): <a href="https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers</a>, checked 8 Dec 2026</li>
+        <li>StockX, How much does shipping cost for sellers?: <a href="https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers</a>, checked 8 Dec 2026</li>
+      </ul>
+      <p class="meta">Updated 8 Dec 2026. Apogee Labs is not affiliated with StockX. Informational only; not tax or accounting advice.</p>
+<script src="../profit-calculator/fees.js"></script>
+<script>
+(function () {
+  var f = document.getElementById("calc");
+  if (!f) return;
+  var customRow = document.getElementById("custom-row");
+  var buyerShipWrap = document.getElementById("buyer-ship-wrap");
+  var buyerShipHint = document.getElementById("buyer-ship-hint");
+  var platformShipHint = document.getElementById("platform-ship-hint");
+  var shipLabelWrap = document.getElementById("ship-label-wrap");
+  var compareBody = document.getElementById("compare-body");
+  var PRESETS = Object.keys(MARGE_FEES).filter(function (k) { return k !== "custom"; });
+  var stockxAutoShip = false;
+  var stockxLevelWrap = document.getElementById("stockx-level-wrap");
+  var adWrap = document.getElementById("ad-wrap");
+  var adRow = document.getElementById("o-ad-row");
+  function opts() { return { stockxLevel: f.elements.stockxLevel.value }; }
+  function setShown(el, on) { el.hidden = !on; el.style.display = on ? "" : "none"; }
+  function trimNum(n) { return String(Math.round(n * 100) / 100); }
+
+  function num(name) {
+    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    return isFinite(v) ? v : 0;
+  }
+  function usd(cents) {
+    var dollars = (cents === 0 ? 0 : cents) / 100;
+    return dollars.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  }
+  function pct(ratio) {
+    if (!isFinite(ratio)) return "n/a";
+    var rounded = Math.round(Math.abs(ratio) * 100);
+    if (rounded === 0) return "0%";
+    return (ratio < 0 ? "-" : "") + rounded + "%";
+  }
+  function renderCompare(selectedPlatform, saleCents, costCents, suppliesCents) {
+    if (!compareBody) return;
+    var rows = PRESETS.map(function (key) {
+      var rule = MARGE_FEES[key];
+      var fee = feeCents(key, saleCents, null, 0, opts());
+      var feeText = usd(fee);
+      var profit = saleCents - fee; // "left after fees": the costs and shipping stay in the result above
+      if (key === "stockx") {
+        feeText = usd(fee) + " + $5.00 shipping";
+        profit -= 500;
+      }
+      return { key: key, label: platformLabel(key, opts()), feeText: feeText, profit: profit };
+    });
+    rows.sort(function (a, b) { return b.profit - a.profit; });
+    compareBody.textContent = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      if (r.key === selectedPlatform) tr.className = "us";
+      var tdName = document.createElement("td");
+      var strong = document.createElement("strong");
+      strong.textContent = r.label;
+      tdName.appendChild(strong);
+      var tdFee = document.createElement("td");
+      tdFee.textContent = r.feeText;
+      var tdProfit = document.createElement("td");
+      tdProfit.textContent = usd(r.profit);
+      tr.appendChild(tdName);
+      tr.appendChild(tdFee);
+      tr.appendChild(tdProfit);
+      compareBody.appendChild(tr);
+    });
+  }
+  function run() {
+    var platform = f.elements.platform.value;
+    var rule = MARGE_FEES[platform] || MARGE_FEES.ebay;
+    var isCustom = platform === "custom";
+    customRow.hidden = !isCustom;
+    customRow.style.display = isCustom ? "" : "none";
+
+    var showBuyerShip = Boolean(rule.usesBuyerShip);
+    buyerShipWrap.hidden = !showBuyerShip;
+    buyerShipWrap.style.display = showBuyerShip ? "" : "none";
+
+    var showShipLabel = platform !== "facebook_local";
+    shipLabelWrap.hidden = !showShipLabel;
+    shipLabelWrap.style.display = showShipLabel ? "" : "none";
+
+    if (showBuyerShip) {
+      if (platform === "whatnot") {
+        buyerShipHint.textContent = "Only the 2.9% + $0.30 part is charged on it.";
+      } else if (platform === "depop" || platform === "mercari") {
+        buyerShipHint.textContent = "What the buyer pays for shipping. The fee is charged on it too. If you use the platform's prepaid label, enter the same amount under Shipping label you pay.";
+      } else {
+        buyerShipHint.textContent = "What the buyer pays you for shipping. The fee is charged on it too.";
+      }
+      platformShipHint.hidden = true;
+      platformShipHint.style.display = "none";
+    } else if (platform === "poshmark") {
+      platformShipHint.textContent = "Poshmark sends the buyer's shipping straight to the label. If you offer a shipping discount, enter what you cover under Shipping label you pay.";
+      platformShipHint.hidden = false;
+      platformShipHint.style.display = "";
+    } else if (platform === "stockx") {
+      platformShipHint.textContent = "StockX deducts shipping from your payout, about $5.00 base in the US (it varies by item). Enter it under Shipping label you pay.";
+      platformShipHint.hidden = false;
+      platformShipHint.style.display = "";
+    } else {
+      platformShipHint.hidden = true;
+      platformShipHint.style.display = "none";
+    }
+
+    var saleCents = Math.round(num("sale") * 100);
+    var rawBuyerShipCents = Math.max(0, Math.round(num("buyerShip") * 100));
+    var effectiveBuyerShipCents = showBuyerShip ? rawBuyerShipCents : 0;
+    var costCents = Math.round(num("cost") * 100);
+    var effectiveShipCents = showShipLabel ? Math.round(num("ship") * 100) : 0;
+    var suppliesCents = Math.round(num("supplies") * 100);
+    var parts = feeParts(platform, saleCents, {
+      pct: num("customPct"),
+      flat: num("customFlat")
+    }, effectiveBuyerShipCents, opts());
+    var fee = parts.fee;
+    var hasAd = Boolean(rule.adBase);
+    setShown(adWrap, hasAd);
+    setShown(adRow, hasAd);
+    setShown(stockxLevelWrap, platform === "stockx");
+    var adCents = hasAd ? adFeeCents(platform, saleCents, effectiveBuyerShipCents, num("adRate")) : 0;
+    document.getElementById("o-ad").textContent = usd(adCents);
+    var totalCostsCents = costCents + effectiveShipCents + suppliesCents + fee + adCents;
+    var buyerPaidCents = saleCents + effectiveBuyerShipCents;
+    var profitCents = buyerPaidCents - totalCostsCents;
+
+    document.getElementById("o-fee").textContent = usd(fee);
+    document.getElementById("o-costs").textContent = usd(totalCostsCents);
+    document.getElementById("o-profit").textContent = usd(profitCents);
+    document.getElementById("o-margin").textContent = buyerPaidCents > 0 ? pct(profitCents / buyerPaidCents) : "n/a";
+    document.getElementById("o-roi").textContent = costCents > 0 ? pct(profitCents / costCents) : "\u2014";
+
+    var how;
+    if (saleCents <= 0) how = "Enter a sale price to see the working.";
+    else {
+      var item = usd(saleCents);
+      var calc = parts.shipPct !== null
+        ? item + " \u00d7 " + trimNum(parts.pct) + "% + " + usd(parts.ship) + " shipping \u00d7 " + trimNum(parts.shipPct) + "%"
+        : usd(parts.baseCents) + " \u00d7 " + trimNum(parts.pct) + "%";
+      if (parts.flat) calc += " + " + usd(Math.round(parts.flat * 100));
+      how = item + " sale: " + calc + " = " + usd(fee) + " platform fee" + (parts.minApplied ? " (the " + usd(Math.round(parts.minFee * 100)) + " minimum applies)" : "") + ".";
+      if (adCents) how += " Ad fee " + usd(adCents) + ".";
+      how += " Profit = " + usd(buyerPaidCents) + " \u2212 " + usd(fee) + " fee" + (adCents ? " \u2212 " + usd(adCents) + " ad" : "") + " \u2212 " + usd(costCents) + " item cost" + (effectiveShipCents ? " \u2212 " + usd(effectiveShipCents) + " label" : "") + " \u2212 " + usd(suppliesCents) + " supplies = " + usd(profitCents) + ".";
+    }
+    document.getElementById("o-working-text").textContent = how;
+
+    renderCompare(platform, saleCents, costCents, suppliesCents);
+  }
+  f.elements.ship.addEventListener("input", function () {
+    stockxAutoShip = false;
+  });
+  f.elements.platform.addEventListener("change", function () {
+    var platform = f.elements.platform.value;
+    if (platform === "stockx") {
+      if (Math.round(num("ship") * 100) === 0) {
+        f.elements.ship.value = "5.00";
+        stockxAutoShip = true;
+      }
+    } else if (stockxAutoShip) {
+      if (Math.round(num("ship") * 100) === 500) {
+        f.elements.ship.value = "0";
+      }
+      stockxAutoShip = false;
+    }
+    if (platform === "facebook_local" && Math.round(num("supplies") * 100) === 50) {
+      f.elements.supplies.value = "0";
+    }
+    run();
+  });
+  f.addEventListener("input", run);
+  f.addEventListener("change", run);
+  run();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the $5.00 StockX minimum apply on a $90 sale?","acceptedAnswer":{"@type":"Answer","text":"No. At $90.00 the fee is $10.80 at Level 1 and $9.90 at Level 3, both above the $5.00 minimum. The minimum only applies when the percentage fee comes out below $5.00."}},{"@type":"Question","name":"How much is the StockX fee at Level 1 vs Level 3?","acceptedAnswer":{"@type":"Answer","text":"Level 1 is 9% plus 3% processing, 12% in total. Level 3 is 8% plus 3%, 11% in total. On a $180.00 sale that is $21.60 against $19.80."}},{"@type":"Question","name":"What do I get on a $320 StockX sale?","acceptedAnswer":{"@type":"Answer","text":"At Level 1 the fee is $38.40, so you receive $276.60 after about $5.00 shipping. At Level 3 the fee is $35.20 and you receive $279.80."}},{"@type":"Question","name":"Who pays for shipping on StockX?","acceptedAnswer":{"@type":"Answer","text":"StockX deducts shipping from the seller's payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay in the calculator."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"StockX fee calculator","item":"https://apogeelabs.org/marge/stockx-fee-calculator/"}]}</script>
+      <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
