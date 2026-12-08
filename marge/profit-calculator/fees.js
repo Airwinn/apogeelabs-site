@@ -35,7 +35,7 @@ const MARGE_FEES = {
     flat: 0,
     smallMaxCents: 15000,
     smallInclusive: false,
-    smallOnItemOnly: true,
+    smallOnItemOnly: false,
     smallPct: 13.6,
     smallFlat: 0.4,
     minFee: 0,
