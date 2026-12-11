@@ -1,5 +1,5 @@
 // Run: node marge/profit-calculator/check_platform_pages.mjs
-// Checks the 4 platform pages against fees.js: worked-example numbers, banned words, FAQ JSON-LD = visible FAQ,
+// Checks the 5 platform pages against fees.js: worked-example numbers, banned words, FAQ JSON-LD = visible FAQ,
 // canonical, sitemap, tracked links, check dates, title length, main-page links, static freshness.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -14,7 +14,9 @@ const eq = (n, g, w) => { if (g === w) pass++; else { fail++; console.log("FAIL"
 const usd = (c) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&rsquo;/g, "'").trim();
 const sitemap = rd("sitemap.xml"), main = rd("marge/profit-calculator/index.html");
-const checked = { poshmark: "6 Dec 2026", whatnot: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026" };
+const checked = { poshmark: "6 Dec 2026", whatnot: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", depop: "11 Dec 2026" };
+// Depop cites its own loaded pages (checked 11 Dec 2026), not the main page's older Depop line
+const depopSrc = ["https://depophelp.zendesk.com/hc/en-us/articles/360001791127", "https://depophelp.zendesk.com/hc/en-gb/articles/360012516318-State-Sales-Tax-in-the-US", "https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy", "https://news.depop.com/depop-removes-selling-fees-in-the-united-states-evolves-fee-structure/"];
 for (const key of Object.keys(checked)) {
   const slug = key + "-fee-calculator", html = rd(`marge/${slug}/index.html`), url = `https://apogeelabs.org/marge/${slug}/`;
   eq(key + " canonical", html.includes(`<link rel="canonical" href="${url}">`), true);
@@ -29,8 +31,10 @@ for (const key of Object.keys(checked)) {
   eq(key + " store buttons", html.includes("Download on the App Store") && html.includes("Get it on Google Play"), true);
   eq(key + " checked date", html.includes(`checked ${checked[key]}`) && !html.includes("6 to 8 Dec"), true);
   // sources: exact URL + date line must exist on the main page too
-  for (const m of html.matchAll(/<li>([^<]*): <a href="([^"]+)" rel="nofollow noopener">[^<]*<\/a>, checked ([^<]*)<\/li>/g))
-    eq(key + " source on main " + m[2], main.includes(`<li>${m[1]}: <a href="${m[2]}" rel="nofollow noopener">${m[2]}</a>, checked ${m[3]}</li>`), true);
+  const srcs = [...html.matchAll(/<li>([^<]*): <a href="([^"]+)" rel="nofollow noopener">([^<]*)<\/a>, checked ([^<]*)<\/li>/g)];
+  if (key === "depop") eq("depop sources = vetted list", JSON.stringify(srcs.map((m) => [m[2], m[3], m[4]])), JSON.stringify(depopSrc.map((u) => [u, u, checked.depop])));
+  else for (const m of srcs)
+    eq(key + " source on main " + m[2], main.includes(`<li>${m[1]}: <a href="${m[2]}" rel="nofollow noopener">${m[2]}</a>, checked ${m[4]}</li>`), true);
   // worked examples
   const rows = [...html.matchAll(/<tr data-platform="(\w+)" data-sale="(\d+)" data-ship="(\d+)"(?: data-level="(\d)")?>([\s\S]*?)<\/tr>/g)];
   eq(key + " 3 or 6 example rows", rows.length, key === "stockx" ? 6 : 3);
@@ -52,6 +56,10 @@ for (const key of Object.keys(checked)) {
   // banned words in visible text
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   for (const w of [/free/i, /trial/i, /gratuit/i, /flipfolio/i]) eq(`${key} banned ${w}`, w.test(visible), false);
+  if (key === "depop") {
+    eq("depop names 12% boost", /Boosted listings cost 12% on top/.test(visible) && /12% for listings created from 23 March 2026 \(8% on older listings\)/.test(visible), true);
+    eq("depop tax note", visible.includes("leaves sales tax out, so the real fee is slightly higher, by 3.3% of the tax"), true);
+  }
   eq(key + " no fake social proof", /review|rated|stars?\b|users|testimonial/i.test(visible), false);
 }
 eq("main banned (platform section)", /free|trial|gratuit/i.test(main.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")), false);

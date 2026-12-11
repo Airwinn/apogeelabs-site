@@ -33,7 +33,7 @@ let how = `${usd(sale)} sale: ${usd(p.baseCents)} × ${trim(p.pct)}%` + (p.flat 
 how = how.replace(/−/g, "&minus;").replace(/×/g, "&times;");
 set("o-working-text", how);
 
-// the 4 platform pages (poshmark, mercari, stockx, whatnot) are rendered from fees.js too
+// the 5 platform pages (poshmark, mercari, depop, stockx, whatnot) are rendered from fees.js too
 // (platform_pages.mjs reads the on-disk index.html, so run this twice after editing the main form)
 const check = process.argv.includes("--check");
 let stale = html !== readFileSync(file, "utf8");
