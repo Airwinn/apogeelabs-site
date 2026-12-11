@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1099-K Threshold 2026: eBay, Poshmark, Mercari Checker</title>
+<meta name="description" content="The 2026 federal 1099-K line is over $20,000 and over 200 transactions per marketplace. Check eBay, Poshmark, Mercari, Depop and more, plus state lines.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/1099-k-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/1099-k-checker/">
+<meta property="og:title" content="1099-K Threshold 2026: eBay, Poshmark, Mercari Checker">
+<meta property="og:description" content="The 2026 federal 1099-K line is over $20,000 and over 200 transactions per marketplace. Check eBay, Poshmark, Mercari, Depop and more, plus state lines.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1099-K Threshold 2026: eBay, Poshmark, Mercari Checker">
+<meta name="twitter:description" content="The 2026 federal 1099-K line is over $20,000 and over 200 transactions per marketplace. Check eBay, Poshmark, Mercari, Depop and more, plus state lines.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<style>
+.calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+.calc legend { font-weight: 600; padding: 0 0 6px; }
+.k-out { margin: 0; }
+.k-out:empty { display: none; }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../#marge">Marge</a>
+    <a href="../../#ribh">Ribh</a>
+    <a href="../../#notch">Notch</a>
+    <a href="../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; 1099-K checker</p>
+      <h1>Will you get a 1099-K for 2026? Check each marketplace one by one</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Rules checked 11 Dec 2026.</p>
+      <p class="lead">Each marketplace tests only its own sales. Enter your 2026 numbers for each one and see which forms to expect.</p>
+
+      <div class="answer">
+        <p><strong>Short answer.</strong> For 2026, a marketplace must send you a federal Form 1099-K when your payments there total more than $20,000 in more than 200 transactions. Both must be true, on that one marketplace. Some states use a lower line.</p>
+        <p>200 or fewer transactions on a marketplace means no federal 1099-K from it. Your state may still use a lower line: <a href="#states">check your state</a>. Form or no form, your income is still taxable. <a href="#checker">Enter your numbers</a>.</p>
+      </div>
+
+      <h2 id="checker">Check each marketplace</h2>
+      <p class="meta">Enter your 2026 gross sales and number of transactions for each marketplace you sell on. Leave the others empty. Nothing you type leaves this page.</p>
+      <form class="calc" id="k1099" onsubmit="return false">
+        <label>Your state
+          <select name="state" aria-describedby="state-hint">
+            <option value="" selected>Not listed here</option>
+            <option value="AR">Arkansas</option>
+            <option value="DC">District of Columbia</option>
+            <option value="IL">Illinois</option>
+            <option value="MD">Maryland</option>
+            <option value="MA">Massachusetts</option>
+            <option value="NJ">New Jersey</option>
+            <option value="VT">Vermont</option>
+            <option value="VA">Virginia</option>
+          </select>
+        </label>
+        <p class="meta" id="state-hint" style="margin:0">Only states with a lower line we could confirm with a source are listed (see the state table below).</p>
+        <fieldset data-m="ebay"><legend>eBay</legend>
+          <div class="row"><label>Gross sales ($)<input name="ebay-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="ebay-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-ebay"></p>
+        </fieldset>
+        <fieldset data-m="poshmark"><legend>Poshmark</legend>
+          <div class="row"><label>Gross sales ($)<input name="poshmark-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="poshmark-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-poshmark"></p>
+        </fieldset>
+        <fieldset data-m="mercari"><legend>Mercari</legend>
+          <div class="row"><label>Gross sales ($)<input name="mercari-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="mercari-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-mercari"></p>
+        </fieldset>
+        <fieldset data-m="depop"><legend>Depop</legend>
+          <div class="row"><label>Gross sales ($)<input name="depop-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="depop-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-depop"></p>
+        </fieldset>
+        <fieldset data-m="stockx"><legend>StockX</legend>
+          <div class="row"><label>Gross sales ($)<input name="stockx-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="stockx-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-stockx"></p>
+        </fieldset>
+        <fieldset data-m="whatnot"><legend>Whatnot</legend>
+          <div class="row"><label>Gross sales ($)<input name="whatnot-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="whatnot-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-whatnot"></p>
+        </fieldset>
+        <fieldset data-m="etsy"><legend>Etsy</legend>
+          <div class="row"><label>Gross sales ($)<input name="etsy-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="etsy-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-etsy"></p>
+        </fieldset>
+        <fieldset data-m="facebook"><legend>Facebook Marketplace</legend>
+          <div class="row"><label>Gross sales ($)<input name="facebook-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="facebook-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-facebook"></p>
+        </fieldset>
+        <fieldset data-m="other"><legend>Other marketplace</legend>
+          <div class="row"><label>Gross sales ($)<input name="other-usd" type="text" inputmode="decimal" placeholder="0"></label><label>Transactions<input name="other-n" type="text" inputmode="numeric" placeholder="0"></label></div>
+          <p class="meta k-out" id="r-other"></p>
+        </fieldset>
+        <p id="k-summary" aria-live="polite" style="margin:6px 0 0"><strong>Enter your numbers to see a result for each marketplace.</strong></p>
+        <p class="meta" style="margin:0">An estimate, not tax advice. Federal rule and state lines checked 11 Dec 2026 (see Sources).</p>
+      </form>
+      <noscript><p class="meta">The checker needs JavaScript. The rule and the examples below work the same way by hand: test each marketplace on its own.</p></noscript>
+
+      <h2 id="rule">The 2026 federal line</h2>
+      <p>A payment app or online marketplace must send you a Form 1099-K when your payments for goods or services through it total more than $20,000 in more than 200 transactions in the calendar year. Both conditions must be met. The IRS Form 1099-K instructions (revised 12/2026) and IRS Publication 1099 for 2026 give the same two tests. Checked 11 Dec 2026.</p>
+      <p>These examples work without the checker. Each row is one marketplace.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Examples of the 2026 federal 1099-K line">
+        <table style="min-width:0">
+          <thead><tr><th>Sales on one marketplace in 2026</th><th>Over $20,000?</th><th>Over 200?</th><th>Federal form?</th></tr></thead>
+          <tbody id="k-examples">
+          <tr data-usd="25000" data-n="150"><td>$25,000 in 150 transactions</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr data-usd="10000" data-n="400"><td>$10,000 in 400 transactions</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr data-usd="20000" data-n="200"><td>$20,000.00 in 200 transactions</td><td>No, exactly at it</td><td>No, exactly at it</td><td>No</td></tr>
+          <tr data-usd="20000.01" data-n="201"><td>$20,000.01 in 201 transactions</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr data-usd="12000" data-n="250"><td>$12,000 on eBay and $12,000 on Poshmark, 250 transactions on each</td><td>No, on each</td><td>Yes, on each</td><td>No, from either one</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The line comes from the One, Big, Beautiful Bill. The IRS says the law "retroactively reinstated" the threshold that applied before the American Rescue Plan Act of 2021. That replaced the $600 rule.</p>
+      <p>Older pages may still show $600 or $2,500. Even one IRS page, the web version of the 2025 General Instructions for Certain Information Returns, still lists "more than $2,500" in a table written before the law changed. Newer IRS sources say more than $20,000 and more than 200 transactions.</p>
+
+      <h2 id="per-marketplace">Each marketplace counts only its own sales</h2>
+      <p>The line applies to each platform on its own. The IRS says that if you get paid on different platforms, you could get more than one Form 1099-K.</p>
+      <p>Example: you sell $12,000 on eBay and $12,000 on Poshmark, with 250 transactions on each. Neither one passes $20,000, so neither sends a federal form. Any income from those sales is still taxable.</p>
+      <p>eBay adds up all your eBay accounts under the same tax ID to test the line, then sends a separate form for each account.</p>
+
+      <h2 id="both-tests">Dollars and transactions: both must pass</h2>
+      <p>Passing one test is not enough. $25,000 in 150 transactions gets no federal form, because 150 is not more than 200. $10,000 in 400 transactions gets no federal form, because $10,000 is not more than $20,000.</p>
+      <p>Marketplaces word the line a little differently. The IRS says "more than" for both tests. StockX's help page, written for 2025, says "meet or exceed $20,000" and "200 or more transactions". Poshmark's page for 2025 says "$20,000 or more in gross sales and 200 transactions". The IRS rule is "more than", but because these pages say "or more", a seller at exactly $20,000 or exactly 200 transactions may still get a form.</p>
+
+      <h2 id="states">States with a lower line</h2>
+      <p>The IRS says your state may have a lower reporting line for payment apps and marketplaces. So a form can arrive even when you are under the federal line. These are the states we could confirm with a source. Each line is for sellers who live in that state and is tested on each marketplace on its own.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="States with a lower 1099-K line">
+        <table>
+          <thead><tr><th>State</th><th>Lower line</th><th>Where the number comes from</th></tr></thead>
+          <tbody id="k-states">
+          <tr><td><strong>Arkansas</strong></td><td>$2,500</td><td>Arkansas's general 1099 filing threshold (<a href="https://www.dfa.arkansas.gov/wp-content/uploads/2025_Mag_Media.pdf" rel="nofollow noopener">2025 filing specs</a>, which do not name Form 1099-K). <a href="https://help.etsy.com/hc/en-us/articles/360000336447-What-Do-I-Need-to-Know-About-My-1099-K-Tax-Form" rel="nofollow noopener">Etsy</a> lists $2,500 for 2026.</td></tr>
+          <tr><td><strong>District of Columbia</strong></td><td>$600 or more</td><td><a href="https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025%20MyTax%201099_W2G%20instructions%20v1.0_Final.pdf" rel="nofollow noopener">DC's 2025 filing specs</a> accept Form 1099-K and require copies for $600 or more paid to a DC resident. Etsy lists $600.</td></tr>
+          <tr><td><strong>Illinois</strong></td><td>More than $1,000 and 4 or more transactions</td><td><a href="https://tax.illinois.gov/research/publications/pubs/filing-and-storage-requirements-for-employers-and-payers.html" rel="nofollow noopener">Illinois Department of Revenue</a>.</td></tr>
+          <tr><td><strong>Maryland</strong></td><td>$2,000 or more (some pages say $600)</td><td><a href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&amp;section=10-825&amp;enactments=false" rel="nofollow noopener">Maryland law</a> ties it to the federal line for other 1099 forms, which the IRS puts at $2,000 for 2026 (<a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" rel="nofollow noopener">Publication 1099</a>). Etsy lists $2,000 for 2026. <a href="https://support.poshmark.com/s/article/tax-Form-1099-K-why-am-I-receiving-one?language=en_US" rel="nofollow noopener">Poshmark</a> and <a href="https://stockx.com/help/articles/tax-and-1099-information-for-us-sellers" rel="nofollow noopener">StockX</a> pages for 2025 listed $600.</td></tr>
+          <tr><td><strong>Massachusetts</strong></td><td>$600 or more, any number of transactions</td><td><a href="https://www.mass.gov/info-details/form-1099-filing-requirements" rel="nofollow noopener">Massachusetts Department of Revenue</a>.</td></tr>
+          <tr><td><strong>New Jersey</strong></td><td>$1,000 or more</td><td>New Jersey's general rule for 1099 copies (<a href="https://www.nj.gov/treasury/taxation/pdf/current/njwt.pdf" rel="nofollow noopener">NJ-WT</a>, which does not name Form 1099-K). Etsy lists $1,000.</td></tr>
+          <tr><td><strong>Vermont</strong></td><td>$2,000 or more</td><td><a href="https://tax.vermont.gov/business-and-corp/withholding-tax/1099-k" rel="nofollow noopener">Vermont Department of Taxes</a>. Some marketplace lists for 2025 still showed $600.</td></tr>
+          <tr><td><strong>Virginia</strong></td><td>$600 or $2,000: not settled</td><td>Etsy lists $2,000 for 2026. <a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-356/" rel="nofollow noopener">Virginia law</a> ties it to the federal line for other 1099 forms ($2,000 for 2026), and Virginia <a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-301/" rel="nofollow noopener">follows the federal tax code as of Dec 31, 2025</a>. That points to $2,000, but it is our reading. <a href="https://www.tax.virginia.gov/news/did-you-receive-1099-k-what-you-need-know" rel="nofollow noopener">Virginia Tax's own page</a> is from 2021 and still says $600.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Marketplace lists disagree. <a href="https://www.ebay.com/sellercenter/resources/changes-to-ebay-and-your-1099-k" rel="nofollow noopener">eBay's list</a>, written for 2025, names Arkansas, District of Columbia, Illinois, Maryland, Massachusetts, Montana, New Jersey, Rhode Island, Vermont and Virginia, with no amounts. Poshmark's 2025 list includes Mississippi. StockX's 2025 list includes Missouri at $1,200. Mercari lists no state amounts. We left out Mississippi, Missouri, Montana and Rhode Island because we could not confirm a lower 2026 line for them. Check with your state tax department.</p>
+
+      <h2 id="box-1a">What the form shows, and why it looks bigger than your profit</h2>
+      <p>Box 1a is the gross amount. It is not reduced for fees, refunds, shipping or discounts. The IRS says those are not taxable income and you can subtract them from the gross amount.</p>
+      <p>The amount also does not account for what you paid for the items you sold. To turn a sale into profit, use the <a href="/marge/profit-calculator/">reseller profit calculator</a>.</p>
+      <p>If you resell as a business, the IRS says sole proprietors report these payments on Schedule C, where business costs also go (<a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">IRS: What to do with Form 1099-K</a>). Marge keeps what you paid next to each sale, so the cost is there when you need it.</p>
+
+      <h2 id="when">When and where the forms arrive</h2>
+      <p>Marketplaces must send your copy by January 31 of the year after the sales. January 31, 2027 is a Sunday. Under the IRS rule for weekends, a due date on a weekend moves to the next business day, which makes it Monday, February 1, 2027. That date is our reading: no IRS page we read prints it for Form 1099-K. Last year the IRS moved the date for sending 1099 forms to February 2, 2026, because January 31 was a Saturday.</p>
+      <p>A form posted to your account online by the due date counts as sent on time. Whatnot, Etsy and Poshmark offer the form in your account.</p>
+      <ul>
+        <li><strong>eBay:</strong> by January 31. eBay also sends forms to sellers who meet a state line.</li>
+        <li><strong>Poshmark:</strong> its help page explains how to access the form. Its threshold pages cover tax year 2025.</li>
+        <li><strong>Mercari:</strong> by January 31 of the next year, only when both federal tests are met. Its policy page lists no state amounts and tells sellers to ask a tax advisor.</li>
+        <li><strong>Depop:</strong> Depop's help page did not load for us, so we could not confirm its 2026 wording. Check your Depop account in late January.</li>
+        <li><strong>StockX:</strong> by January 31. Its page covers tax year 2025.</li>
+        <li><strong>Whatnot:</strong> in Seller Hub on January 31, 2027. Only sellers who cashed out through Stripe get a Whatnot form. Sellers who used only PayPal get none from Whatnot; PayPal may send its own Form 1099-K instead.</li>
+        <li><strong>Etsy:</strong> a download by the end of January 2027. Etsy also sends forms to sellers who meet a state line.</li>
+        <li><strong>Facebook Marketplace:</strong> we could not confirm Facebook's 1099-K rules. Meta's help pages did not load for us. The checker uses the IRS line for it.</li>
+      </ul>
+
+      <h2 id="taxable">No form does not mean no tax</h2>
+      <p>The IRS says "all income, no matter the amount, is taxable unless the tax law says it isn't", even if you don't get a Form 1099-K. Even without the form, you must report payments for goods you sell, including personal items such as clothing sold at a gain.</p>
+      <p>A form can also come below the federal line. The IRS says a platform may still send a Form 1099-K for lower amounts. Card payments you take directly, for example with a card reader, have no line at all: even one cent is reported.</p>
+
+      <h2 id="personal">Your own clothes, sold for less than you paid</h2>
+      <p>If you sold a personal item for less than you paid for it, there is no tax on it. The loss can't be deducted either. If those sales show up on a Form 1099-K, the IRS gives two ways to report them: at the top of Schedule 1 (Form 1040), or on Form 8949 with code L and an adjustment that brings the gain or loss to $0, which carries to Schedule D.</p>
+      <p>A personal item sold for more than you paid is taxable. It goes on Form 8949 and Schedule D.</p>
+      <p>Items you bought to resell are reported another way. If you sell both, your own closet and stock you bought to flip, keep a note of which sale is which. The IRS page <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">What to do with Form 1099-K</a> covers each case, and a tax professional can confirm which forms fit you.</p>
+
+      <h2 id="wrong">If the form is wrong</h2>
+      <p>Contact the marketplace that sent it and ask for a corrected form. The IRS says it can't correct your Form 1099-K.</p>
+
+      <h2 id="stay">Is the $20,000 line here to stay?</h2>
+      <p>The IRS says the law brought back the pre-2021 line retroactively, and it applies to tax year 2026. Laws can change. Every number on this page was checked on 11 Dec 2026.</p>
+
+      <div class="answer">
+        <p><strong>An estimate, not tax advice.</strong> This page and the checker only estimate whether a marketplace will send you a form. They do not tell you what you owe. Read the IRS page <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k" rel="nofollow noopener">Understanding your Form 1099-K</a> and ask a tax professional about your own case. Your income is taxable whether or not a form arrives.</p>
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What is the 1099-K threshold for 2026?</h3>
+      <p>More than $20,000 in payments and more than 200 transactions on one marketplace in the 2026 calendar year. Both tests must pass. Some states use a lower line.</p>
+      <h3>Is the threshold per marketplace or for all my sales together?</h3>
+      <p>Per marketplace. Each one tests only your sales on it. $12,000 on eBay and $12,000 on Poshmark means no federal form from either. Any income from those sales is still taxable.</p>
+      <h3>Can I get a 1099-K below $20,000?</h3>
+      <p>Yes. The IRS says a platform may still send one for lower amounts, and some states use a lower line, such as Massachusetts at $600 or more.</p>
+      <h3>If I don't get a 1099-K, do I still owe tax?</h3>
+      <p>Income is taxable whether or not a form arrives. The IRS says all income is taxable unless the tax law says it isn't, even if you don't get a Form 1099-K.</p>
+      <h3>Is selling my own clothes for less than I paid taxed?</h3>
+      <p>No. The IRS says a personal item sold for less than you paid creates no tax, and the loss can't be deducted. A personal item sold at a gain is taxable.</p>
+      <h3>When will my 2026 Form 1099-K arrive?</h3>
+      <p>The IRS says by January 31 of the next year. January 31, 2027 is a Sunday, so under the IRS weekend rule the due date becomes Monday, February 1, 2027 (our reading). Whatnot, Etsy and Poshmark offer the form in your account.</p>
+
+      <div class="answer">
+        <p>Marge's Expert plan shows this for each marketplace from your own sales log: your transactions and gross for the year next to the federal 1099-K line. Expert is a paid plan inside the app.</p>
+        <div class="cta">
+          <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_1099k">Download on the App Store</a>
+          <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_1099k">Get it on Google Play</a>
+        </div>
+        <p class="meta" style="margin-top:14px">How sales get in: you log each sale yourself, or bring in past sales from a marketplace sales export file (CSV). It tracks the federal line, not state lines.</p>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>IRS, Understanding your Form 1099-K: <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/understanding-your-form-1099-k</a>, checked 11 Dec 2026</li>
+        <li>IRS, Form 1099-K FAQs: General information: <a href="https://www.irs.gov/newsroom/form-1099-k-faqs-general-information" rel="nofollow noopener">https://www.irs.gov/newsroom/form-1099-k-faqs-general-information</a>, checked 11 Dec 2026</li>
+        <li>IRS, Instructions for Form 1099-K (Rev. 12/2026): <a href="https://www.irs.gov/instructions/i1099k" rel="nofollow noopener">https://www.irs.gov/instructions/i1099k</a>, checked 11 Dec 2026</li>
+        <li>IRS, Publication 1099 (2026): <a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" rel="nofollow noopener">https://www.irs.gov/pub/irs-pdf/p1099.pdf</a>, checked 11 Dec 2026</li>
+        <li>IRS, Form 1099-K FAQs: Third party filers: <a href="https://www.irs.gov/newsroom/form-1099-k-faqs-third-party-filers-of-form-1099-k" rel="nofollow noopener">https://www.irs.gov/newsroom/form-1099-k-faqs-third-party-filers-of-form-1099-k</a>, checked 11 Dec 2026</li>
+        <li>IRS, General Instructions for Certain Information Returns: <a href="https://www.irs.gov/instructions/i1099gi" rel="nofollow noopener">https://www.irs.gov/instructions/i1099gi</a>, checked 11 Dec 2026</li>
+        <li>IRS, What to do with Form 1099-K: <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/what-to-do-with-form-1099-k</a>, checked 11 Dec 2026</li>
+        <li>IRS, Form 1099-K FAQs: What to do if you receive a Form 1099-K: <a href="https://www.irs.gov/newsroom/form-1099-k-faqs-what-to-do-if-you-receive-a-form-1099-k" rel="nofollow noopener">https://www.irs.gov/newsroom/form-1099-k-faqs-what-to-do-if-you-receive-a-form-1099-k</a>, checked 11 Dec 2026</li>
+        <li>Arkansas DFA, 2025 filing specifications: <a href="https://www.dfa.arkansas.gov/wp-content/uploads/2025_Mag_Media.pdf" rel="nofollow noopener">https://www.dfa.arkansas.gov/wp-content/uploads/2025_Mag_Media.pdf</a>, checked 11 Dec 2026</li>
+        <li>DC Office of Tax and Revenue, 2025 1099 filing instructions: <a href="https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025%20MyTax%201099_W2G%20instructions%20v1.0_Final.pdf" rel="nofollow noopener">https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025%20MyTax%201099_W2G%20instructions%20v1.0_Final.pdf</a>, checked 11 Dec 2026</li>
+        <li>Illinois Department of Revenue, Filing and storage requirements: <a href="https://tax.illinois.gov/research/publications/pubs/filing-and-storage-requirements-for-employers-and-payers.html" rel="nofollow noopener">https://tax.illinois.gov/research/publications/pubs/filing-and-storage-requirements-for-employers-and-payers.html</a>, checked 11 Dec 2026</li>
+        <li>Maryland Code, Tax-General 10-825: <a href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&amp;section=10-825&amp;enactments=false" rel="nofollow noopener">https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&amp;section=10-825&amp;enactments=false</a>, checked 11 Dec 2026</li>
+        <li>Massachusetts DOR, Form 1099 filing requirements: <a href="https://www.mass.gov/info-details/form-1099-filing-requirements" rel="nofollow noopener">https://www.mass.gov/info-details/form-1099-filing-requirements</a>, checked 11 Dec 2026</li>
+        <li>New Jersey Division of Taxation, NJ-WT: <a href="https://www.nj.gov/treasury/taxation/pdf/current/njwt.pdf" rel="nofollow noopener">https://www.nj.gov/treasury/taxation/pdf/current/njwt.pdf</a>, checked 11 Dec 2026</li>
+        <li>Vermont Department of Taxes, 1099-K: <a href="https://tax.vermont.gov/business-and-corp/withholding-tax/1099-k" rel="nofollow noopener">https://tax.vermont.gov/business-and-corp/withholding-tax/1099-k</a>, checked 11 Dec 2026</li>
+        <li>Code of Virginia 58.1-356: <a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-356/" rel="nofollow noopener">https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-356/</a>, checked 11 Dec 2026</li>
+        <li>Code of Virginia 58.1-301: <a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-301/" rel="nofollow noopener">https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-301/</a>, checked 11 Dec 2026</li>
+        <li>Virginia Tax, Did you receive a 1099-K? (2021): <a href="https://www.tax.virginia.gov/news/did-you-receive-1099-k-what-you-need-know" rel="nofollow noopener">https://www.tax.virginia.gov/news/did-you-receive-1099-k-what-you-need-know</a>, checked 11 Dec 2026</li>
+        <li>eBay, Form 1099-K: <a href="https://www.ebay.com/help/selling/taxes/ebay-form-1099k?id=4794" rel="nofollow noopener">https://www.ebay.com/help/selling/taxes/ebay-form-1099k?id=4794</a>, checked 11 Dec 2026</li>
+        <li>eBay Seller Center, Changes to eBay and your 1099-K: <a href="https://www.ebay.com/sellercenter/resources/changes-to-ebay-and-your-1099-k" rel="nofollow noopener">https://www.ebay.com/sellercenter/resources/changes-to-ebay-and-your-1099-k</a>, checked 11 Dec 2026</li>
+        <li>Poshmark, Why am I receiving a Form 1099-K?: <a href="https://support.poshmark.com/s/article/tax-Form-1099-K-why-am-I-receiving-one?language=en_US" rel="nofollow noopener">https://support.poshmark.com/s/article/tax-Form-1099-K-why-am-I-receiving-one?language=en_US</a>, checked 11 Dec 2026</li>
+        <li>Poshmark, How to access your 1099-K: <a href="https://support.poshmark.com/s/article/How-to-access-1099k?language=en_US" rel="nofollow noopener">https://support.poshmark.com/s/article/How-to-access-1099k?language=en_US</a>, checked 11 Dec 2026</li>
+        <li>Mercari, 1099-K FAQs: <a href="https://www.mercari.com/us/help_center/article/163/" rel="nofollow noopener">https://www.mercari.com/us/help_center/article/163/</a>, checked 11 Dec 2026</li>
+        <li>Mercari, 1099-K reporting policy: <a href="https://www.mercari.com/us/help_center/topics/account/policies/1099-k-reporting-policy-and-disclosure-information/" rel="nofollow noopener">https://www.mercari.com/us/help_center/topics/account/policies/1099-k-reporting-policy-and-disclosure-information/</a>, checked 11 Dec 2026</li>
+        <li>Depop, Receiving your 1099-K from Stripe: <a href="https://depophelp.zendesk.com/hc/en-gb/articles/10607447026193-Receiving-your-1099-K-from-Stripe" rel="nofollow noopener">https://depophelp.zendesk.com/hc/en-gb/articles/10607447026193-Receiving-your-1099-K-from-Stripe</a>, checked 11 Dec 2026</li>
+        <li>StockX, Tax and 1099 information for US sellers: <a href="https://stockx.com/help/articles/tax-and-1099-information-for-us-sellers" rel="nofollow noopener">https://stockx.com/help/articles/tax-and-1099-information-for-us-sellers</a>, checked 11 Dec 2026</li>
+        <li>Whatnot, 2026 Form 1099-K for U.S. sellers: <a href="https://help.whatnot.com/hc/en-us/articles/31543985599245-2026-Form-1099-K-for-U-S-Sellers" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/31543985599245-2026-Form-1099-K-for-U-S-Sellers</a>, checked 11 Dec 2026</li>
+        <li>Etsy, What do I need to know about my 1099-K tax form?: <a href="https://help.etsy.com/hc/en-us/articles/360000336447-What-Do-I-Need-to-Know-About-My-1099-K-Tax-Form" rel="nofollow noopener">https://help.etsy.com/hc/en-us/articles/360000336447-What-Do-I-Need-to-Know-About-My-1099-K-Tax-Form</a>, checked 11 Dec 2026</li>
+      </ul>
+      <p class="meta">Updated 11 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot, Etsy or Meta. Informational only: an estimate, not tax or accounting advice.</p>
+<script id="k-rule">
+// Pure rule + state data. check_1099k.mjs evaluates this block in node.
+var K_LINE_CENTS = 2000000, K_LINE_COUNT = 200;
+function toCents(usd) { return Math.round(usd * 100); }
+function federalPassed(usd, count) { return toCents(usd) > K_LINE_CENTS && count > K_LINE_COUNT; }
+var DFA_AR = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_Mag_Media.pdf",
+  WHATNOT = "https://help.whatnot.com/hc/en-us/articles/31543985599245-2026-Form-1099-K-for-U-S-Sellers",
+  ETSY = "https://help.etsy.com/hc/en-us/articles/360000336447-What-Do-I-Need-to-Know-About-My-1099-K-Tax-Form",
+  P1099 = "https://www.irs.gov/pub/irs-pdf/p1099.pdf";
+// line: dollars, reached at "or more" unless over:true. alt: a lower figure some marketplaces use.
+var K_STATES = {
+  AR: { name: "Arkansas", line: 2500, text: "$2,500", src: [DFA_AR, ETSY] },
+  DC: { name: "District of Columbia", line: 600, text: "$600 or more", src: ["https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025%20MyTax%201099_W2G%20instructions%20v1.0_Final.pdf", ETSY] },
+  IL: { name: "Illinois", line: 1000, over: true, minCount: 4, text: "more than $1,000 and 4 or more transactions", src: ["https://tax.illinois.gov/research/publications/pubs/filing-and-storage-requirements-for-employers-and-payers.html"] },
+  MD: { name: "Maryland", line: 2000, text: "$2,000 or more", alt: 600, altWho: "which Poshmark and StockX listed for 2025", src: ["https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-825&enactments=false", P1099, ETSY] },
+  MA: { name: "Massachusetts", line: 600, text: "$600 or more, any number of transactions", src: ["https://www.mass.gov/info-details/form-1099-filing-requirements"] },
+  NJ: { name: "New Jersey", line: 1000, text: "$1,000 or more", src: ["https://www.nj.gov/treasury/taxation/pdf/current/njwt.pdf", ETSY] },
+  VT: { name: "Vermont", line: 2000, text: "$2,000 or more", src: ["https://tax.vermont.gov/business-and-corp/withholding-tax/1099-k"] },
+  VA: { name: "Virginia", line: 2000, text: "$2,000 or more, Etsy's figure", alt: 600, altWho: "which Virginia Tax's 2021 page still gives", src: ["https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-356/", "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-301/", "https://www.tax.virginia.gov/news/did-you-receive-1099-k-what-you-need-know", P1099, ETSY] }
+};
+// 2 = state line reached, 1 = only the lower alt figure reached, 0 = neither
+function stateLevel(code, usd, count) {
+  var s = K_STATES[code];
+  if (!s || count < (s.minCount || 0)) return 0;
+  var c = toCents(usd), line = s.line * 100;
+  if (s.over ? c > line : c >= line) return 2;
+  return s.alt && c >= s.alt * 100 ? 1 : 0;
+}
+</script>
+<script>
+(function () {
+  var f = document.getElementById("k1099");
+  if (!f) return;
+  var NOTES = {
+    ebay: "eBay adds up all your eBay accounts under one tax ID.",
+    depop: "We could not confirm Depop's own wording. This uses the IRS line.",
+    whatnot: "Only payouts cashed out through Stripe count. Sellers paid only through PayPal get no Whatnot form; PayPal may send its own.",
+    facebook: "We could not confirm Facebook's own 1099-K rules. This uses the IRS line.",
+    other: "Check that marketplace's help page for its own wording."
+  };
+  function num(name, whole) {
+    var v = parseFloat(String(f.elements[name].value || "").replace(/[$,\s]/g, ""));
+    if (!isFinite(v) || v < 0) return 0;
+    return whole ? Math.floor(v) : v;
+  }
+  function usd(v) { return v.toLocaleString("en-US", { style: "currency", currency: "USD" }); }
+  function whole(v) { return "$" + v.toLocaleString("en-US"); }
+  function run() {
+    var code = f.elements.state.value, st = K_STATES[code], passed = [], total = 0, any = false;
+    Array.prototype.forEach.call(f.querySelectorAll("fieldset[data-m]"), function (fs) {
+      var key = fs.getAttribute("data-m"), name = fs.querySelector("legend").textContent;
+      var sales = num(key + "-usd"), n = num(key + "-n", true), out = "";
+      if (sales || n) {
+        any = true; total += sales;
+        if (federalPassed(sales, n)) {
+          passed.push(name);
+          out = "Federal form expected: over $20,000 and over 200 transactions.";
+        } else {
+          var miss = [];
+          if (toCents(sales) <= K_LINE_CENTS) miss.push("not over $20,000");
+          if (n <= K_LINE_COUNT) miss.push("not over 200 transactions");
+          out = "No federal form: " + miss.join(", ") + ".";
+          if (toCents(sales) >= K_LINE_CENTS && n >= K_LINE_COUNT) out += " You are right at the line. The IRS says \"more than\", but some marketplaces word it \"or more\", so a form is possible.";
+          if (st) {
+            var lvl = stateLevel(code, sales, n);
+            if (lvl === 2) out += " " + st.name + " line (" + st.text + ") reached: a state form from " + name + " is possible.";
+            else if (lvl === 1) out += " Below " + st.name + "'s " + whole(st.line) + " line, but at or above " + whole(st.alt) + ", " + st.altWho + ". A form is possible.";
+            else out += " Below the " + st.name + " line (" + st.text + ").";
+            if (key === "mercari") out += " Mercari's policy page mentions state filing only for sellers past the federal line.";
+          }
+        }
+        if (NOTES[key]) out += " " + NOTES[key];
+      }
+      document.getElementById("r-" + key).textContent = out;
+    });
+    var s = document.getElementById("k-summary");
+    if (!any) { s.innerHTML = "<strong>Enter your numbers to see a result for each marketplace.</strong>"; return; }
+    s.textContent = (passed.length ? "Federal forms to expect: " + passed.join(", ") + "." : "No marketplace passes the federal line.") +
+      " You entered " + usd(total) + " in all. There is no combined line: each marketplace counts only its own sales. Your income is taxable whether or not a form arrives.";
+  }
+  f.addEventListener("input", run);
+  f.addEventListener("change", run);
+  run();
+})();
+</script>
+      <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/profit-calculator/">Profit calculator</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 1099-K threshold for 2026?","acceptedAnswer":{"@type":"Answer","text":"More than $20,000 in payments and more than 200 transactions on one marketplace in the 2026 calendar year. Both tests must pass. Some states use a lower line."}},{"@type":"Question","name":"Is the threshold per marketplace or for all my sales together?","acceptedAnswer":{"@type":"Answer","text":"Per marketplace. Each one tests only your sales on it. $12,000 on eBay and $12,000 on Poshmark means no federal form from either. Any income from those sales is still taxable."}},{"@type":"Question","name":"Can I get a 1099-K below $20,000?","acceptedAnswer":{"@type":"Answer","text":"Yes. The IRS says a platform may still send one for lower amounts, and some states use a lower line, such as Massachusetts at $600 or more."}},{"@type":"Question","name":"If I don't get a 1099-K, do I still owe tax?","acceptedAnswer":{"@type":"Answer","text":"Income is taxable whether or not a form arrives. The IRS says all income is taxable unless the tax law says it isn't, even if you don't get a Form 1099-K."}},{"@type":"Question","name":"Is selling my own clothes for less than I paid taxed?","acceptedAnswer":{"@type":"Answer","text":"No. The IRS says a personal item sold for less than you paid creates no tax, and the loss can't be deducted. A personal item sold at a gain is taxable."}},{"@type":"Question","name":"When will my 2026 Form 1099-K arrive?","acceptedAnswer":{"@type":"Answer","text":"The IRS says by January 31 of the next year. January 31, 2027 is a Sunday, so under the IRS weekend rule the due date becomes Monday, February 1, 2027 (our reading). Whatnot, Etsy and Poshmark offer the form in your account."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"1099-K checker","item":"https://apogeelabs.org/marge/1099-k-checker/"}]}</script>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
