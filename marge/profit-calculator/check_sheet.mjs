@@ -47,7 +47,7 @@ eq("fee from fees.js", col["Platform fees"], money(fee));
 const profit = c("Sold price") + c("Buyer-paid shipping") - fee - c("Cost (with tax)") - c("Shipping label you paid") - c("Other costs");
 eq("profit", col["Profit"], money(profit));
 eq("days to sell", Number(col["Days to sell"]), (Date.parse(col["Date sold"]) - Date.parse(col["Date bought"])) / 864e5);
-for (const t of [`$${money(fee)}</strong>`, `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 8 Dec 2026", "IRS pages checked 11 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
+for (const t of [`$${money(fee)}</strong> before sales tax.`, "Got a Form 1099-K? It shows the gross amount, not your profit.", "as plain values. Paste the two <a href=\"#formula\">formulas below</a>", "Facebook Marketplace local pickup:</strong> no fee and no shipping", "sold items are never limited", `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 8 Dec 2026", "IRS pages checked 11 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
   eq("text has " + t, html.includes(t), true);
 
 // FAQ JSON-LD = visible FAQ, with the question wording from the AI-answer baseline (q07, q08, q10)
@@ -83,6 +83,8 @@ for (const u of new Set(irs)) {
   eq("irs.gov " + u, u.startsWith("https://www.irs.gov/"), true);
   eq("in Sources " + u, srcList.includes(`href="${u}"`), true);
 }
+// the start-plus-purchases-minus-end formula is cited to Publication 334 (the Schedule C instructions do not spell it out)
+eq("COGS formula cites Pub 334", /lines 35 to 42; <a href="https:\/\/www\.irs\.gov\/publications\/p334"/.test(taxes), true);
 eq("1099-K point links checker", taxes.includes('href="/marge/1099-k-checker/"'), true);
 eq("not tax advice once", (html.match(/not tax advice/gi) || []).length, 1);
 eq("check with a tax pro once", (html.match(/check with a tax pro/gi) || []).length, 1);
