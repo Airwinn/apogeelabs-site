@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reseller Spreadsheet or App? Track Cost of Goods and Profit</title>
+<meta name="description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/reseller-spreadsheet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/reseller-spreadsheet/">
+<meta property="og:title" content="Reseller Spreadsheet or App? Track Cost of Goods and Profit">
+<meta property="og:description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reseller Spreadsheet or App? Track Cost of Goods and Profit">
+<meta name="twitter:description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../#marge">Marge</a>
+    <a href="../../#ribh">Ribh</a>
+    <a href="../../#notch">Notch</a>
+    <a href="../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; Reseller spreadsheet</p>
+      <h1>Reseller spreadsheet or app? How to track cost of goods and real profit</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. IRS pages checked 11 Dec 2026, eBay fee rule checked 8 Dec 2026.</p>
+
+      <div class="answer">
+        <p><strong>Short answer.</strong> A spreadsheet is enough if you keep one row per item and fill it in the day you buy and the day you sell. Profit on each item is the sold price plus the shipping the buyer paid, minus platform fees, what you paid for the item (sales tax included), the shipping label and other costs. An app saves time once you sell on several marketplaces with different fee rules, or the sheet keeps falling behind.</p>
+        <p>Copy the <a href="#layout">13 columns below</a> or <a href="reseller-spreadsheet.csv" download>download the CSV template</a>.</p>
+      </div>
+
+      <h2 id="layout">The layout: one row per item</h2>
+      <p>Fill in the first four columns the day you buy, the rest the day it sells. A row with no date sold is an item still in your stock.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Reseller spreadsheet columns with an example row">
+        <table style="min-width:0">
+          <thead><tr><th>Column</th><th>What to enter</th><th>Example row</th></tr></thead>
+          <tbody id="sheet-columns">
+          <tr><td><strong>Date bought</strong></td><td>The day you paid for it.</td><td>2026-11-02</td></tr>
+          <tr><td><strong>Source</strong></td><td>Where you bought it: thrift store, garage sale, estate sale, online.</td><td>Thrift store</td></tr>
+          <tr><td><strong>Item</strong></td><td>A name you will recognize, with size or model.</td><td>Denim jacket size M</td></tr>
+          <tr><td><strong>Cost (with tax)</strong></td><td>What you paid, sales tax included. For a bundle or lot, split the total across its items.</td><td>10.70</td></tr>
+          <tr><td><strong>Date sold</strong></td><td>Empty until it sells.</td><td>2026-11-18</td></tr>
+          <tr><td><strong>Platform</strong></td><td>Where it sold.</td><td>eBay</td></tr>
+          <tr><td><strong>Sold price</strong></td><td>The item price the buyer paid, before shipping and sales tax.</td><td>45.00</td></tr>
+          <tr><td><strong>Buyer-paid shipping</strong></td><td>What the buyer paid you for shipping.</td><td>8.00</td></tr>
+          <tr><td><strong>Platform fees</strong></td><td>Every fee the platform took on the order. Copy it from the order or payout report.</td><td>7.61</td></tr>
+          <tr><td><strong>Shipping label you paid</strong></td><td>The label, even when the platform takes it out of your payout.</td><td>7.85</td></tr>
+          <tr><td><strong>Other costs</strong></td><td>Mailer, tape, a promoted listing or boost on this item.</td><td>0.50</td></tr>
+          <tr><td><strong>Profit</strong></td><td>The formula below.</td><td>26.34</td></tr>
+          <tr><td><strong>Days to sell</strong></td><td>Date sold minus date bought.</td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="reseller-spreadsheet.csv" download>Download the template (CSV, 1 KB)</a>: the header row and the example row above. It opens in Google Sheets, Excel or Numbers. No sign-up, no email.</p>
+
+      <h2 id="formula">The profit formula</h2>
+      <p><strong>Profit</strong> = sold price + buyer-paid shipping &minus; platform fees &minus; cost (with tax) &minus; shipping label you paid &minus; other costs.</p>
+      <p><strong>Days to sell</strong> = date sold &minus; date bought.</p>
+      <p>In the template, Profit is column L and Days to sell is column M. Paste these into row 2 and copy them down. They stay empty until the item sells:</p>
+      <ul>
+        <li>Profit (L2): <code>=IF(E2="","",G2+H2-I2-D2-J2-K2)</code></li>
+        <li>Days to sell (M2): <code>=IF(E2="","",E2-A2)</code></li>
+      </ul>
+      <p>At the end of the year, filter Date sold to that year. The sum of Cost on those rows is what the items you sold that year cost you. The rows with no date sold are your stock on hand.</p>
+
+      <h2 id="example">Worked example: a thrift store jacket sold on eBay</h2>
+      <p>You buy a denim jacket at a thrift store on November 2, 2026: $10.00 plus $0.70 sales tax, so the cost is $10.70. It sells on eBay on November 18 for $45.00, and the buyer pays $8.00 for shipping. You pay $7.85 for the label and $0.50 for a mailer.</p>
+      <ul>
+        <li><strong>Platform fee:</strong> eBay charges 13.6% + $0.40 per order on most categories for sales over $10.00, on the item plus the buyer's shipping. $53.00 &times; 13.6% = $7.21, plus $0.40 = <strong>$7.61</strong>.</li>
+        <li><strong>Profit:</strong> $45.00 + $8.00 &minus; $7.61 &minus; $10.70 &minus; $7.85 &minus; $0.50 = <strong>$26.34</strong>.</li>
+        <li><strong>Days to sell:</strong> November 2 to November 18 = <strong>16</strong>.</li>
+      </ul>
+      <p class="meta">eBay fee rule checked 8 Dec 2026 on eBay's selling fees page (see Sources), the same rule as our <a href="/marge/profit-calculator/">reseller profit calculator</a>. eBay also charges its percentage on the sales tax the buyer pays, so the fee on your eBay order will be slightly higher than $7.61. In your sheet, copy the fee from the order or payout report.</p>
+
+      <h2 id="shipping">Shipping and fees differ by marketplace</h2>
+      <ul>
+        <li><strong>eBay, Mercari, Depop and shipped Facebook Marketplace orders:</strong> the platform fee is charged on the item price plus the buyer's shipping.</li>
+        <li><strong>Poshmark:</strong> the buyer's shipping goes straight to the label. Leave both shipping columns at 0, unless you cover a shipping discount: enter that as Shipping label you paid.</li>
+        <li><strong>StockX:</strong> shipping is deducted from your payout. Enter it as Shipping label you paid.</li>
+        <li><strong>Whatnot (entry tier):</strong> the 8% commission is on the item only. The 2.9% + $0.30 processing fee is on the item and the buyer's shipping.</li>
+      </ul>
+      <p>Each rule, with worked examples, is on our fee calculators: <a href="/marge/poshmark-fee-calculator/">Poshmark</a>, <a href="/marge/mercari-fee-calculator/">Mercari</a>, <a href="/marge/depop-fee-calculator/">Depop</a>, <a href="/marge/stockx-fee-calculator/">StockX</a> and <a href="/marge/whatnot-fee-calculator/">Whatnot</a>.</p>
+
+      <h2 id="taxes">Taxes: cost of goods basics for a part-time flipper</h2>
+      <p>What the IRS pages say, in plain words. Each point links to the page it comes from.</p>
+      <ul>
+        <li><strong>You are taxed on profit, not on what buyers paid.</strong> If you sell goods as a self-employed seller, the IRS says you are considered a sole proprietor and report on Schedule C (<a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">What to do with Form 1099-K</a>). On Schedule C you subtract returns and cost of goods sold from your gross receipts to get gross profit (<a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">Publication 334</a>), then your business expenses. The net profit goes on Schedule 1 and Schedule SE (<a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow noopener">Schedule C instructions</a>).</li>
+        <li><strong>Fees and shipping come off the gross.</strong> Box 1a of a Form 1099-K is the gross amount, not adjusted for fees, refunds, shipping or discounts. The IRS says those are not taxable income and you can deduct them from the gross amount (<a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">What to do with Form 1099-K</a>). Will a marketplace send you a 1099-K for 2026? <a href="/marge/1099-k-checker/">Check each marketplace with the 1099-K checker</a>. With or without a form, the IRS says you must report payments for goods you sold.</li>
+        <li><strong>Sales tax you paid is part of the item's cost.</strong> Publication 334 says sales tax on merchandise bought for resale is part of the cost of the merchandise (<a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">Publication 334</a>). That is why the Cost column includes the tax.</li>
+        <li><strong>Inventory you still hold is not yet a deduction.</strong> If you buy merchandise to sell, the IRS says you generally take inventories into account at the beginning and end of the year: cost of goods sold is your inventory at the start of the year, plus what you bought (and a few other costs), minus your inventory at the end (Schedule C, Part III, lines 35 to 42; <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow noopener">Schedule C instructions</a>). A small business can choose not to keep an inventory and treat it as non-incidental materials and supplies instead; Publication 334 says those are deducted in the year you provide the items to your customers (<a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">Publication 334</a>). Under either of these two methods, a jacket still on your rack on December 31 is not part of that year's cost of goods sold.</li>
+        <li><strong>Keep the receipts.</strong> For purchases, the IRS says your documents should show who you paid, the amount, proof of payment, the date and what you bought. Cash register receipts and credit card receipts or statements are on its list (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" rel="nofollow noopener">What kind of records should I keep</a>). Keep records as long as you need them to prove the income or deductions on a return (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" rel="nofollow noopener">Recordkeeping</a>). Keep the marketplace order reports too.</li>
+        <li><strong>Self-employment tax starts at $400.</strong> The IRS says you must pay self-employment tax and file Schedule SE if your net earnings from self-employment were $400 or more (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow noopener">Self-employment tax</a>).</li>
+        <li><strong>Your own closet is a different case.</strong> A personal item sold for less than you paid creates no tax, and it is reported another way (<a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">What to do with Form 1099-K</a>). Keep those sales out of your flipping sheet, or mark them.</li>
+      </ul>
+      <div class="answer">
+        <p><strong>This is not tax advice, check with a tax pro</strong> about your own return. This section only restates the IRS pages linked above.</p>
+      </div>
+
+      <h2 id="spreadsheet-or-app">When a spreadsheet is enough, and when an app saves time</h2>
+      <p>The IRS does not ask for a particular tool. It says "except in a few cases, the law does not require any special kind of records", and that you may choose any system that clearly shows your income and expenses (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" rel="nofollow noopener">Recordkeeping</a>). So the choice comes down to your time.</p>
+      <h3>A spreadsheet is enough when</h3>
+      <ul>
+        <li>You sell a handful of items a week on one or two marketplaces.</li>
+        <li>You update it the day you buy and the day you sell.</li>
+        <li>You don't mind copying each fee from the order report.</li>
+        <li>You are fine building the year-end sums yourself.</li>
+      </ul>
+      <h3>An app saves time when</h3>
+      <ul>
+        <li>You sell on several marketplaces, each with its own fee rule: Poshmark's $2.95 under $15, eBay's per-order fee, Whatnot's processing fee on shipping.</li>
+        <li>You want to log an item at the thrift store, on your phone, instead of at a desk later.</li>
+        <li>You want days to sell, the cash tied up in unsold stock and totals per marketplace without writing formulas.</li>
+        <li>You buy bundles or lots, take returns or sell part of a lot.</li>
+        <li>The sheet keeps falling behind. A buy you never logged is a cost missing from your records.</li>
+      </ul>
+
+      <h2 id="marge">Where Marge does the same thing</h2>
+      <p>Marge is the app we make. Each column of the sheet has a place in it:</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Spreadsheet columns and where they are in Marge">
+        <table style="min-width:0">
+          <thead><tr><th>In your sheet</th><th>In Marge</th></tr></thead>
+          <tbody>
+          <tr><td>Date bought, source, item, cost</td><td>Log a buy: add the item with a photo or a barcode scan, what you paid and where.</td></tr>
+          <tr><td>Date sold, platform, sold price</td><td>Mark it sold and pick the marketplace.</td></tr>
+          <tr><td>Platform fees</td><td>Fee presets for eBay, Poshmark, Mercari, Depop, Whatnot, StockX and Facebook Marketplace, small-sale fees included, or your own fee for any other platform.</td></tr>
+          <tr><td>Shipping label, other costs</td><td>Shipping and other costs on each sale.</td></tr>
+          <tr><td>Profit, days to sell</td><td>Net profit, ROI, margin and days to sell for every item.</td></tr>
+          <tr><td>Rows with no date sold</td><td>Your inventory, and the cash tied up in it on the dashboard.</td></tr>
+          <tr><td>Year-end sums</td><td>Expert, a paid plan: a yearly tax summary with cost of goods sold for the year you pick, ready to export for your bookkeeping, profit and loss for any period, and a 1099-K counter per marketplace.</td></tr>
+          <tr><td>The sheet itself</td><td>Bring in past sales from a spreadsheet or a marketplace sales export (CSV or Excel). Export your items and sales to CSV at any time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="answer">
+        <div style="display:flex;gap:10px;margin:0">
+          <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-inventory.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge inventory list with days held and cost for each item" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+        </div>
+        <p class="meta" style="margin:10px 0 0">In the app, "Fees &amp; costs" on a sale adds the marketplace fee, the shipping label and other costs together, so it is higher than the platform fee alone.</p>
+        <div class="cta">
+          <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_sheet">Download on the App Store</a>
+          <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_sheet">Get it on Google Play</a>
+        </div>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Up to 15 unsold items at a time without a subscription. Pro and Expert are paid plans inside the app.</p>
+      </div>
+
+      <h2 id="tools">Calculators and checkers</h2>
+      <ul>
+        <li><a href="/marge/profit-calculator/">Reseller profit calculator</a>: eBay, Poshmark, Mercari, Depop, StockX, Whatnot and Facebook Marketplace</li>
+        <li><a href="/marge/poshmark-fee-calculator/">Poshmark fee calculator</a></li>
+        <li><a href="/marge/mercari-fee-calculator/">Mercari fee calculator</a></li>
+        <li><a href="/marge/depop-fee-calculator/">Depop fee calculator</a></li>
+        <li><a href="/marge/stockx-fee-calculator/">StockX fee calculator</a></li>
+        <li><a href="/marge/whatnot-fee-calculator/">Whatnot fee calculator</a></li>
+        <li><a href="/marge/1099-k-checker/">1099-K checker</a>: will each marketplace send you a form for 2026?</li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Should I track my reselling business in a spreadsheet or use an app?</h3>
+      <p>A spreadsheet is enough if you keep one row per item and update it the day you buy and the day you sell. The IRS does not require a special kind of records, only records that clearly show your income and expenses. An app saves time when you sell on several marketplaces with different fee rules, or want inventory and yearly totals without building formulas.</p>
+      <h3>How do I keep track of cost of goods and profit for my reselling side hustle?</h3>
+      <p>Log each item the day you buy it, with what you paid including sales tax. When it sells, add the sold price, the shipping the buyer paid, the platform fees, the shipping label and other costs. Profit is the sold price plus buyer-paid shipping, minus fees, cost, label and other costs. Items you have not sold yet stay in your inventory.</p>
+      <h3>I flip thrift store finds part time. What's the easiest way to know my real profit for taxes?</h3>
+      <p>Keep one row per item and keep your thrift receipts. At the end of the year, the items you sold that year give you sales, fees and cost; items still on hand are not part of that year's cost of goods sold. The IRS says sole proprietors report on Schedule C, and self-employment tax applies once net earnings from self-employment reach $400.</p>
+      <h3>Do I pay tax on the whole amount on my Form 1099-K?</h3>
+      <p>Not on the whole amount. Box 1a is the gross amount, not adjusted for fees, refunds or shipping. The IRS says those are not taxable income and you can deduct them from the gross amount. As a reseller, the cost of the items you sold also comes off on Schedule C.</p>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>IRS, What to do with Form 1099-K: <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/what-to-do-with-form-1099-k</a>, checked 11 Dec 2026</li>
+        <li>IRS, Publication 334 (2025), Tax Guide for Small Business: <a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">https://www.irs.gov/publications/p334</a>, checked 11 Dec 2026</li>
+        <li>IRS, Instructions for Schedule C (Form 1040) (2026): <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow noopener">https://www.irs.gov/instructions/i1040sc</a>, checked 11 Dec 2026</li>
+        <li>IRS, What kind of records should I keep: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep</a>, checked 11 Dec 2026</li>
+        <li>IRS, Recordkeeping: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping</a>, checked 11 Dec 2026</li>
+        <li>IRS, Self-employment tax (Social Security and Medicare taxes): <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes</a>, checked 11 Dec 2026</li>
+        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked 8 Dec 2026</li>
+      </ul>
+      <p class="meta">Updated 11 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Fee rules for the other marketplaces are on each calculator page, with its own check date.</p>
+      <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/profit-calculator/">Profit calculator</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I track my reselling business in a spreadsheet or use an app?","acceptedAnswer":{"@type":"Answer","text":"A spreadsheet is enough if you keep one row per item and update it the day you buy and the day you sell. The IRS does not require a special kind of records, only records that clearly show your income and expenses. An app saves time when you sell on several marketplaces with different fee rules, or want inventory and yearly totals without building formulas."}},{"@type":"Question","name":"How do I keep track of cost of goods and profit for my reselling side hustle?","acceptedAnswer":{"@type":"Answer","text":"Log each item the day you buy it, with what you paid including sales tax. When it sells, add the sold price, the shipping the buyer paid, the platform fees, the shipping label and other costs. Profit is the sold price plus buyer-paid shipping, minus fees, cost, label and other costs. Items you have not sold yet stay in your inventory."}},{"@type":"Question","name":"I flip thrift store finds part time. What's the easiest way to know my real profit for taxes?","acceptedAnswer":{"@type":"Answer","text":"Keep one row per item and keep your thrift receipts. At the end of the year, the items you sold that year give you sales, fees and cost; items still on hand are not part of that year's cost of goods sold. The IRS says sole proprietors report on Schedule C, and self-employment tax applies once net earnings from self-employment reach $400."}},{"@type":"Question","name":"Do I pay tax on the whole amount on my Form 1099-K?","acceptedAnswer":{"@type":"Answer","text":"Not on the whole amount. Box 1a is the gross amount, not adjusted for fees, refunds or shipping. The IRS says those are not taxable income and you can deduct them from the gross amount. As a reseller, the cost of the items you sold also comes off on Schedule C."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Reseller spreadsheet","item":"https://apogeelabs.org/marge/reseller-spreadsheet/"}]}</script>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
