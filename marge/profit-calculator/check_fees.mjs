@@ -40,12 +40,13 @@ for (const p of ["poshmark", "mercari", "depop", "stockx", "whatnot", "facebook"
   eq("no ad on " + p, adFeeCents(p, 4000, 0, 10), 0);
 eq("ad rate clamp", adFeeCents("ebay", 4000, 0, 500), 4000);
 eq("ad NaN", adFeeCents("ebay", 4000, 0, NaN), 0);
-// eBay sneakers: $150 threshold is item + buyer shipping
-eq("sneakers 140+14.95 ship -> 8%", feeCents("ebay_sneakers", 14000, null, 1495), 1240);
-eq("sneakers 140+9.99 ship -> standard", feeCents("ebay_sneakers", 14000, null, 999), 2080);
+// eBay sneakers: no fee on the buyer's shipping (Authenticity Guarantee) and the $150 line is the item
+eq("sneakers 140+14.95 ship -> standard on item", feeCents("ebay_sneakers", 14000, null, 1495), 1944);
+eq("sneakers 140+9.99 ship -> standard on item", feeCents("ebay_sneakers", 14000, null, 999), 1944);
 eq("sneakers 149.99 no ship -> standard", feeCents("ebay_sneakers", 14999, null, 0), 2080);
 eq("sneakers 150 -> 8%", feeCents("ebay_sneakers", 15000, null, 0), 1200);
-eq("sneakers 100+50 ship -> 8%", feeCents("ebay_sneakers", 10000, null, 5000), 1200);
+eq("sneakers 100+50 ship -> standard on item", feeCents("ebay_sneakers", 10000, null, 5000), 1400);
+eq("sneakers 200+14.95 ship -> 8% on item", feeCents("ebay_sneakers", 20000, null, 1495), 1600);
 // page text
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 // default example: $45 eBay clothing flip, $12 cost, $6 label, $0.50 supplies
