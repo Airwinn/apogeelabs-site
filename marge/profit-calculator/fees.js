@@ -39,7 +39,11 @@ const MARGE_FEES = {
     smallPct: 13.6,
     smallFlat: 0.4,
     minFee: 0,
-    usesBuyerShip: true,
+    // Sneakers sold through Authenticity Guarantee pay no final value fee on the buyer's
+    // flat shipping charge (ebay.com help id=4822), so the buyer's shipping is not asked and
+    // the $150 line is the item alone, as in Marge (flipfolio b7da24e, 8 Dec 2026).
+    // ponytail: no $0.30 tier for sneakers of $10 or less; add it if such sales show up.
+    usesBuyerShip: false,
     adBase: "item+ship",
     adName: "Promoted Listings ad rate",
   },
