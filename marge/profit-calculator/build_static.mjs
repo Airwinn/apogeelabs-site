@@ -2,7 +2,8 @@
 // Run: node marge/profit-calculator/build_static.mjs        (writes)
 //      node marge/profit-calculator/build_static.mjs --check (exit 1 if stale)
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { renderPage, SLUGS } from "./platform_pages.mjs";
 const require = createRequire(import.meta.url);
 const { MARGE_FEES, feeParts, platformLabel } = require("./fees.js");
 const file = new URL("./index.html", import.meta.url);
@@ -32,6 +33,15 @@ let how = `${usd(sale)} sale: ${usd(p.baseCents)} × ${trim(p.pct)}%` + (p.flat 
 how = how.replace(/−/g, "&minus;").replace(/×/g, "&times;");
 set("o-working-text", how);
 
-if (process.argv.includes("--check")) {
-  if (html !== readFileSync(file, "utf8")) { console.log("index.html static fallback is stale: run build_static.mjs"); process.exit(1); }
-} else writeFileSync(file, html);
+// the 4 platform pages (poshmark, mercari, stockx, whatnot) are rendered from fees.js too
+// (platform_pages.mjs reads the on-disk index.html, so run this twice after editing the main form)
+const check = process.argv.includes("--check");
+let stale = html !== readFileSync(file, "utf8");
+if (stale && check) console.log("index.html static fallback is stale: run build_static.mjs");
+if (!check) writeFileSync(file, html);
+for (const key of Object.keys(SLUGS)) {
+  const out = new URL("../" + SLUGS[key] + "/index.html", import.meta.url), want = renderPage(key);
+  if (check) { if (!existsSync(out) || readFileSync(out, "utf8") !== want) { console.log(SLUGS[key] + " is stale: run build_static.mjs"); stale = true; } }
+  else { mkdirSync(new URL("../" + SLUGS[key] + "/", import.meta.url), { recursive: true }); writeFileSync(out, want); }
+}
+if (check && stale) process.exit(1);
