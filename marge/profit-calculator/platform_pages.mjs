@@ -1,4 +1,4 @@
-// Renders the 4 platform calculator pages (marge/<platform>-fee-calculator/index.html) from fees.js.
+// Renders the 5 platform calculator pages (marge/<platform>-fee-calculator/index.html) from fees.js.
 // The form and script are copied from profit-calculator/index.html at build time (no second copy to maintain).
 // Used by build_static.mjs (write / --check) so the numbers on the pages cannot go stale.
 import { createRequire } from "node:module";
@@ -18,8 +18,14 @@ const SRC = {
   mercari: [["Mercari Help Center, Seller fees", "https://www.mercari.com/us/help_center/article/169/", "8 Dec 2026"]],
   stockx: [["StockX, What are StockX's fees for sellers? (Verified Marketplace)", "https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers", "8 Dec 2026"], ["StockX, How much does shipping cost for sellers?", "https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers", "8 Dec 2026"]],
   whatnot: [["Whatnot, Seller fees", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees", "6 Dec 2026"]],
+  depop: [
+    ["Seller fees and charges - Depop Help Centre (US link redirects to en-gb)", "https://depophelp.zendesk.com/hc/en-us/articles/360001791127", "11 Dec 2026"],
+    ["State Sales Tax in the US - Depop Help Centre", "https://depophelp.zendesk.com/hc/en-gb/articles/360012516318-State-Sales-Tax-in-the-US", "11 Dec 2026"],
+    ["Boosted Listings Policy - Depop Help Centre (effective 23 March 2026)", "https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy", "11 Dec 2026"],
+    ["Depop removes selling fees in the United States, evolves fee structure (Depop newsroom, 15 Jul 2024)", "https://news.depop.com/depop-removes-selling-fees-in-the-united-states-evolves-fee-structure/", "11 Dec 2026"],
+  ],
 };
-const CHECKED = { poshmark: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", whatnot: "6 Dec 2026" };
+const CHECKED = { poshmark: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", whatnot: "6 Dec 2026", depop: "11 Dec 2026" };
 
 function build() {
   const P = {};
@@ -142,10 +148,43 @@ function build() {
       ],
     };
   }
+  // ---------- Depop (US): no selling fee, payment processing only; boosting is optional and not in the numbers
+  {
+    const ex = [[1800, 500], [3500, 700], [7000, 900]].map(([s, b]) => ({ sale: s, ship: b }));
+    const [a, b, c] = ex;
+    const p = (s, sh = 0) => fee("depop", s, sh);
+    const R = p(100), pc = trim(R.pct) + "%", flat = usd(Math.round(R.flat * 100)), rate = `${pc} + ${flat}`;
+    const BOOST = 12, BOOST_OLD = 8, boost = (cents) => Math.round(cents * BOOST / 100);
+    const d = (cents) => "$" + trim(cents / 100);
+    const qa = p(a.sale, a.ship), qb = p(b.sale, b.ship);
+    P.depop = {
+      name: "Depop", title: `Depop Fee Calculator (2026): No Selling Fee, ${rate}`,
+      desc: `Depop fee calculator for US sellers: no selling fee, ${rate} payment processing on item, shipping and sales tax. Examples at ${d(a.sale)}, ${d(b.sale)} and ${d(c.sale)}, plus FAQ.`,
+      h1: `Depop fee calculator: no selling fee, ${rate} processing`,
+      answer: `US sellers pay no Depop selling fee, only ${rate} payment processing per order, charged on the item price plus shipping plus any sales tax; a boosted sale adds ${BOOST}% of the item price, plus any shipping you buy yourself. Before sales tax, a ${usd(b.sale)} item with ${usd(b.ship)} buyer shipping pays a ${usd(qb.fee)} fee, leaving ${usd(qb.baseCents - qb.fee)} before your shipping label and what you paid for the item.`,
+      form: { sale: b.sale / 100, buyerShip: b.ship / 100, cost: 10, ship: b.ship / 100, supplies: 0.5 },
+      exTitle: `Depop fee on ${d(a.sale)}, ${d(b.sale)} and ${d(c.sale)} items with buyer shipping`,
+      exNote: "Fee and what is left from the item plus shipping the buyer paid, with sales tax left out. The shipping label you pay is not deducted here; enter it in the calculator.",
+      head: ["Item price", "Buyer shipping", "Fee base (item + shipping)", `Depop fee (${rate})`, "Left after fee"],
+      rows: ex.map((e) => { const q = p(e.sale, e.ship); return { e, cells: [usd(e.sale), usd(e.ship), usd(q.baseCents), usd(q.fee), usd(q.baseCents - q.fee)] }; }),
+      gotchas: [
+        `<strong>Shipping and sales tax are in the fee base.</strong> On the ${usd(c.sale)} item with ${usd(c.ship)} buyer shipping the fee is ${usd(p(c.sale, c.ship).fee)}; on the item alone it would be ${usd(p(c.sale).fee)}. Depop also charges the ${pc} on any sales tax the buyer pays. This calculator, like the <a href="/marge/profit-calculator/">all-platform calculator</a>, leaves sales tax out, so the real fee is slightly higher, by ${pc} of the tax.`,
+        `<strong>Boosted listings cost ${BOOST}% on top and are not in these numbers.</strong> Boosting is optional. In the US it is ${BOOST}% for listings created from 23 March 2026 (${BOOST_OLD}% on older listings), on the item price plus shipping you buy yourself, never on a Depop label and never on sales tax. It is due when a buyer saw the boosted listing and bought within 28 days. On the ${usd(b.sale)} item that is ${usd(boost(b.sale))} with a Depop label, or ${usd(boost(b.sale + b.ship))} if you buy the ${usd(b.ship)} shipping yourself.`,
+        `<strong>Bundles pay the ${flat} once.</strong> The processing fee is charged once per transaction. Three ${usd(a.sale)} items in one ${usd(3 * a.sale)} order pay ${usd(p(3 * a.sale).fee)} before shipping; sold as three separate orders they pay ${usd(3 * p(a.sale).fee)}.`,
+        `<strong>Refunds reverse the fees.</strong> If you refund an order, the fees on it are reversed. The buyer's Marketplace fee (up to 5% of the item price plus up to $1) is paid by the buyer, not by you.`,
+      ],
+      faq: [
+        [`How do I calculate Depop fees?`, `Add the item price and the shipping the buyer pays, take ${pc} of that and add ${flat}. For an item at ${usd(a.sale)} with ${usd(a.ship)} shipping that is ${usd(qa.baseCents)} × ${pc} + ${flat} = ${usd(qa.fee)}. US sellers pay no selling fee on top. Sales tax is left out here, and Depop charges the ${pc} on it too.`],
+        [`How much does Depop take from a sale?`, `From a ${usd(b.sale)} item with ${usd(b.ship)} buyer shipping, Depop takes ${usd(qb.fee)} in payment processing before sales tax and no selling fee, so ${usd(qb.baseCents - qb.fee)} is left before your label, item cost and supplies. Sales tax raises the fee by ${pc} of the tax. A sale through a boosted listing adds ${BOOST}% of the item price, ${usd(boost(b.sale))} here with a Depop label.`],
+        [`What are Depop's seller fees in the US?`, `Sellers located in the US pay no selling fee on sales in USD; Depop dropped its 10% selling fee for new listings from 15 July 2024. What remains is ${rate} payment processing on the item, shipping and any sales tax, charged once per transaction, so once for a bundle, plus ${BOOST}% on boosted sales if you use Boosted listings. If you refund an order, the fees are reversed.`],
+        [`How much does boosting a Depop listing cost?`, `In the US it is ${BOOST}% for listings created from 23 March 2026 (${BOOST_OLD}% on older listings), on the item price plus shipping you buy yourself, never on a Depop label, and only when a buyer saw the boosted listing and bought within 28 days. On a ${usd(c.sale)} item with a Depop label that is ${usd(boost(c.sale))}.`],
+      ],
+    };
+  }
   return P;
 }
 export const PAGES = build();
-export const SLUGS = { poshmark: "poshmark-fee-calculator", mercari: "mercari-fee-calculator", stockx: "stockx-fee-calculator", whatnot: "whatnot-fee-calculator" };
+export const SLUGS = { poshmark: "poshmark-fee-calculator", mercari: "mercari-fee-calculator", depop: "depop-fee-calculator", stockx: "stockx-fee-calculator", whatnot: "whatnot-fee-calculator" };
 
 function formHtml(key, pg) {
   let f = main.match(/<form class="calc"[\s\S]*?<\/form>/)[0];
