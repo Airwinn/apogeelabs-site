@@ -2,7 +2,6 @@
 // Checks marge/1099-k-checker/index.html: the federal rule on edge cases, the static examples,
 // a source URL for every state in the select, FAQ JSON-LD = visible FAQ, banned words, head tags, sitemap.
 import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const rd = (p) => readFileSync(root + p, "utf8");
@@ -86,8 +85,8 @@ eq("one h1", (html.match(/<h1>/g) || []).length, 1);
 const scan = html.replace(/com\.flipfolio\.flipfolio/g, "");
 for (const w of [/free/i, /trial/i, /gratis/i, /gratuit/i, /flipfolio/i, /\bAI\b/]) eq("banned " + w, w.test(scan), false);
 
-// sitemap, and the calculator page is untouched
+// sitemap, and the calculator's 1099-K note links here (its fees are checked by check_fees.mjs)
 eq("sitemap has URL", sitemap.includes(`<loc>${url}</loc>`), true);
-eq("profit calculator unchanged", execFileSync("git", ["status", "--porcelain", "marge/profit-calculator/index.html"], { cwd: root }).toString(), "");
+eq("calculator links here", rd("marge/profit-calculator/index.html").includes('href="/marge/1099-k-checker/"'), true);
 console.log(`pass ${pass}, fail ${fail}`);
 process.exit(fail ? 1 : 0);
