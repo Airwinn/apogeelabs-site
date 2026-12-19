@@ -42,12 +42,14 @@ eq("csv example = page example", lines[1].join("|"), rows.map((r) => r[2]).join(
 const col = Object.fromEntries(lines[0].map((h, i) => [h, lines[1][i]]));
 const c = (k) => Math.round(Number(col[k]) * 100);
 const fee = feeCents("ebay", c("Sold price"), null, c("Buyer-paid shipping"));
+// Marge 1.5.9 maps "Cost" and "Shipping cost" by exact header; "Cost (with tax)" and "Shipping label you paid" import wrongly
+eq("headers the app import reads", lines[0].includes("Cost") && lines[0].includes("Shipping cost") && !/label you paid/i.test(csv), true);
 eq("platform is eBay", col["Platform"], "eBay");
 eq("fee from fees.js", col["Platform fees"], money(fee));
-const profit = c("Sold price") + c("Buyer-paid shipping") - fee - c("Cost (with tax)") - c("Shipping label you paid") - c("Other costs");
+const profit = c("Sold price") + c("Buyer-paid shipping") - fee - c("Cost") - c("Shipping cost") - c("Other costs");
 eq("profit", col["Profit"], money(profit));
 eq("days to sell", Number(col["Days to sell"]), (Date.parse(col["Date sold"]) - Date.parse(col["Date bought"])) / 864e5);
-for (const t of [`$${money(fee)}</strong> before sales tax.`, "Got a Form 1099-K? It shows the gross amount, not your profit.", "as plain values. Paste the two <a href=\"#formula\">formulas below</a>", "Facebook Marketplace local pickup:</strong> no fee and no shipping", "sold items are never limited", `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 8 Dec 2026", "IRS pages checked 11 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
+for (const t of [`$${money(fee)}</strong> before sales tax.`, "Got a Form 1099-K? It shows the gross amount, not your profit.", "as plain values. Paste the two <a href=\"#formula\">formulas below</a>", "Facebook Marketplace local pickup:</strong> no fee and no shipping", "sold items are never limited", "Most columns of the sheet have a place in Marge", "enter the total the buyer paid, item plus shipping, as the sale price", "add Buyer-paid shipping to Sold price on each sold row ($53.00 in the example)", `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 8 Dec 2026", "IRS pages checked 11 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
   eq("text has " + t, html.includes(t), true);
 
 // FAQ JSON-LD = visible FAQ, with the question wording from the AI-answer baseline (q07, q08, q10)

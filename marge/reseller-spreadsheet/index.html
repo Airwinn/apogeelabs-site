@@ -66,13 +66,13 @@
           <tr><td><strong>Date bought</strong></td><td>The day you paid for it.</td><td>2026-11-02</td></tr>
           <tr><td><strong>Source</strong></td><td>Where you bought it: thrift store, garage sale, estate sale, online.</td><td>Thrift store</td></tr>
           <tr><td><strong>Item</strong></td><td>A name you will recognize, with size or model.</td><td>Denim jacket size M</td></tr>
-          <tr><td><strong>Cost (with tax)</strong></td><td>What you paid, sales tax included. For a bundle or lot, split the total across its items.</td><td>10.70</td></tr>
+          <tr><td><strong>Cost</strong></td><td>What you paid, sales tax included. For a bundle or lot, split the total across its items.</td><td>10.70</td></tr>
           <tr><td><strong>Date sold</strong></td><td>Empty until it sells.</td><td>2026-11-18</td></tr>
           <tr><td><strong>Platform</strong></td><td>Where it sold.</td><td>eBay</td></tr>
           <tr><td><strong>Sold price</strong></td><td>The item price the buyer paid, before shipping and sales tax.</td><td>45.00</td></tr>
           <tr><td><strong>Buyer-paid shipping</strong></td><td>What the buyer paid you for shipping.</td><td>8.00</td></tr>
           <tr><td><strong>Platform fees</strong></td><td>The selling fees the platform took on the order. Copy them from the order or payout report. Ad fees, such as eBay Promoted Listings, go in Other costs.</td><td>7.61</td></tr>
-          <tr><td><strong>Shipping label you paid</strong></td><td>The label, even when the platform takes it out of your payout (on StockX, the shipping deducted from your payout).</td><td>7.85</td></tr>
+          <tr><td><strong>Shipping cost</strong></td><td>The label you paid for, even when the platform takes it out of your payout (on StockX, the shipping deducted from your payout).</td><td>7.85</td></tr>
           <tr><td><strong>Other costs</strong></td><td>Mailer, tape, an ad fee or boost on this item.</td><td>0.50</td></tr>
           <tr><td><strong>Profit</strong></td><td>The formula below.</td><td>26.34</td></tr>
           <tr><td><strong>Days to sell</strong></td><td>Date sold minus date bought.</td><td>16</td></tr>
@@ -82,7 +82,7 @@
       <p><a href="reseller-spreadsheet.csv" download>Download the template (CSV, 1 KB)</a>: the header row and the example row above, as plain values. Paste the two <a href="#formula">formulas below</a> into columns L and M so the sheet works out Profit and Days to sell for you. It opens in Google Sheets, Excel or Numbers. No sign-up, no email.</p>
 
       <h2 id="formula">The profit formula</h2>
-      <p><strong>Profit</strong> = sold price + buyer-paid shipping &minus; platform fees &minus; cost (with tax) &minus; shipping label you paid &minus; other costs.</p>
+      <p><strong>Profit</strong> = sold price + buyer-paid shipping &minus; platform fees &minus; cost (with tax) &minus; shipping cost &minus; other costs.</p>
       <p>In the template, Profit is column L and Days to sell is column M. Paste these into row 2 and copy them down. They stay empty until the item sells:</p>
       <ul>
         <li>Profit (L2): <code>=IF(E2="","",G2+H2-I2-D2-J2-K2)</code></li>
@@ -102,9 +102,9 @@
       <h2 id="shipping">Shipping and fees differ by marketplace</h2>
       <ul>
         <li><strong>eBay, Mercari, Depop and shipped Facebook Marketplace orders:</strong> the platform fee is charged on the item price plus the buyer's shipping.</li>
-        <li><strong>Poshmark:</strong> the buyer's shipping goes straight to the label. Leave both shipping columns at 0, unless you cover a shipping discount: enter that as Shipping label you paid.</li>
-        <li><strong>StockX:</strong> shipping is deducted from your payout. Enter it as Shipping label you paid.</li>
-        <li><strong>Whatnot (entry tier):</strong> the 8% commission is on the item only. The 2.9% + $0.30 processing fee is on the item and the buyer's shipping.</li>
+        <li><strong>Poshmark:</strong> the buyer's shipping goes straight to the label. Leave both shipping columns at 0, unless you cover a shipping discount: enter that as Shipping cost.</li>
+        <li><strong>StockX:</strong> shipping is deducted from your payout. Enter it as Shipping cost.</li>
+        <li><strong>Whatnot (entry tier):</strong> the commission (8% for most categories, 4% for coins) is on the item only. The 2.9% + $0.30 processing fee is on the item, the buyer's shipping and any sales tax.</li>
         <li><strong>Facebook Marketplace local pickup:</strong> no fee and no shipping. Enter 0 in Platform fees and both shipping columns.</li>
       </ul>
 
@@ -134,7 +134,7 @@
       </ul>
       <h3>An app saves time when</h3>
       <ul>
-        <li>You sell on several marketplaces, each with its own fee rule: Poshmark's $2.95 under $15, eBay's per-order fee, Whatnot's processing fee on shipping.</li>
+        <li>You sell on several marketplaces, each with its own fee rule: Poshmark's $2.95 under $15, eBay's per-order fee, StockX's $5.00 minimum.</li>
         <li>You want to log an item at the thrift store, on your phone, instead of at a desk later.</li>
         <li>You want days to sell, the cash tied up in unsold stock and totals per marketplace without writing formulas.</li>
         <li>You buy bundles or lots, take returns or sell part of a lot.</li>
@@ -142,19 +142,20 @@
       </ul>
 
       <h2 id="marge">Where Marge does the same thing</h2>
-      <p>Each column of the sheet has a place in Marge:</p>
+      <p>Most columns of the sheet have a place in Marge:</p>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Spreadsheet columns and where they are in Marge">
         <table style="min-width:0">
           <thead><tr><th>In your sheet</th><th>In Marge</th></tr></thead>
           <tbody>
           <tr><td>Date bought, source, item, cost</td><td>Log a buy: add the item with a photo or a barcode scan, what you paid and where.</td></tr>
           <tr><td>Date sold, platform, sold price</td><td>Mark it sold and pick the marketplace.</td></tr>
+          <tr><td>Buyer-paid shipping</td><td>No field of its own: enter the total the buyer paid, item plus shipping, as the sale price. On Whatnot, also type the fee from your order, because the preset would count the commission on shipping.</td></tr>
           <tr><td>Platform fees</td><td>Fee presets for eBay, Poshmark, Mercari, Depop, Whatnot, StockX and Facebook Marketplace, small-sale fees included, or your own fee for any other platform.</td></tr>
-          <tr><td>Shipping label, other costs</td><td>Shipping and other costs on each sale.</td></tr>
+          <tr><td>Shipping cost, other costs</td><td>Shipping and other costs on each sale.</td></tr>
           <tr><td>Profit, days to sell</td><td>Net profit, ROI, margin and days to sell for every item.</td></tr>
           <tr><td>Rows with no date sold</td><td>Your inventory, and the cash tied up in it on the dashboard.</td></tr>
           <tr><td>Year-end sums</td><td>Expert, a paid plan: a yearly tax summary with cost of goods sold for the year you pick, ready to export for your bookkeeping, profit and loss for any period, and a 1099-K counter per marketplace that shows how close you are to the reporting threshold.</td></tr>
-          <tr><td>The sheet itself</td><td>Bring in your items from a spreadsheet, sold or still in stock, or past sales from a marketplace sales export (CSV or Excel). Export your items and sales to CSV at any time.</td></tr>
+          <tr><td>The sheet itself</td><td>Bring in your items from a spreadsheet, sold or still in stock, or past sales from a marketplace sales export (CSV or Excel). Before you import this sheet, add Buyer-paid shipping to Sold price on each sold row ($53.00 in the example), or that money is left out of your profit. Export your items and sales to CSV at any time.</td></tr>
           </tbody>
         </table>
       </div>
@@ -204,7 +205,7 @@
         <li>IRS, Self-employment tax (Social Security and Medicare taxes): <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes</a>, checked 11 Dec 2026</li>
         <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked 8 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 11 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Fee rules for the other marketplaces are on each calculator page, with its own check date.</p>
+      <p class="meta">Updated 19 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Fee rules for the other marketplaces are on each calculator page, with its own check date.</p>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/profit-calculator/">Profit calculator</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
     </article>
   </div>
