@@ -14,7 +14,7 @@ const eq = (n, g, w) => { if (g === w) pass++; else { fail++; console.log("FAIL"
 const usd = (c) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&rsquo;/g, "'").trim();
 const sitemap = rd("sitemap.xml"), main = rd("marge/profit-calculator/index.html");
-const checked = { poshmark: "6 Dec 2026", whatnot: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", depop: "11 Dec 2026" };
+const checked = { poshmark: "6 Dec 2026", whatnot: "19 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", depop: "11 Dec 2026" };
 // Depop cites its own loaded pages (checked 11 Dec 2026), not the main page's older Depop line
 const depopSrc = ["https://depophelp.zendesk.com/hc/en-us/articles/360001791127", "https://depophelp.zendesk.com/hc/en-gb/articles/360012516318-State-Sales-Tax-in-the-US", "https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy", "https://news.depop.com/depop-removes-selling-fees-in-the-united-states-evolves-fee-structure/"];
 for (const key of Object.keys(checked)) {
@@ -26,10 +26,10 @@ for (const key of Object.keys(checked)) {
   eq(key + " loads shared fees.js", html.includes('<script src="../profit-calculator/fees.js"></script>'), true);
   eq(key + " back link", html.includes('href="/marge/profit-calculator/"'), true);
   eq(key + " ct", html.includes(`?ct=marge_us_${key}_calc"`) && html.includes(`utm_campaign%3Dmarge_us_${key}_calc`), true);
-  eq(key + " Pro plan line", html.includes("Pro plan inside the app."), true);
+  eq(key + " plans line", html.includes("Pro and Expert plans inside the app."), true);
   eq(key + " how items get in", html.includes("How items get in:"), true);
   eq(key + " store buttons", html.includes("Download on the App Store") && html.includes("Get it on Google Play"), true);
-  eq(key + " checked date", html.includes(`checked ${checked[key]}`) && !html.includes("6 to 8 Dec"), true);
+  eq(key + " checked date", html.includes(`checked ${checked[key]}`) && !html.includes("6 to 19 Dec"), true);
   // sources: exact URL + date line must exist on the main page too
   const srcs = [...html.matchAll(/<li>([^<]*): <a href="([^"]+)" rel="nofollow noopener">([^<]*)<\/a>, checked ([^<]*)<\/li>/g)];
   if (key === "depop") eq("depop sources = vetted list", JSON.stringify(srcs.map((m) => [m[2], m[3], m[4]])), JSON.stringify(depopSrc.map((u) => [u, u, checked.depop])));
@@ -60,6 +60,7 @@ for (const key of Object.keys(checked)) {
     eq("depop names 12% boost", /Boosted listings cost 12% on top/.test(visible) && /12% for listings created from 23 March 2026 \(8% on older listings\)/.test(visible), true);
     eq("depop tax note", visible.includes("leaves sales tax out, so the real fee is slightly higher, by 3.3% of the tax"), true);
   }
+  if (key === "whatnot") eq("whatnot coins and tax", visible.includes("coins pay a 4% commission instead of 8%") && visible.includes("by 2.9% of the tax"), true);
   eq(key + " no fake social proof", /review|rated|stars?\b|users|testimonial/i.test(visible), false);
 }
 eq("main banned (platform section)", /free|trial|gratuit/i.test(main.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")), false);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Whatnot Fee Calculator (2026): What You Keep Per Sale</title>
-<meta name="description" content="Whatnot fee calculator (entry tier): 8% commission on the item, 2.9% + $0.30 processing on item and buyer shipping. Examples at $10, $40 and $150.">
+<meta name="description" content="Whatnot fee calculator (entry tier): 8% commission for most categories (coins 4%), plus 2.9% + $0.30 processing. Examples at $10, $40 and $150.">
 <meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -13,11 +13,11 @@
 <meta property="og:site_name" content="Apogee Labs">
 <meta property="og:url" content="https://apogeelabs.org/marge/whatnot-fee-calculator/">
 <meta property="og:title" content="Whatnot Fee Calculator (2026): What You Keep Per Sale">
-<meta property="og:description" content="Whatnot fee calculator (entry tier): 8% commission on the item, 2.9% + $0.30 processing on item and buyer shipping. Examples at $10, $40 and $150.">
+<meta property="og:description" content="Whatnot fee calculator (entry tier): 8% commission for most categories (coins 4%), plus 2.9% + $0.30 processing. Examples at $10, $40 and $150.">
 <meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Whatnot Fee Calculator (2026): What You Keep Per Sale">
-<meta name="twitter:description" content="Whatnot fee calculator (entry tier): 8% commission on the item, 2.9% + $0.30 processing on item and buyer shipping. Examples at $10, $40 and $150.">
+<meta name="twitter:description" content="Whatnot fee calculator (entry tier): 8% commission for most categories (coins 4%), plus 2.9% + $0.30 processing. Examples at $10, $40 and $150.">
 <meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6776045609">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -49,8 +49,8 @@
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; Whatnot</p>
       <h1>Whatnot fee calculator: commission plus processing</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 6 Dec 2026.</p>
-      <div class="answer"><p>Whatnot's entry tier charges an 8% commission on the item, plus 2.9% + $0.30 payment processing. The commission applies to the item only, while processing applies to the item and the shipping the buyer pays.</p></div>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 19 Dec 2026.</p>
+      <div class="answer"><p>Whatnot's entry tier charges an 8% commission on the item for most categories (coins 4%), plus 2.9% + $0.30 payment processing. The commission applies to the item only, while processing applies to the item and the shipping the buyer pays.</p></div>
 
       <h2 id="calculator">Whatnot calculator</h2>
       <form class="calc" id="calc" onsubmit="return false">
@@ -108,7 +108,7 @@
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">189%</dd></div>
         </dl>
         <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$40.00 sale: $40.00 &times; 10.9% + $7.00 shipping &times; 2.9% + $0.30 = $4.86 platform fee. Profit = $47.00 &minus; $4.86 fee &minus; $12.00 item cost &minus; $7.00 label &minus; $0.50 supplies = $22.64.</span></p>
-        <p class="meta" style="margin:0">Fee rules checked 6 Dec 2026 on Whatnot's seller-fee page (see Sources). Sales tax is not included.</p>
+        <p class="meta" style="margin:0">Fee rules checked 19 Dec 2026 on Whatnot's seller-fee page (see Sources). Sales tax is not included.</p>
       </form>
       <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
       <p class="meta"><strong>About the buyer shipping field.</strong> Enter what the buyer pays you for shipping. Whatnot's 2.9% + $0.30 processing is charged on it as well as on the item, but the 8% commission is not. The shipping label you pay is a separate field further down.</p>
@@ -130,8 +130,8 @@
       <ul>
         <li><strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On $12.00 of shipping that is $0.35, not $1.31.</li>
         <li><strong>The $0.30 hurts small sales.</strong> On the $10.00 item with $5.00 shipping the fee is $1.54, 15.4% of the item price. On the $150.00 item it is 11.3%.</li>
-        <li><strong>These are the entry-tier rates.</strong> Whatnot also has volume tiers with a lower commission for high-volume sellers; check Whatnot's seller-fees page for your own tier.</li>
-        <li><strong>Not in these numbers.</strong> Sales tax is not included.</li>
+        <li><strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission tiers start at $15,000.00 of sales in a four-week period; check Whatnot's seller-fees page for your own tier.</li>
+        <li><strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax.</li>
       </ul>
       <p>Every rate above is an estimate. Check Whatnot's fee page before you list or accept an offer.</p>
 
@@ -139,16 +139,17 @@
       <h3>How much does Whatnot take from a $40 sale?</h3>
       <p>With $7.00 buyer shipping the fee is $4.86: $4.36 on the item at 10.9%, $0.20 on the shipping at 2.9% and $0.30 flat. That leaves $42.14 before your label, item cost and supplies.</p>
       <h3>Is the 8% Whatnot commission charged on shipping?</h3>
-      <p>No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item and the shipping the buyer pays.</p>
+      <p>No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item, the shipping the buyer pays and any sales tax.</p>
       <h3>What is the Whatnot fee on a $10 sale?</h3>
       <p>With $5.00 buyer shipping the fee is $1.54, which leaves $13.46 before your label, item cost and supplies.</p>
       <h3>Do these rates apply to every Whatnot seller?</h3>
-      <p>They are the entry-tier rates. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page.</p>
+      <p>They are the entry-tier rates for most categories; coins pay a 4% commission instead of 8%. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page.</p>
 
       <p>Selling on more than one platform? Compare them side by side in the <a href="/marge/profit-calculator/">all-platform reseller profit calculator</a>.</p>
 
       <div class="answer">
-        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory, ROI per item and a year view for tax time.</p>
+        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory and ROI per item and, on the Expert plan, a yearly tax summary.</p>
+        <p class="meta" style="margin:10px 0 0">The fee preset in the app is an estimate on the sale price you enter; you can type the exact fee from your order. On eBay, Mercari, Depop and shipped Facebook Marketplace orders, if the buyer paid shipping, enter the total they paid as the sale price.</p>
         <div style="display:flex;gap:10px;margin:16px 0 0">
           <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
           <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
@@ -160,14 +161,14 @@
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_whatnot_calc">Get it on Google Play</a>
         </div>
         <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
-        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro plan inside the app.</p>
+        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
       </div>
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>Whatnot, Seller fees: <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees</a>, checked 6 Dec 2026</li>
+        <li>Whatnot, Seller fees: <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees</a>, checked 19 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 6 Dec 2026. Apogee Labs is not affiliated with Whatnot. Informational only; not tax or accounting advice.</p>
+      <p class="meta">Updated 19 Dec 2026. Apogee Labs is not affiliated with Whatnot. Informational only; not tax or accounting advice.</p>
 <script src="../profit-calculator/fees.js"></script>
 <script>
 (function () {
@@ -341,7 +342,7 @@
   run();
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Whatnot take from a $40 sale?","acceptedAnswer":{"@type":"Answer","text":"With $7.00 buyer shipping the fee is $4.86: $4.36 on the item at 10.9%, $0.20 on the shipping at 2.9% and $0.30 flat. That leaves $42.14 before your label, item cost and supplies."}},{"@type":"Question","name":"Is the 8% Whatnot commission charged on shipping?","acceptedAnswer":{"@type":"Answer","text":"No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item and the shipping the buyer pays."}},{"@type":"Question","name":"What is the Whatnot fee on a $10 sale?","acceptedAnswer":{"@type":"Answer","text":"With $5.00 buyer shipping the fee is $1.54, which leaves $13.46 before your label, item cost and supplies."}},{"@type":"Question","name":"Do these rates apply to every Whatnot seller?","acceptedAnswer":{"@type":"Answer","text":"They are the entry-tier rates. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Whatnot take from a $40 sale?","acceptedAnswer":{"@type":"Answer","text":"With $7.00 buyer shipping the fee is $4.86: $4.36 on the item at 10.9%, $0.20 on the shipping at 2.9% and $0.30 flat. That leaves $42.14 before your label, item cost and supplies."}},{"@type":"Question","name":"Is the 8% Whatnot commission charged on shipping?","acceptedAnswer":{"@type":"Answer","text":"No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item, the shipping the buyer pays and any sales tax."}},{"@type":"Question","name":"What is the Whatnot fee on a $10 sale?","acceptedAnswer":{"@type":"Answer","text":"With $5.00 buyer shipping the fee is $1.54, which leaves $13.46 before your label, item cost and supplies."}},{"@type":"Question","name":"Do these rates apply to every Whatnot seller?","acceptedAnswer":{"@type":"Answer","text":"They are the entry-tier rates for most categories; coins pay a 4% commission instead of 8%. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"Whatnot fee calculator","item":"https://apogeelabs.org/marge/whatnot-fee-calculator/"}]}</script>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
     </article>

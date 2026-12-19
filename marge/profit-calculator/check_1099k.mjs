@@ -28,7 +28,10 @@ eq("MA $600 and 1 reached", stateLevel("MA", 600, 1), 2);
 eq("MA $600, count left empty, reached", stateLevel("MA", 600, 0), 2);
 eq("VA $1,500 only the $600 figure", stateLevel("VA", 1500, 10), 1);
 eq("VA $2,000 reached", stateLevel("VA", 2000, 10), 2);
+eq("MT $600 reached", stateLevel("MT", 600, 1), 2);
+eq("MT $599.99 not reached", stateLevel("MT", 599.99, 1), 0);
 eq("no state", stateLevel("", 50000, 500), 0);
+eq("no stale Depop line", html.includes("could not confirm its 2026 wording") || html.includes("could not confirm Depop"), false);
 
 // static examples (the no-JS table) agree with the rule
 const ex = [...html.matchAll(/<tr data-usd="([\d.]+)" data-n="(\d+)">([\s\S]*?)<\/tr>/g)];
@@ -41,7 +44,7 @@ for (const [, usd, n, row] of ex) {
 // every state in the select has K_STATES data, a row in the state table and its source URLs linked on the page
 const select = html.match(/<select name="state"[\s\S]*?<\/select>/)[0];
 const codes = [...select.matchAll(/<option value="([A-Z]{2})">([^<]+)<\/option>/g)];
-eq("8 states in select", codes.length, 8);
+eq("9 states in select", codes.length, 9);
 eq("select = K_STATES", codes.map((m) => m[1]).sort().join(), Object.keys(K_STATES).sort().join());
 const hrefs = new Set([...html.matchAll(/href="([^"]+)"/g)].map((m) => dec(m[1])));
 const srcList = html.slice(html.indexOf('<h2 id="sources">'));
