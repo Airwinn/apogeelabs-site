@@ -17,9 +17,9 @@ const SRC = {
   poshmark: [["Poshmark Support, Seller fees", "https://support.poshmark.com/s/article/297755057", "6 Dec 2026"]],
   mercari: [["Mercari Help Center, Seller fees", "https://www.mercari.com/us/help_center/article/169/", "8 Dec 2026"]],
   stockx: [["StockX, What are StockX's fees for sellers? (Verified Marketplace)", "https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers", "8 Dec 2026"], ["StockX, How much does shipping cost for sellers?", "https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers", "8 Dec 2026"]],
-  whatnot: [["Whatnot, Seller fees", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees", "6 Dec 2026"]],
+  whatnot: [["Whatnot, Seller fees", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees", "19 Dec 2026"]],
 };
-const CHECKED = { poshmark: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", whatnot: "6 Dec 2026" };
+const CHECKED = { poshmark: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026", whatnot: "19 Dec 2026" };
 
 function build() {
   const P = {};
@@ -73,7 +73,7 @@ function build() {
       ],
       faq: [
         [`How much does Mercari take from a $45 sale?`, `On the item alone Mercari takes ${usd(fee("mercari", 4500).fee)}. With ${usd(800)} buyer shipping the fee base is ${usd(p45.baseCents)}, so the fee is ${usd(p45.fee)} and ${usd(p45.baseCents - p45.fee)} is left before your label, item cost and supplies.`],
-        [`Does Mercari charge a fee on shipping?`, `Yes in this calculator: the 10% is charged on the item price plus the shipping the buyer pays. A ${usd(2000)} item with ${usd(500)} shipping pays ${usd(fee("mercari", 2000, 500).fee)}.`],
+        [`Does Mercari charge a fee on shipping?`, `Yes. Mercari charges 10% on the item price plus the shipping the buyer pays. A ${usd(2000)} item with ${usd(500)} shipping pays ${usd(fee("mercari", 2000, 500).fee)}.`],
         [`What do I keep on a $90 Mercari sale?`, `With ${usd(1200)} buyer shipping the fee is ${usd(fee("mercari", 9000, 1200).fee)} and ${usd(fee("mercari", 9000, 1200).baseCents - fee("mercari", 9000, 1200).fee)} is left before your label, item cost and supplies.`],
         [`How do I count a prepaid label?`, `Enter what the buyer pays under Shipping the buyer pays and the same amount under Shipping label you pay, so the shipping cancels out and only the fee on it remains as a cost.`],
       ],
@@ -99,7 +99,7 @@ function build() {
       head: ["Sale price", "Seller Level", "Total fee", "$5.00 minimum?", "Left after fee and shipping"],
       rows: rows.map(({ e, p }) => ({ e, cells: [usd(e.sale), `Level ${e.level} (${trim(p.pct)}%)`, usd(p.fee), p.minApplied ? "Yes, minimum applies" : "No", usd(e.sale - p.fee - 500)] })),
       gotchas: [
-        `<strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays ${usd(L(9000, 1).fee)} and Level 3 pays ${usd(L(9000, 3).fee)}, both above ${usd(500)}. The minimum only matters on cheap items: a ${usd(4000)} sale works out to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the ${usd(500)} minimum on both: ${usd(L(4000, 1).fee)} and ${usd(L(4000, 3).fee)}.`,
+        `<strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays ${usd(L(9000, 1).fee)} and Level 3 pays ${usd(L(9000, 3).fee)}, both above ${usd(500)}. The minimum only matters on cheap items: a ${usd(4000)} sale works out to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the ${usd(500)} minimum on both: ${usd(L(4000, 1).fee)} and ${usd(L(4000, 3).fee)}. StockX does not say whether the ${usd(500)} includes the 3% processing; this page assumes it does.`,
         `<strong>Your Level is worth real money.</strong> On the ${usd(32000)} sale, Level 3 keeps ${usd(L(32000, 1).fee - L(32000, 3).fee)} more than Level 1. Level 5 pays ${usd(fee("stockx", 32000, 0, 5).fee)} on the same sale.`,
         `<strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.`,
         `<strong>Verified Marketplace only.</strong> These are the Verified Marketplace rates. Sales tax is not included.`,
@@ -119,9 +119,9 @@ function build() {
     const itemPart = (s) => Math.round(s * 10.9 / 100), shipPart = (b) => Math.round(b * 2.9 / 100);
     P.whatnot = {
       name: "Whatnot", title: "Whatnot Fee Calculator (2026): What You Keep Per Sale",
-      desc: `Whatnot fee calculator (entry tier): 8% commission on the item, 2.9% + $0.30 processing on item and buyer shipping. Examples at $10, $40 and $150.`,
+      desc: `Whatnot fee calculator (entry tier): 8% commission for most categories (coins 4%), plus 2.9% + $0.30 processing. Examples at $10, $40 and $150.`,
       h1: "Whatnot fee calculator: commission plus processing",
-      answer: `Whatnot's entry tier charges an 8% commission on the item, plus 2.9% + $0.30 payment processing. The commission applies to the item only, while processing applies to the item and the shipping the buyer pays.`,
+      answer: `Whatnot's entry tier charges an 8% commission on the item for most categories (coins 4%), plus 2.9% + $0.30 payment processing. The commission applies to the item only, while processing applies to the item and the shipping the buyer pays.`,
       form: { sale: 40, buyerShip: 7, cost: 12, ship: 7, supplies: 0.5 },
       buyerShipNote: true,
       exTitle: "Whatnot fee on a $10, $40 and $150 sale with buyer shipping",
@@ -131,14 +131,14 @@ function build() {
       gotchas: [
         `<strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On ${usd(1200)} of shipping that is ${usd(shipPart(1200))}, not ${usd(Math.round(1200 * 10.9 / 100))}.`,
         `<strong>The $0.30 hurts small sales.</strong> On the ${usd(1000)} item with ${usd(500)} shipping the fee is ${usd(p(1000, 500).fee)}, ${trim(p(1000, 500).fee / 10)}% of the item price. On the ${usd(15000)} item it is ${trim(Math.round(p(15000, 1200).fee / 150 * 10) / 10)}%.`,
-        `<strong>These are the entry-tier rates.</strong> Whatnot also has volume tiers with a lower commission for high-volume sellers; check Whatnot's seller-fees page for your own tier.`,
-        `<strong>Not in these numbers.</strong> Sales tax is not included.`,
+        `<strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission tiers start at $15,000.00 of sales in a four-week period; check Whatnot's seller-fees page for your own tier.`,
+        `<strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax.`,
       ],
       faq: [
         [`How much does Whatnot take from a $40 sale?`, `With ${usd(700)} buyer shipping the fee is ${usd(p(4000, 700).fee)}: ${usd(itemPart(4000))} on the item at 10.9%, ${usd(shipPart(700))} on the shipping at 2.9% and ${usd(30)} flat. That leaves ${usd(4700 - p(4000, 700).fee)} before your label, item cost and supplies.`],
-        [`Is the 8% Whatnot commission charged on shipping?`, `No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item and the shipping the buyer pays.`],
+        [`Is the 8% Whatnot commission charged on shipping?`, `No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item, the shipping the buyer pays and any sales tax.`],
         [`What is the Whatnot fee on a $10 sale?`, `With ${usd(500)} buyer shipping the fee is ${usd(p(1000, 500).fee)}, which leaves ${usd(1500 - p(1000, 500).fee)} before your label, item cost and supplies.`],
-        [`Do these rates apply to every Whatnot seller?`, `They are the entry-tier rates. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page.`],
+        [`Do these rates apply to every Whatnot seller?`, `They are the entry-tier rates for most categories; coins pay a 4% commission instead of 8%. Whatnot also has volume tiers with a lower commission for high-volume sellers, so check your own tier on Whatnot's seller-fees page.`],
       ],
     };
   }
@@ -182,7 +182,7 @@ export function renderPage(key) {
   const script = main.match(/<script src="fees\.js"><\/script>\n(<script>[\s\S]*?<\/script>)/)[1];
   const head = main.match(/<link rel="icon"[\s\S]*?<script>document\.documentElement\.classList\.add\("js"\);<\/script>/)[0];
   const nav = main.match(/<a class="skip-link"[\s\S]*?<\/nav>/)[0];
-  const cta = main.match(/<div class="answer">\n\s*<p>Marge tracks[\s\S]*?Pro plan inside the app\.<\/p>\n\s*<\/div>/)[0]
+  const cta = main.match(/<div class="answer">\n\s*<p>Marge tracks[\s\S]*?Pro and Expert plans inside the app\.<\/p>\n\s*<\/div>/)[0]
     .replace(/\?ct=marge_us_calc/, `?ct=${tag}`).replace(/campaign%3Dmarge_us_calc/, `campaign%3D${tag}`)
     .replace(/src="img\//g, 'src="../profit-calculator/img/');
   const fine = main.match(/<p class="fine">[\s\S]*?<\/p>/)[0];

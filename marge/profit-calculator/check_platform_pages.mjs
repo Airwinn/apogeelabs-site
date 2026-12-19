@@ -14,7 +14,7 @@ const eq = (n, g, w) => { if (g === w) pass++; else { fail++; console.log("FAIL"
 const usd = (c) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&rsquo;/g, "'").trim();
 const sitemap = rd("sitemap.xml"), main = rd("marge/profit-calculator/index.html");
-const checked = { poshmark: "6 Dec 2026", whatnot: "6 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026" };
+const checked = { poshmark: "6 Dec 2026", whatnot: "19 Dec 2026", mercari: "8 Dec 2026", stockx: "8 Dec 2026" };
 for (const key of Object.keys(checked)) {
   const slug = key + "-fee-calculator", html = rd(`marge/${slug}/index.html`), url = `https://apogeelabs.org/marge/${slug}/`;
   eq(key + " canonical", html.includes(`<link rel="canonical" href="${url}">`), true);
@@ -24,10 +24,10 @@ for (const key of Object.keys(checked)) {
   eq(key + " loads shared fees.js", html.includes('<script src="../profit-calculator/fees.js"></script>'), true);
   eq(key + " back link", html.includes('href="/marge/profit-calculator/"'), true);
   eq(key + " ct", html.includes(`?ct=marge_us_${key}_calc"`) && html.includes(`utm_campaign%3Dmarge_us_${key}_calc`), true);
-  eq(key + " Pro plan line", html.includes("Pro plan inside the app."), true);
+  eq(key + " plans line", html.includes("Pro and Expert plans inside the app."), true);
   eq(key + " how items get in", html.includes("How items get in:"), true);
   eq(key + " store buttons", html.includes("Download on the App Store") && html.includes("Get it on Google Play"), true);
-  eq(key + " checked date", html.includes(`checked ${checked[key]}`) && !html.includes("6 to 8 Dec"), true);
+  eq(key + " checked date", html.includes(`checked ${checked[key]}`) && !html.includes("6 to 19 Dec"), true);
   // sources: exact URL + date line must exist on the main page too
   for (const m of html.matchAll(/<li>([^<]*): <a href="([^"]+)" rel="nofollow noopener">[^<]*<\/a>, checked ([^<]*)<\/li>/g))
     eq(key + " source on main " + m[2], main.includes(`<li>${m[1]}: <a href="${m[2]}" rel="nofollow noopener">${m[2]}</a>, checked ${m[3]}</li>`), true);
@@ -52,6 +52,7 @@ for (const key of Object.keys(checked)) {
   // banned words in visible text
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   for (const w of [/free/i, /trial/i, /gratuit/i, /flipfolio/i]) eq(`${key} banned ${w}`, w.test(visible), false);
+  if (key === "whatnot") eq("whatnot coins and tax", visible.includes("coins pay a 4% commission instead of 8%") && visible.includes("by 2.9% of the tax"), true);
   eq(key + " no fake social proof", /review|rated|stars?\b|users|testimonial/i.test(visible), false);
 }
 eq("main banned (platform section)", /free|trial|gratuit/i.test(main.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")), false);
