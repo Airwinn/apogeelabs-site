@@ -44,7 +44,7 @@
     <div class="card" style="width:min(100%, 720px); text-align:left">
       <p class="eyebrow" style="text-align:center">Marge</p>
       <h1 style="text-align:center; font-size:clamp(1.8rem, 6vw, 2.4rem)">Privacy Policy</h1>
-      <p class="sub" style="text-align:center">Last updated 8 November 2026. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
+      <p class="sub" style="text-align:center">Last updated 20 December 2026. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
       <section class="detail" style="border-top:none">
 <div class="wrap">
   
@@ -222,8 +222,8 @@
   use it). On Android, speech recognition is done by the on-device recognizer of Android 12 or later. The audio
   is never recorded, stored or sent; only the resulting text is, and only as described in section 2.</p>
   <p>Marge does not use your phone's location; a location permission string appears only because a bundled file-picker component
-  references it, and the app never requests or reads your location. (Google Analytics estimates a rough region
-  from the network address; see section 5.)</p>
+  references it, and the app never requests or reads your location. (If you allow usage statistics, Google
+  Analytics estimates a rough region from the network address; see section 5.)</p>
   <p><strong>Deals and alerts.</strong> On the Expert plan, the app asks our server, also in the background, for
   public deals and news in the categories of your items. The request carries category names only, never item
   names, and no account. Matching the deals to your stock and showing the alerts happen on your phone.</p>
@@ -234,7 +234,7 @@
     <li>No name or profile beyond the email/identifier used to sign in (and only if you choose to).</li>
     <li>No advertising identifiers, no ad networks, no cross-app tracking.</li>
     <li>No ads and no profile of you. Analytics and crash reports (section 5) use app IDs, never your account
-      or email. They run by default and the app has no switch to turn them off.</li>
+      or email. Usage statistics are off until you allow them. Crash reports are sent either way.</li>
     <li>We never sell or rent your data.</li>
   </ul>
       </section>
@@ -249,7 +249,7 @@
       Openverse): receive a search phrase, never your photo, to find a product photo.</li>
     <li><strong>Supabase</strong> (servers in London, UK): hosts the server functions that broker the requests above and, if you sign
       in, stores your account and synced data. It also stores the code, invite and purchase records in
-      sections 2a and 2b, the included-allowance and usage records in section 2c, and our own usage counter: a random install ID and step names such as "onboarding
+      sections 2a and 2b, the included-allowance and usage records in section 2c, and, only if you allow usage statistics, our own usage counter: a random install ID and step names such as "onboarding
       finished", never an item, an amount or your email.
       <a href="https://supabase.com/privacy" rel="noopener">Supabase Privacy Policy</a>.</li>
     <li><strong>Apple / Google</strong>: only if you choose “Sign in with Apple” or Google, they authenticate
@@ -264,11 +264,14 @@
       name or a money amount. It also collects the usual device details (device model, system version, app
       version, language) under an ID made for this install, not your account, and estimates a rough region from
       the network address. Marge turns off Android’s advertising ID and never asks for iPhone tracking
-      permission. It starts with the app and the app has no switch for it.
+      permission. It is off until you allow usage statistics. The app asks once, on its first screen, and you can
+      change your answer at any time in Settings → About → Usage statistics. Before you answer, or if you say
+      no, no usage statistics are sent to Google or to us.
       <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
     <li><strong>Sentry</strong>: receives crash and error reports (the error, device model, system version and the
-      last few steps in the app before it) so we can fix bugs. No account ID is attached. It starts with the app
-      and the app has no switch for it.
+      last few steps in the app before it) so we can fix bugs. No account ID is attached. These reports
+      are sent whatever you answer about usage statistics. Only if you allow usage statistics, Sentry also
+      receives a few plan steps, such as the plans page shown or a trial started.
       <a href="https://sentry.io/privacy/" rel="noopener">Sentry Privacy Policy</a>.</li>
   </ul>
   <p><strong>Outside the EEA.</strong> Our server database is in London, UK, which the European Commission
@@ -306,7 +309,8 @@
   <p>If you are in the EEA or the UK, the GDPR gives you these rights over the data we hold about you,
   including the kept records in section 6: access to it, correction, erasure, restriction, a portable copy,
   and objection to processing we do for our own legitimate interest. Where we rely on your consent, you can
-  withdraw it at any time by declining the AI notice or not using that feature; this does not undo earlier use.
+  withdraw it at any time by declining the AI notice, not using that feature, or turning off Usage statistics in
+  Settings → About; this does not undo earlier use.
   Write to <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>. We reply within one month. You may also
   complain to the CNIL (cnil.fr) if you are in France, or to the data protection authority where you live or
   work.</p>
@@ -314,11 +318,11 @@
   <ul>
     <li><strong>Contract</strong>: your account, sync, your plan, and the AI features you ask for.</li>
     <li><strong>Consent</strong>: sending a photo, screenshot or text to the AI, which you accept in the notice
-      the app shows first.</li>
+      the app shows first, and usage statistics, which you allow or refuse when the app asks.</li>
     <li><strong>Legitimate interest</strong>: stopping abuse and fraud (hashed email, phone ID and IP address,
       the kept records in section 6), keeping AI costs in check (usage limits), and keeping the app working
-      (analytics and crash reports). If you object to analytics or crash reports, write to us; today the app has
-      no switch, so the only way to stop them is to stop using the app.</li>
+      (crash reports). Crash reports are sent for as long as you use the app. If you object to them, write to
+      us.</li>
   </ul>
       </section>
       <section class="detail">
