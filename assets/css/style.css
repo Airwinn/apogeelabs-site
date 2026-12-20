@@ -711,6 +711,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
               opacity .25s var(--ease);
 }
 .btn:hover { background: color-mix(in srgb, var(--btn) 84%, #fff); }
+/* currentColor is white here, invisible on a light page */
+.btn:focus-visible { outline-color: var(--ink); }
 .btn--ghost {
   background: transparent;
   color: var(--ink);
