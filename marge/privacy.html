@@ -44,7 +44,7 @@
     <div class="card" style="width:min(100%, 720px); text-align:left">
       <p class="eyebrow" style="text-align:center">Marge</p>
       <h1 style="text-align:center; font-size:clamp(1.8rem, 6vw, 2.4rem)">Privacy Policy</h1>
-      <p class="sub" style="text-align:center">Last updated 8 November 2026. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
+      <p class="sub" style="text-align:center">Last updated 12 December 2026. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
       <section class="detail" style="border-top:none">
 <div class="wrap">
   
@@ -214,6 +214,32 @@
   long, and how to ask us to erase them.</p>
       </section>
       <section class="detail">
+<h2>2d. Connect eBay</h2>
+  <p>On the Pro and Expert plans you can connect your eBay seller account to bring your eBay sales into Marge.
+  This is optional and needs an account. You sign in on eBay’s own page; Marge never sees your eBay password.
+  You allow Marge to read your sold orders and the fees eBay charged you. eBay’s page
+  may word this permission as “view and manage”, refunds included, because eBay has no read-only version for
+  fees. Marge only reads: it never changes an order, a listing or a payment.</p>
+  <ul>
+    <li><strong>What our server keeps</strong>: your eBay user ID, your eBay username, the dates of the
+      connection and of the last import, and a long-lived access key from eBay, stored encrypted and tied to
+      your account. Short-lived keys are used in memory only.</li>
+    <li><strong>What we use from each sale</strong>: item title, price, quantity, date, the fees eBay
+      charged, the shipping the buyer paid, the cost of labels bought on eBay, the buyer’s country and the
+      order number. They come to your phone as drafts that you check and
+      save yourself. A sale you save is stored like any other sale (sections 1 and 1a).</li>
+    <li><strong>What we never keep</strong>: your eBay password, and your buyers’ names, addresses, emails
+      and phone numbers. eBay’s answer can contain them; our server drops them and does not store them.</li>
+    <li><strong>Disconnect</strong>: Settings → Connect eBay → Disconnect eBay deletes the link from our
+      server. You can also remove Marge in your eBay account permissions. Sales you already saved stay in
+      your books until you delete them.</li>
+    <li><strong>Deletion</strong>: deleting your Marge account deletes the link too. If eBay tells us your eBay
+      account was deleted, we delete the link for it.</li>
+    <li><strong>eBay</strong> receives the sign-in request and our requests for your orders and fees. We send
+      it nothing else about you.</li>
+  </ul>
+      </section>
+      <section class="detail">
 <h2>3. Camera, photo library, microphone and speech recognition</h2>
   <p>With your permission, the app uses the camera and photo library so you can attach a photo to a flip or
   scan an item/receipt/barcode. Photos stay on your device unless you use an AI feature above.</p>
@@ -247,6 +273,8 @@
     <li><strong>UPCitemdb</strong>: receives a scanned barcode to return product info.</li>
     <li><strong>Google Search, eBay and public catalogs</strong> (Apple iTunes, Open Library, Steam, Nintendo,
       Openverse): receive a search phrase, never your photo, to find a product photo.</li>
+    <li><strong>eBay</strong>: only if you connect your account (section 2d). It receives the sign-in
+      request and our requests for your sold orders and fees.</li>
     <li><strong>Supabase</strong> (servers in London, UK): hosts the server functions that broker the requests above and, if you sign
       in, stores your account and synced data. It also stores the code, invite and purchase records in
       sections 2a and 2b, the included-allowance and usage records in section 2c, and our own usage counter: a random install ID and step names such as "onboarding
