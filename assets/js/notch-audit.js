@@ -1,9 +1,8 @@
 /* Notch Roommate Chore Audit. Vanilla JS, no dependencies, nothing leaves the
    browser. Pure scoring lives in audit(); the DOM part only runs in a page. */
 
-// Owner: swap PT_PLACEHOLDER for the real App Store provider token here.
-var IOS_URL  = "https://apps.apple.com/app/id6773518599?pt=PT_PLACEHOLDER&ct=site-audit&mt=8";
-var PLAY_URL = "https://play.google.com/store/apps/details?id=com.notch.app&referrer=utm_source%3Dsite%26utm_medium%3Daudit%26utm_campaign%3Dnotch-1-2-4";
+var IOS_URL  = "https://apps.apple.com/app/id6773518599?ct=notch_web_audit";
+var PLAY_URL = "https://play.google.com/store/apps/details?id=com.notch.app&referrer=utm_source%3Dsite%26utm_medium%3Daudit%26utm_campaign%3Dnotch_web_audit";
 
 var CHORES = ["dishes", "trash", "bathroom", "floors", "surfaces", "shopping"];
 var WEIGHT = { dishes: 1, trash: 1, bathroom: 3, floors: 2, surfaces: 1.5, shopping: 2 };
@@ -61,7 +60,7 @@ if (typeof document !== "undefined") (function () {
       days: ["L", "M", "M", "J", "V", "S", "D"],
       names: "Qui habite ici ?", nameN: "Colocataire {n}", add: "Ajouter un colocataire", remove: "Retirer {name}",
       counts: "Fois faites ces 7 derniers jours", plus: "Un de plus pour {name}, {chore}", minus: "Un de moins pour {name}, {chore}",
-      run: "Lancer l'audit", verdict: "Verdict officiel", fairness: "Équité", top: "Le plus actif", least: "Le plus léger",
+      run: "Lancer l'audit", verdict: "Verdict officiel", fairness: "Équité", top: "A fait le plus", least: "A fait le moins",
       need: "Ajoute au moins un prénom.", save: "Enregistrer l'image", share: "Partager", print: "Imprimer le tableau", again: "Modifier",
       printTitle: "Tableau des tâches de la semaine", cta: "Essaie-le maintenant sur l'App Store et Google Play",
       ios: "App Store", play: "Google Play", cardCta: "Fais les comptes pour de vrai. Essaie Notch sur l'App Store et Google Play",
@@ -73,7 +72,7 @@ if (typeof document !== "undefined") (function () {
         even: ["Joliment équitable.", "Affaire classée. {top} garde une courte longueur d'avance."],
         fair: ["Plutôt équitable, un léger écart.", "{top} en a fait un peu plus. Un merci fait du bien."],
         uneven: ["Inégal. Il est temps d'en parler.", "{top} porte plus que sa part. {least}, Pip croit à ton retour."],
-        lopsided: ["L'essentiel du travail repose sur {top}.", "Remerciez-le bien fort. {least}, une éponge t'attend."]
+        lopsided: ["L'essentiel du travail repose sur {top}.", "Un grand merci s'impose. {least}, une éponge t'attend."]
       }
     }
   };
@@ -191,14 +190,14 @@ if (typeof document !== "undefined") (function () {
         ctx.fillStyle = "rgba(245,245,247,.6)"; ctx.font = "600 44px " + f; ctx.fillText("/100  " + S.fairness, 90 + w + 16, y + 110);
         y += 190;
       }
-      var rows = r.rows.slice(0, 5);
+      var rows = r.rows.slice(0, 5), step = Math.min(140, (1690 - y) / rows.length); // fits above the CTA
       rows.forEach(function (row, i) {
         ctx.fillStyle = "#f5f5f7"; ctx.font = "600 44px " + f; ctx.fillText(row.name, 90, y + 40);
         ctx.textAlign = "right"; ctx.fillText(Math.round(row.share * 100) + "%", 990, y + 40); ctx.textAlign = "left";
         ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(90, y + 62, 900, 22);
         ctx.fillStyle = i === 0 && r.kind !== "empty" ? "#FF4D4D" : "#6D5BF7";
         ctx.fillRect(90, y + 62, Math.max(8, 900 * row.share), 22);
-        y += 140;
+        y += step;
       });
       ctx.fillStyle = "#f5f5f7"; ctx.font = "600 42px " + f;
       var cl = wrap(ctx, S.cardCta, 900), cy = 1780 - (cl.length - 1) * 54;
