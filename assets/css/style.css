@@ -1022,3 +1022,50 @@ a.badge:hover {
   .orbit { opacity: .55; }
   @media (max-width: 900px) { .pin__visual { margin-top: 0; } }
 }
+
+/* ------------------------------------------------ long-form pages ------- */
+/* Guides and comparisons: wider than the app card, same tokens. */
+.doc { width: min(100%, 760px); margin: clamp(30px, 6vh, 56px) auto 0; text-align: left; }
+.doc .crumbs { margin: 0 0 18px; font-size: 13px; color: var(--ink-2); }
+.doc .crumbs a { color: inherit; }
+.doc h1 { font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.doc h2 { font-size: clamp(1.35rem, 3.2vw, 1.75rem); letter-spacing: -.02em; line-height: 1.15; margin: clamp(38px, 6vh, 56px) 0 14px; }
+.doc h3 { font-size: 1.08rem; letter-spacing: -.01em; margin: 24px 0 6px; }
+.doc p, .doc li, .detail p { font-size: 1.02rem; line-height: 1.6; letter-spacing: -.008em; margin: 0 0 12px; }
+.doc a, .detail p a { color: var(--link); text-underline-offset: 3px; }
+.doc .btn { color: #fff; text-decoration: none; }
+.doc .btn--ghost { color: var(--ink); }
+.doc ul, .doc ol { padding-left: 1.3em; margin: 0 0 14px; }
+.doc li { margin-bottom: 6px; }
+.doc .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-2); line-height: 1.45; margin-top: 16px; }
+.doc .answer {
+  margin: 22px 0; padding: 16px 20px;
+  border: 1px solid var(--hair); border-radius: var(--r);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.doc .answer p { margin: 0 0 8px; }
+.doc .answer p:last-child { margin: 0; }
+.doc .src, .doc .meta { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.doc .src li { font-size: 13px; word-break: break-word; }
+.tablewrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--hair); border-radius: 16px; }
+.doc table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .92rem; }
+.doc th, .doc td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); line-height: 1.45; }
+.doc th { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.doc tr:last-child td { border-bottom: 0; }
+.doc tr.us td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.doc .cta { display: grid; gap: 12px; margin: 28px 0 0; max-width: 360px; }
+.calc { display: grid; gap: 12px; margin: 18px 0; padding: 20px; border: 1px solid var(--hair); border-radius: var(--r); }
+.calc label { display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.calc input, .calc select {
+  font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--hair); background: var(--bg); color: var(--ink); width: 100%;
+}
+.calc .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calc dl { margin: 6px 0 0; display: grid; gap: 6px; }
+.calc dl div { display: flex; justify-content: space-between; gap: 12px; }
+.calc dt { color: var(--ink-2); }
+.calc dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.detail h3 { font-size: 1rem; letter-spacing: -.01em; margin: 20px 0 4px; }
+.detail .links-list { padding: 0; list-style: none; display: grid; gap: 10px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 480px) { .calc .row { grid-template-columns: minmax(0, 1fr); } }
