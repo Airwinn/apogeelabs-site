@@ -137,6 +137,12 @@
       <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">Our server → Google Gemini</td>
       <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">To write a title and description you can paste</td>
     </tr>
+    <tr>
+      <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">Studio photo</td>
+      <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">The item photo you open in Studio photo, made smaller and without its metadata (such as location)</td>
+      <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">Our server → Google Gemini</td>
+      <td style="text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--hair,#8884)">To make an edited copy with a plain background and even light</td>
+    </tr>
   </table>
   <p><strong>Say it.</strong> When you hold the microphone button, your phone turns your speech into text
   itself, using the speech recognizer built into iOS or Android. The audio is not recorded, not saved and not
@@ -149,6 +155,10 @@
   tells the model not to return any name, address, phone number or email, and the draft you check contains only
   item, price, quantity, marketplace and date. We do not store the screenshot. Only choose screenshots you are
   comfortable sharing for processing.</p>
+  <p><strong>Studio photo.</strong> Nothing is sent until you tap “Make the studio photo” and accept the notice
+  the app shows first. The photo then goes to our server and to Google Gemini, which sends back an edited copy.
+  We store neither the photo nor the copy. The app saves the copy on your phone and does not change your
+  original photo.</p>
   <p>These features need an account. To keep costs in check, our server counts how often each account uses each
   feature per day. We do not build a profile from it.</p>
   <p>Photos, receipts and screenshots can contain personal information. Only send images you are comfortable
@@ -241,7 +251,7 @@
       <section class="detail">
 <h2>5. Third-party processors</h2>
   <ul>
-    <li><strong>Google Gemini</strong>: processes the photos, screenshots, text, headers and item details you send with the AI features in section 2.
+    <li><strong>Google Gemini</strong>: processes the photos, screenshots, invoices, text, column headers, sample rows and item details you send with the AI features in section 2, and makes the studio photo.
       <a href="https://policies.google.com/privacy" rel="noopener">Google Gemini Privacy Policy</a>.
       API inputs are not used to train their models.</li>
     <li><strong>UPCitemdb</strong>: receives a scanned barcode to return product info.</li>
