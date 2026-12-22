@@ -41,6 +41,20 @@
    "cover_ms": 10500,
    "ai_generated": true,
    "status": "awaiting owner approval"
+  },
+  {
+   "code": "R1",
+   "file": "R1_lips.mp4",
+   "channel": "Ripple Clock",
+   "style": "LIPS style_01",
+   "url": "https://raw.githubusercontent.com/Airwinn/apogeelabs-site/refs/heads/media/meme-test-1206/social/viral-shorts/meme-test-1206/R1_lips.mp4",
+   "duration_s": 14.38,
+   "tiktok_title": "What if your lips grew every time you gossiped?",
+   "youtube_title": "What if your lips grew every time you gossiped?",
+   "description": "Did you hear about Karen?",
+   "cover_ms": 11800,
+   "ai_generated": true,
+   "status": "awaiting owner approval"
   }
  ]
 }
