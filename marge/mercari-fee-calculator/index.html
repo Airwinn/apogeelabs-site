@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mercari Fee Calculator (2026): 10% on Shipping Too</title>
-<meta name="description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<title>Mercari Fee Calculator: What You Keep After the 10% Fee</title>
+<meta name="description" content="Mercari takes 10% of the item price and of the shipping the buyer pays. Enter your price and costs to see your profit, with examples at $20, $45 and $90.">
 <meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apogee Labs">
 <meta property="og:url" content="https://apogeelabs.org/marge/mercari-fee-calculator/">
-<meta property="og:title" content="Mercari Fee Calculator (2026): 10% on Shipping Too">
-<meta property="og:description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<meta property="og:title" content="Mercari Fee Calculator: What You Keep After the 10% Fee">
+<meta property="og:description" content="Mercari takes 10% of the item price and of the shipping the buyer pays. Enter your price and costs to see your profit, with examples at $20, $45 and $90.">
 <meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mercari Fee Calculator (2026): 10% on Shipping Too">
-<meta name="twitter:description" content="Mercari fee calculator: 10% of the item price plus the shipping the buyer pays. Worked examples at $20, $45 and $90 with buyer shipping, plus FAQ.">
+<meta name="twitter:title" content="Mercari Fee Calculator: What You Keep After the 10% Fee">
+<meta name="twitter:description" content="Mercari takes 10% of the item price and of the shipping the buyer pays. Enter your price and costs to see your profit, with examples at $20, $45 and $90.">
 <meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6776045609">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -49,8 +49,8 @@
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; Mercari</p>
       <h1>Mercari fee calculator: 10% on item and shipping</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 8 Dec 2026.</p>
-      <div class="answer"><p>Mercari charges 10% of the sale, and here the 10% is taken on the item price plus the shipping the buyer pays. A $45.00 item with $8.00 buyer shipping pays a $5.30 fee, not $4.50.</p></div>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 23 Dec 2026.</p>
+      <div class="answer"><p>Mercari takes 10% of the item price plus the shipping the buyer pays. On a $45.00 item with $8.00 buyer shipping that is $5.30, so $47.70 is left before your label and what you paid for the item.</p></div>
 
       <h2 id="calculator">Mercari calculator</h2>
       <form class="calc" id="calc" onsubmit="return false">
@@ -108,7 +108,7 @@
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">161%</dd></div>
         </dl>
         <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$45.00 sale: $53.00 &times; 10% = $5.30 platform fee. Profit = $53.00 &minus; $5.30 fee &minus; $15.00 item cost &minus; $8.00 label &minus; $0.50 supplies = $24.20.</span></p>
-        <p class="meta" style="margin:0">Fee rules checked 8 Dec 2026 on Mercari's seller-fee page (see Sources). Sales tax is not included.</p>
+        <p class="meta" style="margin:0">Fee rules checked 23 Dec 2026 on Mercari's seller-fee page (see Sources). Sales tax is not included.</p>
       </form>
       <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
 
@@ -129,7 +129,7 @@
       <ul>
         <li><strong>Shipping is part of the fee base.</strong> On the $90.00 item with $12.00 buyer shipping the fee is $10.20; on the item alone it would be $9.00.</li>
         <li><strong>Prepaid labels.</strong> If you use the platform's prepaid label, enter the same amount under Shipping label you pay, so the shipping nets out and you see the true profit.</li>
-        <li><strong>Nothing else is added.</strong> This page models the 10% rule only. Sales tax is not included, and some platforms collect Texas state sales tax on seller fees for sellers in Texas.</li>
+        <li><strong>There is no separate processing fee.</strong> Cashing out can cost you, though: direct deposit is $0.00, Instant Pay is $3.00, and a direct deposit the bank rejects is $2.00. Those are not in this calculator.</li>
         <li><strong>Charging less shipping lowers the fee.</strong> On the $45.00 item, $8.00 of buyer shipping adds $0.80 to the fee compared with $0.00; your label cost is the same either way.</li>
       </ul>
       <p>Every rate above is an estimate. Check Mercari's fee page before you list or accept an offer.</p>
@@ -144,11 +144,21 @@
       <h3>How do I count a prepaid label?</h3>
       <p>Enter what the buyer pays under Shipping the buyer pays and the same amount under Shipping label you pay, so the shipping cancels out and only the fee on it remains as a cost.</p>
 
-      <p>Selling on more than one platform? Compare them side by side in the <a href="/marge/profit-calculator/">all-platform reseller profit calculator</a>.</p>
+      <h2 id="more">More calculators for resellers</h2>
+      <ul>
+        <li><a href="/marge/profit-calculator/">Reseller profit calculator</a>: the same item on every platform, side by side</li>
+        <li><a href="/marge/ebay-fee-calculator/">eBay fee calculator</a></li>
+        <li><a href="/marge/poshmark-fee-calculator/">Poshmark fee calculator</a></li>
+        <li><a href="/marge/depop-fee-calculator/">Depop fee calculator</a></li>
+        <li><a href="/marge/stockx-fee-calculator/">StockX fee calculator</a></li>
+        <li><a href="/marge/whatnot-fee-calculator/">Whatnot fee calculator</a></li>
+        <li><a href="/marge/1099-k-checker/">1099-K checker</a>: will a marketplace send you a tax form for 2026?</li>
+        <li><a href="/marge/reseller-spreadsheet/">Reseller spreadsheet</a>: the columns to keep, with a CSV template</li>
+      </ul>
 
       <div class="answer">
-        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory and ROI per item and, on the Expert plan, a yearly tax summary.</p>
-        <p class="meta" style="margin:10px 0 0">The fee preset in the app is an estimate on the sale price you enter; you can type the exact fee from your order. On eBay, Mercari, Depop and shipped Facebook Marketplace orders, if the buyer paid shipping, enter the total they paid as the sale price.</p>
+        <p>This page works out one sale and forgets it. Marge keeps every item: log what you paid with a photo, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. You see profit and ROI per item, what is still unsold and, on the Expert plan, a yearly tax summary.</p>
+        <p class="meta" style="margin:10px 0 0">The fee preset in the app is an estimate on the sale price you enter; you can type the exact fee from your order. If the buyer paid shipping on eBay, Mercari, Depop, Whatnot or a shipped Facebook Marketplace order, enter it under "Shipping the buyer paid" and Marge counts the fee on it.</p>
         <div style="display:flex;gap:10px;margin:16px 0 0">
           <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
           <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
@@ -165,9 +175,9 @@
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>Mercari Help Center, Seller fees: <a href="https://www.mercari.com/us/help_center/article/169/" rel="nofollow noopener">https://www.mercari.com/us/help_center/article/169/</a>, checked 8 Dec 2026</li>
+        <li>Mercari Help Center, Seller fees: <a href="https://www.mercari.com/us/help_center/article/169/" rel="nofollow noopener">https://www.mercari.com/us/help_center/article/169/</a>, checked 23 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 8 Dec 2026. Apogee Labs is not affiliated with Mercari. Informational only; not tax or accounting advice.</p>
+      <p class="meta">Updated 23 Dec 2026. Apogee Labs is not affiliated with Mercari. Informational only; not tax or accounting advice.</p>
 <script src="../profit-calculator/fees.js"></script>
 <script>
 (function () {
@@ -341,6 +351,7 @@
   run();
 })();
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mercari fee calculator: 10% on item and shipping","url":"https://apogeelabs.org/marge/mercari-fee-calculator/","description":"Mercari takes 10% of the item price and of the shipping the buyer pays. Enter your price and costs to see your profit, with examples at $20, $45 and $90.","dateModified":"2026-12-23","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Mercari take from a $45 sale?","acceptedAnswer":{"@type":"Answer","text":"On the item alone Mercari takes $4.50. With $8.00 buyer shipping the fee base is $53.00, so the fee is $5.30 and $47.70 is left before your label, item cost and supplies."}},{"@type":"Question","name":"Does Mercari charge a fee on shipping?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mercari charges 10% on the item price plus the shipping the buyer pays. A $20.00 item with $5.00 shipping pays $2.50."}},{"@type":"Question","name":"What do I keep on a $90 Mercari sale?","acceptedAnswer":{"@type":"Answer","text":"With $12.00 buyer shipping the fee is $10.20 and $91.80 is left before your label, item cost and supplies."}},{"@type":"Question","name":"How do I count a prepaid label?","acceptedAnswer":{"@type":"Answer","text":"Enter what the buyer pays under Shipping the buyer pays and the same amount under Shipping label you pay, so the shipping cancels out and only the fee on it remains as a cost."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"Mercari fee calculator","item":"https://apogeelabs.org/marge/mercari-fee-calculator/"}]}</script>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>

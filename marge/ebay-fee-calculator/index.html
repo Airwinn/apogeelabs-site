@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eBay Fee Calculator: Fees by Category and Store Level</title>
+<meta name="description" content="eBay takes 13.6% + $0.40 from most US sales, shipping and sales tax included. Get the fee for your category and Store level, with examples.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://apogeelabs.org/marge/ebay-fee-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apogee Labs">
+<meta property="og:url" content="https://apogeelabs.org/marge/ebay-fee-calculator/">
+<meta property="og:title" content="eBay Fee Calculator: Fees by Category and Store Level">
+<meta property="og:description" content="eBay takes 13.6% + $0.40 from most US sales, shipping and sales tax included. Get the fee for your category and Store level, with examples.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="eBay Fee Calculator: Fees by Category and Store Level">
+<meta name="twitter:description" content="eBay takes 13.6% + $0.40 from most US sales, shipping and sales tax included. Get the fee for your category and Store level, with examples.">
+<meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6776045609">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../../#marge">Marge</a>
+    <a href="../../#ribh">Ribh</a>
+    <a href="../../#notch">Notch</a>
+    <a href="../../#kept">Kept</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <article class="doc">
+      <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; eBay</p>
+      <h1>eBay fee calculator: what eBay takes from your sale</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 23 Dec 2026.</p>
+      <div class="answer"><p>eBay takes 13.6% of everything the buyer pays (item, shipping and sales tax) plus $0.40 in most categories. On a $100.00 item with 6% sales tax that is $14.82, so $85.18 is left before your label and what you paid for the item.</p></div>
+
+      <h2 id="calculator">eBay calculator</h2>
+      <form class="calc" id="ebay-calc" onsubmit="return false">
+        <label>Category
+          <select name="cat">
+            <option value="most" selected>Most categories (clothing, collectibles, toys, home, video games, vinyl)</option>
+            <option value="sneakers">Athletic shoes, men's and women's</option>
+            <option value="cards">Trading cards, card games and comic books</option>
+            <option value="handbags">Women's bags and handbags</option>
+            <option value="jewelry">Jewelry (not watches)</option>
+            <option value="watches">Watches, watch parts and accessories</option>
+            <option value="media">Books, magazines, movies, TV and music (not vinyl)</option>
+            <option value="electronics">Cell phones, cameras, consumer electronics, networking, DJ and pro audio (not accessories)</option>
+            <option value="computers">Laptops, desktops, tablets, CPUs, RAM, motherboards, hard drives, monitors, printers and game consoles</option>
+            <option value="parts">Car and motorcycle parts, automotive tools</option>
+            <option value="tires">Tires</option>
+            <option value="cartech">In-car technology, GPS and security</option>
+            <option value="motorgear">Motors apparel, protective gear and merchandise</option>
+            <option value="instruments">Musical instruments and gear (not guitars, DJ or pro audio)</option>
+            <option value="guitars">Guitars and basses</option>
+            <option value="coins">Coins and paper money (not bullion)</option>
+            <option value="bullion">Bullion</option>
+            <option value="stamps">Stamps</option>
+            <option value="heavy">Heavy equipment, commercial printing presses, food trucks</option>
+            <option value="nft">NFTs</option>
+          </select>
+        </label>
+        <label>eBay Store
+          <select name="store">
+            <option value="none" selected>No Store</option>
+            <option value="starter">Starter Store</option>
+            <option value="basic">Basic Store</option>
+            <option value="premium">Premium Store</option>
+            <option value="anchor">Anchor Store</option>
+            <option value="enterprise">Enterprise Store</option>
+          </select>
+        </label>
+        <div class="row">
+          <div>
+          <label>Item price ($)<input name="sale" type="text" inputmode="decimal" value="100"></label>
+        </div>
+          <div>
+          <label>Shipping the buyer pays ($)<input name="ship" type="text" inputmode="decimal" value="0"></label>
+        </div>
+        </div>
+        <div>
+          <label>Sales tax the buyer pays (%)<input name="tax" type="text" inputmode="decimal" value="6" aria-describedby="tax-hint"></label>
+          <p class="meta" id="tax-hint" style="margin:6px 0 0">eBay takes its fee on the sales tax too. 6% is the rate in eBay's own examples; use the rate where your buyer lives.</p>
+        </div>
+        <div class="row">
+          <div>
+          <label>What you paid for it ($)<input name="cost" type="text" inputmode="decimal" value="30"></label>
+        </div>
+          <div>
+          <label>Shipping label you pay ($)<input name="label" type="text" inputmode="decimal" value="8"></label>
+        </div>
+        </div>
+        <div class="row">
+          <div>
+          <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0.50"></label>
+        </div>
+          <div>
+          <label>Promoted Listings ad rate (%)<input name="ad" type="text" inputmode="decimal" value="0"></label>
+        </div>
+        </div>
+        <dl aria-live="polite">
+          <div><dt>eBay fee</dt><dd id="e-fee">$14.82</dd></div>
+          <div><dt>Fee as a share of the item price</dt><dd id="e-share">14.8%</dd></div>
+          <div><dt id="e-otherName">Same sale with a Basic Store or higher</dt><dd id="e-other">$13.86</dd></div>
+          <div><dt>Ad fee</dt><dd id="e-ad">$0.00</dd></div>
+          <div><dt>Total costs</dt><dd id="e-costs">$53.32</dd></div>
+          <div><dt>Profit</dt><dd id="e-profit">$46.68</dd></div>
+          <div><dt>Margin (profit &divide; item and shipping)</dt><dd id="e-margin">47%</dd></div>
+          <div><dt>ROI (profit &divide; item cost)</dt><dd id="e-roi">156%</dd></div>
+        </dl>
+        <p class="meta" style="margin:0"><strong>Working:</strong> <span id="e-how">$100.00 item + $6.00 sales tax = $106.00. $106.00 &times; 13.6% + $0.40 = $14.82 eBay fee. Profit = $100.00 &minus; $14.82 fee &minus; $30.00 item cost &minus; $8.00 label &minus; $0.50 supplies = $46.68.</span></p>
+        <p class="meta" style="margin:0">One item in one order, sold on eBay.com by a US seller. Insertion fees, listing upgrades and vehicles are not included.</p>
+      </form>
+      <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
+
+      <h2 id="examples">eBay fee on a $20, $50, $100 and $500 sale</h2>
+      <p class="meta">Most categories, 6% sales tax, no shipping charge to the buyer. Left after fee is what remains before your label, item cost and supplies.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="eBay fee on a $20, $50, $100 and $500 sale">
+        <table style="min-width:0">
+          <thead><tr><th>Item price</th><th>Fee, no Store or Starter</th><th>Left after fee</th><th>Fee, Basic Store or higher</th><th>Left after fee</th></tr></thead>
+          <tbody>
+          <tr data-platform="ebay" data-sale="2000" data-ship="0"><td>$20.00</td><td>$3.28</td><td>$16.72</td><td>$3.09</td><td>$16.91</td></tr>
+          <tr data-platform="ebay" data-sale="5000" data-ship="0"><td>$50.00</td><td>$7.61</td><td>$42.39</td><td>$7.13</td><td>$42.87</td></tr>
+          <tr data-platform="ebay" data-sale="10000" data-ship="0"><td>$100.00</td><td>$14.82</td><td>$85.18</td><td>$13.86</td><td>$86.14</td></tr>
+          <tr data-platform="ebay" data-sale="50000" data-ship="0"><td>$500.00</td><td>$72.48</td><td>$427.52</td><td>$67.71</td><td>$432.29</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="categories">eBay final value fees by category</h2>
+      <p class="meta">The percentage is taken on the total amount of the sale for each item: price, handling, shipping and sales tax. "Then" is the rate on the part above that amount. Add $0.40 per order, or $0.30 when the order is $10.00 or less.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="eBay final value fees by category">
+        <table style="min-width:0">
+          <thead><tr><th>Category</th><th>No Store or Starter</th><th>Basic Store or higher</th></tr></thead>
+          <tbody>
+          <tr><td>Most categories (clothing, collectibles, toys, home, video games, vinyl)</td><td>13.6% to $7,500, then 2.35%</td><td>12.7% to $2,500, then 2.35%</td></tr>
+          <tr><td>Athletic shoes, men's and women's</td><td>13.6%; from $150, 8% and no per-order fee</td><td>12.7%; from $150, 7% and no per-order fee</td></tr>
+          <tr><td>Trading cards, card games and comic books</td><td>13.25% to $7,500, then 2.35%</td><td>12.35% to $2,500, then 2.35%</td></tr>
+          <tr><td>Women's bags and handbags</td><td>15%; over $2,000, 9% of it all</td><td>13%; over $2,000, 7% of it all</td></tr>
+          <tr><td>Jewelry (not watches)</td><td>15%; over $5,000, 9% of it all</td><td>13%; over $5,000, 7% of it all</td></tr>
+          <tr><td>Watches, watch parts and accessories</td><td>15% to $1,000, 6.5% to $7,500, then 3%</td><td>12.5% to $1,000, 4% to $5,000, then 3%</td></tr>
+          <tr><td>Books, magazines, movies, TV and music (not vinyl)</td><td>15.3% to $7,500, then 2.35%</td><td>15.3% to $2,500, then 2.35%</td></tr>
+          <tr><td>Cell phones, cameras, consumer electronics, networking, DJ and pro audio (not accessories)</td><td>13.6% to $7,500, then 2.35%</td><td>9.35% to $2,500, then 2.35%</td></tr>
+          <tr><td>Laptops, desktops, tablets, CPUs, RAM, motherboards, hard drives, monitors, printers and game consoles</td><td>13.6% to $7,500, then 2.35%</td><td>7.35% to $2,500, then 2.35%</td></tr>
+          <tr><td>Car and motorcycle parts, automotive tools</td><td>13.6% to $7,500, then 2.35%</td><td>11.5% to $1,000, then 2.35%</td></tr>
+          <tr><td>Tires</td><td>13.6% to $7,500, then 2.35%</td><td>9.5% to $1,000, then 2.35%</td></tr>
+          <tr><td>In-car technology, GPS and security</td><td>13.6% to $7,500, then 2.35%</td><td>9.35% to $1,000, then 2.35%</td></tr>
+          <tr><td>Motors apparel, protective gear and merchandise</td><td>13.6% to $7,500, then 2.35%</td><td>12.7% to $1,000, then 2.35%</td></tr>
+          <tr><td>Musical instruments and gear (not guitars, DJ or pro audio)</td><td>13.6% to $7,500, then 2.35%</td><td>10.35% to $2,500, then 2.35%</td></tr>
+          <tr><td>Guitars and basses</td><td>6.7% to $7,500, then 2.35%</td><td>6.7% to $2,500, then 2.35%</td></tr>
+          <tr><td>Coins and paper money (not bullion)</td><td>13.25% to $7,500, then 2.35%</td><td>9% to $4,000, then 2.35%</td></tr>
+          <tr><td>Bullion</td><td>13.6%; over $7,500, 7% of it all</td><td>7.5%; over $1,500, 5% of it all; over $10,000, 4.5% of it all</td></tr>
+          <tr><td>Stamps</td><td>13.6% to $7,500, then 2.35%</td><td>9.7% to $2,500, then 2.35%</td></tr>
+          <tr><td>Heavy equipment, commercial printing presses, food trucks</td><td>3% to $15,000, then 0.5%</td><td>2.5% to $15,000, then 0.5%</td></tr>
+          <tr><td>NFTs</td><td>5%</td><td>5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="stores">What each eBay Store costs</h2>
+      <p class="meta">Subscription per month, and the fixed price listings you get each month before eBay charges for each extra one.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="What each eBay Store costs">
+        <table style="min-width:0">
+          <thead><tr><th>Store</th><th>Paid monthly</th><th>On a yearly plan</th><th>Fixed price listings included</th><th>Each extra listing</th></tr></thead>
+          <tbody>
+          <tr><td>No Store</td><td>$0.00</td><td>$0.00</td><td>250</td><td>$0.35</td></tr>
+          <tr><td>Starter</td><td>$7.95</td><td>$4.95</td><td>250</td><td>$0.30</td></tr>
+          <tr><td>Basic</td><td>$27.95</td><td>$21.95</td><td>1,000, plus 10,000 in select categories</td><td>$0.25</td></tr>
+          <tr><td>Premium</td><td>$74.95</td><td>$59.95</td><td>10,000, plus 50,000 in select categories</td><td>$0.10</td></tr>
+          <tr><td>Anchor</td><td>$349.95</td><td>$299.95</td><td>25,000, plus 75,000 in select categories</td><td>$0.05</td></tr>
+          <tr><td>Enterprise</td><td>Not offered</td><td>$2,999.95</td><td>100,000, plus 100,000 in select categories</td><td>$0.05</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gotchas">eBay gotchas</h2>
+      <ul>
+        <li><strong>Shipping and tax raise the fee.</strong> eBay counts them in the total. On a $100.00 item with 6% sales tax, charging the buyer $10.00 for shipping moves the fee from $14.82 to $16.26.</li>
+        <li><strong>The $0.40 is per order.</strong> Two items bought together with the same shipping method pay it once.</li>
+        <li><strong>Sneakers have a $150 line.</strong> Below it they pay 13.6% + $0.40; from $150.00 they pay 8% and no per-order fee. When a pair goes through Authenticity Guarantee on the label eBay gives you, eBay takes no fee on the shipping, and this calculator assumes that.</li>
+        <li><strong>Promoted Listings are charged on top.</strong> You pick an ad rate from 2% to 100%, and eBay takes it on the total sale, tax included, if the item sells within 30 days of a click on your ad.</li>
+        <li><strong>Your seller level moves the percentage.</strong> A Below Standard account pays 6 points more on the next month's sales, and 7 after four months in a row. A very high "not as described" return rate in a category adds 5 points there, then 6. Top Rated Plus listings get 10% off the final value fee.</li>
+        <li><strong>Buyers abroad cost 1.65% more</strong> unless you use eBay International Shipping. If eBay finds you responsible for a payment dispute, it adds $20.00.</li>
+        <li><strong>Some states tax the fee.</strong> eBay adds tax to final value fees for sellers in Hawaii and West Virginia, and to some other selling fees in New Mexico, South Dakota, Texas and Washington.</li>
+        <li><strong>eBay Live has its own rates</strong> and is not in this calculator.</li>
+      </ul>
+      <p>Every rate above is an estimate. Check eBay's fee page before you list or accept an offer.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>How much does eBay take from a $100 sale?</h3>
+      <p>In most categories eBay takes $14.82 when the buyer pays 6% sales tax and no shipping: 13.6% of $106.00 plus $0.40. With no sales tax it is $14.00. With a Basic Store or higher and the same 6% tax it is $13.86.</p>
+      <h3>Does eBay charge fees on shipping and sales tax?</h3>
+      <p>Yes. The percentage is taken on the total the buyer pays, which includes shipping, handling and sales tax. The buyer's tax is not money you receive, so it makes the fee look higher than 13.6% of your price: $14.82 on a $100.00 item is 14.8%.</p>
+      <h3>Is an eBay Store worth it for the lower fees?</h3>
+      <p>A Basic Store pays 12.7% instead of 13.6% in most categories. At $27.95 a month that takes about $3,106 of monthly sales, shipping and tax included, to pay for itself; on the yearly plan at $21.95 a month it takes about $2,439. A Starter Store pays the same percentages as no Store. The extra listings each Store includes are worth counting too.</p>
+      <h3>How much are eBay fees on trading cards?</h3>
+      <p>Trading cards, card games and comic books pay 13.25% up to $7,500, and 12.35% up to $2,500 with a Basic Store or higher, plus the per-order fee. A $50.00 card with 6% sales tax pays $7.42, or $6.95 with the Store. eBay's own example is a $9,500 card: $1,054.55.</p>
+      <h3>How much are eBay fees on sneakers?</h3>
+      <p>Athletic shoes pay 8% with no per-order fee when the total is $150.00 or more, and 13.6% + $0.40 below that. A $200.00 pair with 6% sales tax pays $16.96; a $100.00 pair pays $14.82. With a Basic Store or higher the rates are 7% and 12.7%.</p>
+
+      <h2 id="more">More calculators for resellers</h2>
+      <ul>
+        <li><a href="/marge/profit-calculator/">Reseller profit calculator</a>: the same item on every platform, side by side</li>
+        <li><a href="/marge/poshmark-fee-calculator/">Poshmark fee calculator</a></li>
+        <li><a href="/marge/mercari-fee-calculator/">Mercari fee calculator</a></li>
+        <li><a href="/marge/depop-fee-calculator/">Depop fee calculator</a></li>
+        <li><a href="/marge/stockx-fee-calculator/">StockX fee calculator</a></li>
+        <li><a href="/marge/whatnot-fee-calculator/">Whatnot fee calculator</a></li>
+        <li><a href="/marge/1099-k-checker/">1099-K checker</a>: will a marketplace send you a tax form for 2026?</li>
+        <li><a href="/marge/reseller-spreadsheet/">Reseller spreadsheet</a>: the columns to keep, with a CSV template</li>
+      </ul>
+
+      <div class="answer">
+        <p>This page works out one sale and forgets it. Marge keeps every item: log what you paid with a photo, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. You see profit and ROI per item, what is still unsold and, on the Expert plan, a yearly tax summary.</p>
+        <p class="meta" style="margin:10px 0 0">Marge's own eBay preset is 13.6% + $0.40 ($0.30 at $10.00 or less), and there is one for eBay sneakers. The app has no category or Store picker, so for a handbag, a trading card or a Store rate, copy the fee from this page or from your eBay order.</p>
+        <div style="display:flex;gap:10px;margin:16px 0 0">
+          <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+          <img src="../profit-calculator/img/marge-inventory.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge inventory list with days held and cost for each item" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
+        </div>
+        <p class="meta" style="margin:10px 0 0">In the app, "Fees &amp; costs" on a sale adds the marketplace fee, the shipping label and other costs together, so it is higher than the platform fee alone.</p>
+        <div class="cta">
+          <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_ebay_calc">Download on the App Store</a>
+          <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_ebay_calc">Get it on Google Play</a>
+        </div>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="src">
+        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked 23 Dec 2026</li>
+        <li>eBay, Store selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809</a>, checked 23 Dec 2026</li>
+        <li>eBay, Promoted Listings general campaign strategy: <a href="https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164" rel="nofollow noopener">https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164</a>, checked 23 Dec 2026</li>
+        <li>eBay, Top Rated Seller Program: <a href="https://www.ebay.com/sellercenter/protections/top-rated-program" rel="nofollow noopener">https://www.ebay.com/sellercenter/protections/top-rated-program</a>, checked 23 Dec 2026</li>
+        <li>eBay, Taxes on selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121</a>, checked 23 Dec 2026</li>
+        <li>eBay, eBay Live selling fees: <a href="https://www.ebay.com/help/selling/ebay-live/ebay-live-selling-fees?id=5870" rel="nofollow noopener">https://www.ebay.com/help/selling/ebay-live/ebay-live-selling-fees?id=5870</a>, checked 23 Dec 2026</li>
+      </ul>
+      <p class="meta">Updated 23 Dec 2026. Apogee Labs is not affiliated with eBay. Informational only; not tax or accounting advice.</p>
+<script src="../profit-calculator/ebay_fees.js"></script>
+<script>
+(function () {
+  var f = document.getElementById("ebay-calc");
+  function num(name) {
+    var v = parseFloat(String(f.elements[name].value).trim().replace(",", "."));
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function cents(name) { return Math.round(num(name) * 100); }
+  function run() {
+    var o = ebayOut({ cat: f.elements.cat.value, store: f.elements.store.value, sale: cents("sale"), ship: cents("ship"), tax: num("tax"),
+      cost: cents("cost"), label: cents("label"), supplies: cents("supplies"), ad: num("ad") });
+    Object.keys(o).forEach(function (k) { document.getElementById("e-" + k).textContent = o[k]; });
+  }
+  f.addEventListener("input", run);
+  f.addEventListener("change", run);
+  run();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"eBay fee calculator: what eBay takes from your sale","url":"https://apogeelabs.org/marge/ebay-fee-calculator/","description":"eBay takes 13.6% + $0.40 from most US sales, shipping and sales tax included. Get the fee for your category and Store level, with examples.","dateModified":"2026-12-23","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does eBay take from a $100 sale?","acceptedAnswer":{"@type":"Answer","text":"In most categories eBay takes $14.82 when the buyer pays 6% sales tax and no shipping: 13.6% of $106.00 plus $0.40. With no sales tax it is $14.00. With a Basic Store or higher and the same 6% tax it is $13.86."}},{"@type":"Question","name":"Does eBay charge fees on shipping and sales tax?","acceptedAnswer":{"@type":"Answer","text":"Yes. The percentage is taken on the total the buyer pays, which includes shipping, handling and sales tax. The buyer's tax is not money you receive, so it makes the fee look higher than 13.6% of your price: $14.82 on a $100.00 item is 14.8%."}},{"@type":"Question","name":"Is an eBay Store worth it for the lower fees?","acceptedAnswer":{"@type":"Answer","text":"A Basic Store pays 12.7% instead of 13.6% in most categories. At $27.95 a month that takes about $3,106 of monthly sales, shipping and tax included, to pay for itself; on the yearly plan at $21.95 a month it takes about $2,439. A Starter Store pays the same percentages as no Store. The extra listings each Store includes are worth counting too."}},{"@type":"Question","name":"How much are eBay fees on trading cards?","acceptedAnswer":{"@type":"Answer","text":"Trading cards, card games and comic books pay 13.25% up to $7,500, and 12.35% up to $2,500 with a Basic Store or higher, plus the per-order fee. A $50.00 card with 6% sales tax pays $7.42, or $6.95 with the Store. eBay's own example is a $9,500 card: $1,054.55."}},{"@type":"Question","name":"How much are eBay fees on sneakers?","acceptedAnswer":{"@type":"Answer","text":"Athletic shoes pay 8% with no per-order fee when the total is $150.00 or more, and 13.6% + $0.40 below that. A $200.00 pair with 6% sales tax pays $16.96; a $100.00 pair pays $14.82. With a Basic Store or higher the rates are 7% and 12.7%."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"eBay fee calculator","item":"https://apogeelabs.org/marge/ebay-fee-calculator/"}]}</script>
+      <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
+    </article>
+  </div>
+</main>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
