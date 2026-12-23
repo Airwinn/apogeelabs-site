@@ -10,7 +10,7 @@ const money = (d) => "$" + d.toLocaleString("en-US");
 // step: "13.6% to $7,500, then 2.35%"; whole: "15%; over $2,000, 9% of it all"
 function words(cat, group) {
   const { whole, tiers } = EBAY_CATS[cat][group];
-  if (cat === "sneakers") return `${tiers[0][1]}%; from $150, ${tiers[1][1]}% and no per-order fee`;
+  if (EBAY_CATS[cat].noOrderFeeFrom) return `${tiers[0][1]}%; from $150, ${tiers[1][1]}% and no per-order fee`;
   return tiers.map(([top, pct], i) => whole
     ? (i ? `over ${money(tiers[i - 1][0])}, ${pct}% of it all` : `${pct}%`)
     : (top ? `${pct}% to ${money(top)}` : `${i ? "then " : ""}${pct}%`)).join(whole ? "; " : ", ");
@@ -58,7 +58,7 @@ ${Object.entries(EBAY_STORES).map(([k, s]) => `            <option value="${k}"$
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="e-roi">${o.roi}</dd></div>
         </dl>
         <p class="meta" style="margin:0"><strong>Working:</strong> <span id="e-how">${txt(o.how)}</span></p>
-        <p class="meta" style="margin:0">One item in one order, sold on eBay.com by a US seller. Insertion fees, listing upgrades and vehicles are not included.</p>
+        <p class="meta" style="margin:0">One item in one order, sold on eBay.com by a US seller. Insertion fees, listing upgrades, the 1.65% international fee, seller-level surcharges, state tax on the fees and vehicles are not included.</p>
       </form>`;
 };
 
@@ -67,7 +67,8 @@ const script = `<script src="../profit-calculator/ebay_fees.js"></script>
 (function () {
   var f = document.getElementById("ebay-calc");
   function num(name) {
-    var v = parseFloat(String(f.elements[name].value).trim().replace(",", "."));
+    // "$1,250" is 1250; "12,50" from a phone with a comma key is 12.5
+    var v = parseFloat(String(f.elements[name].value).replace(/[$\\s]/g, "").replace(/,(?=\\d{3}(?!\\d))/g, "").replace(",", "."));
     return isFinite(v) && v > 0 ? v : 0;
   }
   function cents(name) { return Math.round(num(name) * 100); }
@@ -105,7 +106,8 @@ export function ebayPage() {
         id: "categories", h2: "eBay final value fees by category",
         note: "The percentage is taken on the total amount of the sale for each item: price, handling, shipping and sales tax. \"Then\" is the rate on the part above that amount. Add $0.40 per order, or $0.30 when the order is $10.00 or less.",
         head: ["Category", "No Store or Starter", "Basic Store or higher"],
-        rows: Object.keys(EBAY_CATS).map((k) => [EBAY_CATS[k].label, words(k, "base"), words(k, "store")]),
+        // the two kinds of athletic shoes have the same rates: one row
+        rows: Object.keys(EBAY_CATS).filter((k) => k !== "sneakersPlain").map((k) => [k === "sneakers" ? "Athletic shoes, men's and women's" : EBAY_CATS[k].label, words(k, "base"), words(k, "store")]),
       },
       {
         id: "stores", h2: "What each eBay Store costs",
@@ -117,7 +119,7 @@ export function ebayPage() {
     gotchas: [
       `<strong>Shipping and tax raise the fee.</strong> eBay counts them in the total. On a ${usd(10000)} item with ${TAX}% sales tax, charging the buyer ${usd(1000)} for shipping moves the fee from ${usd(f100)} to ${usd(fee("most", "none", 10000, 1000))}.`,
       `<strong>The $0.40 is per order.</strong> Two items bought together with the same shipping method pay it once.`,
-      `<strong>Sneakers have a $150 line.</strong> Below it they pay 13.6% + $0.40; from $150.00 they pay 8% and no per-order fee. When a pair goes through Authenticity Guarantee on the label eBay gives you, eBay takes no fee on the shipping, and this calculator assumes that.`,
+      `<strong>Sneakers have a $150 line.</strong> Below it they pay 13.6% + $0.40; from $150.00 they pay 8% and no per-order fee. eBay takes no fee on the shipping of a pair that goes through Authenticity Guarantee on the label it gives you. On any other pair it does: at ${usd(6000)} with ${usd(1200)} shipping and ${TAX}% tax that is ${usd(fee("sneakersPlain", "none", 6000, 1200))} instead of ${usd(fee("sneakers", "none", 6000, 1200))}. Pick the line that matches your pair.`,
       `<strong>Promoted Listings are charged on top.</strong> You pick an ad rate from 2% to 100%, and eBay takes it on the total sale, tax included, if the item sells within 30 days of a click on your ad.`,
       `<strong>Your seller level moves the percentage.</strong> A Below Standard account pays 6 points more on the next month's sales, and 7 after four months in a row. A very high "not as described" return rate in a category adds 5 points there, then 6. Top Rated Plus listings get 10% off the final value fee.`,
       `<strong>Buyers abroad cost 1.65% more</strong> unless you use eBay International Shipping. If eBay finds you responsible for a payment dispute, it adds $20.00.`,

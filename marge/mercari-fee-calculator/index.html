@@ -169,7 +169,7 @@
           <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_mercari_calc">Download on the App Store</a>
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_mercari_calc">Get it on Google Play</a>
         </div>
-        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV or Excel). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
         <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
       </div>
 
@@ -199,7 +199,8 @@
   function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
   function num(name) {
-    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    // "$1,250" is 1250; "12,50" from a phone with a comma key is 12.5
+    var v = parseFloat(String(f.elements[name].value || "").replace(/[$\s]/g, "").replace(/,(?=\d{3}(?!\d))/g, "").replace(",", "."));
     return isFinite(v) ? v : 0;
   }
   function usd(cents) {

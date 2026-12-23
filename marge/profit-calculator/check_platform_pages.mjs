@@ -69,6 +69,8 @@ for (const key of keys) {
     eq("depop names 12% boost", /Boosted listings cost 12% on top/.test(visible) && /12% for listings created from 23 March 2026,/.test(visible) && !/8% on older/.test(visible), true);
     eq("depop tax note", visible.includes("leaves sales tax out, so the real fee is slightly higher, by 3.3% of the tax"), true);
   }
+  if (key === "stockx") eq("stockx Live: half fee said, no column of full rates", visible.includes("pay half of it until 31 January 2027") && !visible.includes("StockX Live transaction fee"), true);
+  if (key === "whatnot") eq("whatnot tier is all categories", visible.includes("Your tier is your total sales in all categories over four weeks"), true);
   if (key === "whatnot") eq("whatnot coins and tax", visible.includes("coins pay a 4% commission instead of 8%") && visible.includes("by 2.9% of the tax"), true);
   eq(key + " no fake social proof", /review|rated|stars?\b|users|testimonial/i.test(visible.replace(/top.rated/gi, "")), false);
 }

@@ -31,6 +31,11 @@ eq("sneakers at $150: 8%, no order fee", f("sneakers", "none", 15000, 1495, 0), 
 eq("sneakers at $149.99: 13.6% + $0.40", f("sneakers", "none", 14999, 0, 0), 2040 + 40);
 eq("sneakers: tax counts toward $150", f("sneakers", "none", 14200, 0, 6), Math.round(15052 * 0.08));
 eq("sneakers, Basic Store: 7%", f("sneakers", "basic", 20000, 0, 0), 1400);
+// eBay leaves the shipping out only for a pair that goes through Authenticity Guarantee
+eq("$60 pair + $12 shipping, authenticated", f("sneakers", "none", 6000, 1200, 6), 905);
+eq("$60 pair + $12 shipping, not authenticated", f("sneakersPlain", "none", 6000, 1200, 6), 1078);
+eq("not authenticated: shipping counts toward $150", f("sneakersPlain", "none", 14200, 1000, 0), 1216);
+eq("$500 graphics card, Basic Store: 9.35%", f("electronics", "basic", 50000, 0, 6), 4996);
 eq("handbag at $2,000: 15%", f("handbags", "none", 200000, 0, 0), 30040);
 eq("handbag at $2,000.01: 9% of all", f("handbags", "none", 200001, 0, 0), 18040);
 eq("watch $9,000: three slices", f("watches", "none", 900000, 0, 0), 15000 + 42250 + 4500 + 40);
@@ -56,5 +61,15 @@ eq("$100 example", [o.fee, o.other, o.profit].join(), "$14.82,$13.86,$46.68");
 for (const [k, v] of Object.entries(o)) if (k !== "how") eq("static output " + k, html.includes(`id="e-${k}">${v}<`), true);
 eq("Basic Store pays for itself", html.includes("about $3,106 of") && html.includes("about $2,439."), true);
 eq("no category picker claimed for the app", html.includes("The app has no category or Store picker"), true);
+eq("one table row for athletic shoes", html.split("<td>Athletic shoes").length - 1, 1);
+eq("graphics cards have a row", html.includes("graphics cards and other computer parts"), true);
+
+// how each page reads a typed number: the function is taken from the built page itself
+for (const p of ["profit", "ebay-fee", "poshmark-fee", "mercari-fee", "depop-fee", "stockx-fee", "whatnot-fee"]) {
+  const src = readFileSync(new URL(`../${p}-calculator/index.html`, import.meta.url), "utf8").match(/function num\(name\) \{[\s\S]*?\n  \}/)[0];
+  const read = (value) => new Function("f", src + "; return num('x');")({ elements: { x: { value } } });
+  for (const [typed, want] of [["1,250", 1250], ["$1,250.00", 1250], ["1,250,000", 1250000], ["$45", 45], [" 45.50 ", 45.5], ["12,50", 12.5], ["1250", 1250], ["", 0], ["abc", 0]])
+    eq(`${p} page reads "${typed}"`, read(typed), want);
+}
 console.log(`pass ${pass}, fail ${fail}`);
 process.exit(fail ? 1 : 0);

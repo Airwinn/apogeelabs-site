@@ -127,7 +127,7 @@
       </div>
 
       <h2 id="tiers">Whatnot commission by category and sales tier</h2>
-      <p class="meta">The tier is your US sales in a four-week period. Processing of 2.9% + $0.30 is added to every rate here.</p>
+      <p class="meta">Your tier is your total sales in all categories over four weeks, and it sets your rate for the next four weeks. Processing of 2.9% + $0.30 is added to every rate here.</p>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Whatnot commission by category and sales tier">
         <table style="min-width:0">
           <thead><tr><th>Sales in four weeks</th><th>Sports cards and trading card games</th><th>Fashion</th><th>Other collectibles</th><th>Coins</th><th>Everything else</th></tr></thead>
@@ -147,7 +147,7 @@
       <ul>
         <li><strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On $12.00 of shipping that is $0.35, not $1.31.</li>
         <li><strong>The $0.30 hurts small sales.</strong> On the $10.00 item with $5.00 shipping the fee is $1.54, 15.4% of the item price. On the $150.00 item it is 11.3%.</li>
-        <li><strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales in a four-week period and applies from the next one.</li>
+        <li><strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.</li>
         <li><strong>Expensive items can pay less.</strong> In comics, toys, coins, trading card games, entertainment cards, sports singles, bags and jewelry, Whatnot takes no commission on the part of a sale above $1,500.00. Its own example is a $2,000.00 sale with $120.00 commission. This is a promotion Whatnot can end, and the calculator does not apply it.</li>
         <li><strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax. Whatnot also adds state tax to its commission for sellers in the District of Columbia, Hawaii, New Mexico and West Virginia, and to its processing fee in a few more states.</li>
       </ul>
@@ -188,7 +188,7 @@
           <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_whatnot_calc">Download on the App Store</a>
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_whatnot_calc">Get it on Google Play</a>
         </div>
-        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV or Excel). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
         <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
       </div>
 
@@ -220,7 +220,8 @@
   function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
   function num(name) {
-    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    // "$1,250" is 1250; "12,50" from a phone with a comma key is 12.5
+    var v = parseFloat(String(f.elements[name].value || "").replace(/[$\s]/g, "").replace(/,(?=\d{3}(?!\d))/g, "").replace(",", "."));
     return isFinite(v) ? v : 0;
   }
   function usd(cents) {

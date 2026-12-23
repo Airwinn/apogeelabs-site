@@ -4,21 +4,22 @@
 // A rate is a list of [up to this many dollars, percent]; 0 means "and above".
 //   step:  each percent applies to its own slice of the sale.
 //   whole: the size of the sale picks one percent, and it applies to all of it.
-// check_ebay.mjs runs the four worked examples eBay prints on those two pages.
+// check_examples.mjs runs the four worked examples eBay prints on those two pages.
 var EBAY_CATS = (function () {
   function step() { return { whole: false, tiers: [].slice.call(arguments) }; }
   function whole() { return { whole: true, tiers: [].slice.call(arguments) }; }
   var MOST = step([7500, 13.6], [0, 2.35]);
   return {
     most: { label: "Most categories (clothing, collectibles, toys, home, video games, vinyl)", base: MOST, store: step([2500, 12.7], [0, 2.35]) },
-    // $150 or more: lower rate and no per-order fee. Pairs sold through Authenticity Guarantee pay no fee on shipping.
-    sneakers: { label: "Athletic shoes, men's and women's", base: whole([149.99, 13.6], [0, 8]), store: whole([149.99, 12.7], [0, 7]), noShip: true, noOrderFeeFrom: 15000 },
+    // $150 or more: lower rate and no per-order fee. Only pairs sold through Authenticity Guarantee pay no fee on shipping.
+    sneakers: { label: "Athletic shoes, authenticated by eBay", base: whole([149.99, 13.6], [0, 8]), store: whole([149.99, 12.7], [0, 7]), noShip: true, noOrderFeeFrom: 15000 },
+    sneakersPlain: { label: "Athletic shoes, not authenticated by eBay", base: whole([149.99, 13.6], [0, 8]), store: whole([149.99, 12.7], [0, 7]), noOrderFeeFrom: 15000 },
     cards: { label: "Trading cards, card games and comic books", base: step([7500, 13.25], [0, 2.35]), store: step([2500, 12.35], [0, 2.35]) },
     handbags: { label: "Women's bags and handbags", base: whole([2000, 15], [0, 9]), store: whole([2000, 13], [0, 7]) },
     jewelry: { label: "Jewelry (not watches)", base: whole([5000, 15], [0, 9]), store: whole([5000, 13], [0, 7]) },
     watches: { label: "Watches, watch parts and accessories", base: step([1000, 15], [7500, 6.5], [0, 3]), store: step([1000, 12.5], [5000, 4], [0, 3]) },
     media: { label: "Books, magazines, movies, TV and music (not vinyl)", base: step([7500, 15.3], [0, 2.35]), store: step([2500, 15.3], [0, 2.35]) },
-    electronics: { label: "Cell phones, cameras, consumer electronics, networking, DJ and pro audio (not accessories)", base: MOST, store: step([2500, 9.35], [0, 2.35]) },
+    electronics: { label: "Cell phones, cameras, consumer electronics, graphics cards and other computer parts, networking, DJ and pro audio (not accessories)", base: MOST, store: step([2500, 9.35], [0, 2.35]) },
     computers: { label: "Laptops, desktops, tablets, CPUs, RAM, motherboards, hard drives, monitors, printers and game consoles", base: MOST, store: step([2500, 7.35], [0, 2.35]) },
     parts: { label: "Car and motorcycle parts, automotive tools", base: MOST, store: step([1000, 11.5], [0, 2.35]) },
     tires: { label: "Tires", base: MOST, store: step([1000, 9.5], [0, 2.35]) },
@@ -92,6 +93,7 @@ function ebayOut(v) {
   if (v.sale > 0) {
     var feeShip = c.noShip ? 0 : v.ship, tax = r.totalCents - v.sale - feeShip;
     how = feeShip || tax ? ebayUsd(v.sale) + " item" + (feeShip ? " + " + ebayUsd(feeShip) + " shipping" : "") + (tax ? " + " + ebayUsd(tax) + " sales tax" : "") + " = " + ebayUsd(r.totalCents) + ". " : "";
+    if (c.noShip && v.ship) how += "No fee on the " + ebayUsd(v.ship) + " shipping of a pair eBay authenticates. ";
     how += r.slices.map(function (x) { return ebayUsd(x.cents) + " \u00d7 " + x.pct + "%"; }).join(" + ") + (r.orderFee ? " + " + ebayUsd(r.orderFee) : "") + " = " + ebayUsd(r.fee) + " eBay fee. ";
     how += "Profit = " + ebayUsd(paid) + " \u2212 " + ebayUsd(r.fee) + " fee" + (ad ? " \u2212 " + ebayUsd(ad) + " ad" : "") + " \u2212 " + ebayUsd(v.cost) + " item cost" + (v.label ? " \u2212 " + ebayUsd(v.label) + " label" : "") + (v.supplies ? " \u2212 " + ebayUsd(v.supplies) + " supplies" : "") + " = " + ebayUsd(profit) + ".";
   }

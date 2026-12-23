@@ -132,23 +132,23 @@
       <p class="meta">You reach a level by the number of sales or by their value in a calendar quarter, and keep it through the next quarter. Sales on the Verified Marketplace, the Listings Marketplace and StockX Live all count.</p>
       <div class="tablewrap" tabindex="0" role="region" aria-label="StockX Seller Levels and rates">
         <table style="min-width:0">
-          <thead><tr><th>Seller Level</th><th>Sales in a quarter</th><th>Transaction fee</th><th>With 3% processing</th><th>StockX Live transaction fee</th></tr></thead>
+          <thead><tr><th>Seller Level</th><th>Sales in a quarter</th><th>Transaction fee</th><th>With 3% processing</th></tr></thead>
           <tbody>
-          <tr><td>Level 1</td><td>No minimum</td><td>9%</td><td>12%</td><td>7%</td></tr>
-          <tr><td>Level 2</td><td>12 sales or $1,500</td><td>8.5%</td><td>11.5%</td><td>6.5%</td></tr>
-          <tr><td>Level 3</td><td>40 sales or $5,000</td><td>8%</td><td>11%</td><td>6%</td></tr>
-          <tr><td>Level 4</td><td>200 sales or $25,000</td><td>7.5%</td><td>10.5%</td><td>5.5%</td></tr>
-          <tr><td>Level 5</td><td>800 sales or $100,000</td><td>7%</td><td>10%</td><td>5%</td></tr>
+          <tr><td>Level 1</td><td>No minimum</td><td>9%</td><td>12%</td></tr>
+          <tr><td>Level 2</td><td>12 sales or $1,500</td><td>8.5%</td><td>11.5%</td></tr>
+          <tr><td>Level 3</td><td>40 sales or $5,000</td><td>8%</td><td>11%</td></tr>
+          <tr><td>Level 4</td><td>200 sales or $25,000</td><td>7.5%</td><td>10.5%</td></tr>
+          <tr><td>Level 5</td><td>800 sales or $100,000</td><td>7%</td><td>10%</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="gotchas">StockX gotchas</h2>
       <ul>
-        <li><strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays $10.80 and Level 3 pays $9.90, both above $5.00. The minimum only matters on cheap items: a $40.00 sale works out to $4.80 at Level 1 and $4.40 at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the $5.00 minimum on both: $5.00 and $5.00. StockX does not say whether the $5.00 includes the 3% processing; this page assumes it does.</li>
-        <li><strong>Your Level is worth real money.</strong> On the $320.00 sale, Level 3 keeps $3.20 more than Level 1. Level 5 pays $32.00 on the same sale.</li>
+        <li><strong>The $5.00 minimum only matters on cheap items.</strong> A $40.00 sale would come to $4.80 at Level 1 and $4.40 at Level 3, so StockX charges the $5.00 minimum at both. StockX does not say whether the $5.00 includes the 3% processing; this page assumes it does.</li>
+        <li><strong>Each level saves half a point.</strong> On a $320.00 sale, Level 3 keeps $3.20 more than Level 1, and Level 5 keeps $6.40 more.</li>
         <li><strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.</li>
-        <li><strong>Verified Marketplace only.</strong> StockX Live has had its own transaction fee since 1 December 2026, two points lower at every level. StockX says there is no seller fee on its Listings Marketplace for now.</li>
+        <li><strong>Verified Marketplace only.</strong> StockX Live, open to select sellers, has had its own transaction fee since 1 December 2026, two points lower at every level. Sellers who joined Live by 9 November pay half of it until 31 January 2027, and those who join by 31 December pay half for their first 60 days. StockX says there is no seller fee on its Listings Marketplace for now.</li>
       </ul>
       <p>Every rate above is an estimate. Check StockX's fee page before you list or accept an offer.</p>
 
@@ -187,7 +187,7 @@
           <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_stockx_calc">Download on the App Store</a>
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_stockx_calc">Get it on Google Play</a>
         </div>
-        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV or Excel). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
         <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
       </div>
 
@@ -219,7 +219,8 @@
   function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
   function num(name) {
-    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    // "$1,250" is 1250; "12,50" from a phone with a comma key is 12.5
+    var v = parseFloat(String(f.elements[name].value || "").replace(/[$\s]/g, "").replace(/,(?=\d{3}(?!\d))/g, "").replace(",", "."));
     return isFinite(v) ? v : 0;
   }
   function usd(cents) {

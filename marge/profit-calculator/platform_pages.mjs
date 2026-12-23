@@ -126,16 +126,16 @@ function build() {
       head: ["Sale price", "Seller Level", "Total fee", "$5.00 minimum?", "Left after fee and shipping"],
       rows: rows.map(({ e, p }) => ({ e, cells: [usd(e.sale), `Level ${e.level} (${trim(p.pct)}%)`, usd(p.fee), p.minApplied ? "Yes, minimum applies" : "No", usd(e.sale - p.fee - 500)] })),
       gotchas: [
-        `<strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays ${usd(L(9000, 1).fee)} and Level 3 pays ${usd(L(9000, 3).fee)}, both above ${usd(500)}. The minimum only matters on cheap items: a ${usd(4000)} sale works out to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the ${usd(500)} minimum on both: ${usd(L(4000, 1).fee)} and ${usd(L(4000, 3).fee)}. StockX does not say whether the ${usd(500)} includes the 3% processing; this page assumes it does.`,
-        `<strong>Your Level is worth real money.</strong> On the ${usd(32000)} sale, Level 3 keeps ${usd(L(32000, 1).fee - L(32000, 3).fee)} more than Level 1. Level 5 pays ${usd(fee("stockx", 32000, 0, 5).fee)} on the same sale.`,
+        `<strong>The $5.00 minimum only matters on cheap items.</strong> A ${usd(4000)} sale would come to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3, so StockX charges the ${usd(L(4000, 1).fee)} minimum at both. StockX does not say whether the ${usd(500)} includes the 3% processing; this page assumes it does.`,
+        `<strong>Each level saves half a point.</strong> On a ${usd(32000)} sale, Level 3 keeps ${usd(L(32000, 1).fee - L(32000, 3).fee)} more than Level 1, and Level 5 keeps ${usd(L(32000, 1).fee - L(32000, 5).fee)} more.`,
         `<strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.`,
-        `<strong>Verified Marketplace only.</strong> StockX Live has had its own transaction fee since 1 December 2026, two points lower at every level. StockX says there is no seller fee on its Listings Marketplace for now.`,
+        `<strong>Verified Marketplace only.</strong> StockX Live, open to select sellers, has had its own transaction fee since 1 December 2026, two points lower at every level. Sellers who joined Live by 9 November pay half of it until 31 January 2027, and those who join by 31 December pay half for their first 60 days. StockX says there is no seller fee on its Listings Marketplace for now.`,
       ],
       extra: [{
         id: "levels", h2: "StockX Seller Levels and rates",
         note: "You reach a level by the number of sales or by their value in a calendar quarter, and keep it through the next quarter. Sales on the Verified Marketplace, the Listings Marketplace and StockX Live all count.",
-        head: ["Seller Level", "Sales in a quarter", "Transaction fee", "With 3% processing", "StockX Live transaction fee"],
-        rows: Object.entries(STOCKX_LEVELS).map(([n, l]) => [`Level ${n}`, ["No minimum", "12 sales or $1,500", "40 sales or $5,000", "200 sales or $25,000", "800 sales or $100,000"][n - 1], `${l.transaction}%`, `${l.pct}%`, `${l.transaction - 2}%`]),
+        head: ["Seller Level", "Sales in a quarter", "Transaction fee", "With 3% processing"],
+        rows: Object.entries(STOCKX_LEVELS).map(([n, l]) => [`Level ${n}`, ["No minimum", "12 sales or $1,500", "40 sales or $5,000", "200 sales or $25,000", "800 sales or $100,000"][n - 1], `${l.transaction}%`, `${l.pct}%`]),
       }],
       faq: [
         [`Does the $5.00 StockX minimum apply on a $90 sale?`, `No. At ${usd(9000)} the fee is ${usd(L(9000, 1).fee)} at Level 1 and ${usd(L(9000, 3).fee)} at Level 3, both above the ${usd(500)} minimum. The minimum only applies when the percentage fee comes out below ${usd(500)}.`],
@@ -164,13 +164,13 @@ function build() {
       gotchas: [
         `<strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On ${usd(1200)} of shipping that is ${usd(shipPart(1200))}, not ${usd(Math.round(1200 * 10.9 / 100))}.`,
         `<strong>The $0.30 hurts small sales.</strong> On the ${usd(1000)} item with ${usd(500)} shipping the fee is ${usd(p(1000, 500).fee)}, ${trim(p(1000, 500).fee / 10)}% of the item price. On the ${usd(15000)} item it is ${trim(Math.round(p(15000, 1200).fee / 150 * 10) / 10)}%.`,
-        `<strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales in a four-week period and applies from the next one.`,
+        `<strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.`,
         `<strong>Expensive items can pay less.</strong> In comics, toys, coins, trading card games, entertainment cards, sports singles, bags and jewelry, Whatnot takes no commission on the part of a sale above ${usd(150000)}. Its own example is a ${usd(200000)} sale with ${usd(12000)} commission. This is a promotion Whatnot can end, and the calculator does not apply it.`,
         `<strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax. Whatnot also adds state tax to its commission for sellers in the District of Columbia, Hawaii, New Mexico and West Virginia, and to its processing fee in a few more states.`,
       ],
       extra: [{
         id: "tiers", h2: "Whatnot commission by category and sales tier",
-        note: "The tier is your US sales in a four-week period. Processing of 2.9% + $0.30 is added to every rate here.",
+        note: "Your tier is your total sales in all categories over four weeks, and it sets your rate for the next four weeks. Processing of 2.9% + $0.30 is added to every rate here.",
         head: ["Sales in four weeks", "Sports cards and trading card games", "Fashion", "Other collectibles", "Coins", "Everything else"],
         rows: [["Under $15,000", 8, 8, 8, 4, 8], ["$15,000 to $34,999", 7.75, 7, 7.25, 3.9, 7], ["$35,000 to $49,999", 7.5, 6.5, 6.5, 3.8, 6.5], ["$50,000 to $99,999", 7.25, 5.5, 6, 3.7, 5.5], ["$100,000 to $249,999", 7, 5, 5, 3.6, 4], ["$250,000 to $499,999", 6.75, 4.5, 5, 3.55, 4], ["$500,000 and up", 6.5, 4.5, 5, 3.5, 4]].map(([t, ...r]) => [t, ...r.map((x) => x + "%")]),
       }],
