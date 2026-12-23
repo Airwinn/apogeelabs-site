@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file. Arabic written by ChatGPT, read again by a second ChatGPT call, not read by a native. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ربح الطلبات بخيار الدفع عند الاستلام</title>
+<meta name="description" content="أدخل أسعارك واحسب ربح كل طلب بخيار الدفع عند الاستلام بعد رسوم التوصيل والتحصيل وتكلفة الإعلانات والطرود المرفوضة. للخليج ومصر والأردن والعراق.">
+<meta name="theme-color" content="#1B2570">
+<link rel="canonical" href="https://apogeelabs.org/ribh/cod-profit-calculator/">
+<link rel="alternate" hreflang="ar" href="https://apogeelabs.org/ribh/cod-profit-calculator/">
+<link rel="alternate" hreflang="en" href="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://apogeelabs.org/ribh/cod-profit-calculator/">
+<meta property="og:title" content="حاسبة ربح الطلبات بخيار الدفع عند الاستلام">
+<meta property="og:description" content="أدخل أسعارك واحسب ربح كل طلب بخيار الدفع عند الاستلام بعد رسوم التوصيل والتحصيل وتكلفة الإعلانات والطرود المرفوضة. للخليج ومصر والأردن والعراق.">
+<meta property="og:image" content="https://apogeelabs.org/ribh/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6779765564">
+<link rel="icon" href="/ribh/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/ribh/icon.png">
+<link rel="stylesheet" href="/ribh/ribh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ربح","item":"https://apogeelabs.org/ribh/"},{"@type":"ListItem","position":2,"name":"حاسبة ربح الطلبات بخيار الدفع عند الاستلام","item":"https://apogeelabs.org/ribh/cod-profit-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى محتوى الصفحة</a>
+<header>
+  <div class="in">
+    <nav>
+      <a class="logo" href="/ribh/"><img src="/ribh/icon.png" width="46" height="46" alt="ربح"></a>
+      <a href="/ribh/cod-profit-calculator/" aria-current="page">الحاسبة</a>
+      <a href="/ribh/cod-costs/">تكاليف الدفع عند الاستلام</a>
+      <a class="lang" href="/ribh/en/cod-profit-calculator/" lang="en" hreflang="en">English</a>
+    </nav>
+    <h1>كم يبقى لك من طلب يُدفع ثمنه عند الاستلام؟</h1>
+    <p class="lead">أدخل أرقامك لحساب الربح على أساس إرسال <span data-n="100">١٠٠</span> طلب من المنتج نفسه.</p>
+  </div>
+</header>
+<main id="main" class="in">
+  <div class="calc">
+    <form class="panel" id="calc">
+      <div class="row">
+        <label>الدولة<select name="country">
+          <option value="SA" data-hint="رسوم التوصيل وفق سعر منشور (سمسا عبر سلة). بقية الأرقام للتوضيح.">السعودية</option>
+          <option value="AE" data-hint="رسوم التوصيل وفق سعر منشور (Quiqup). بقية الأرقام للتوضيح.">الإمارات العربية المتحدة</option>
+          <option value="KW" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">الكويت</option>
+          <option value="QA" data-hint="رسوم التوصيل وفق سعر منشور (بريد قطر). بقية الأرقام للتوضيح.">قطر</option>
+          <option value="BH" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">البحرين</option>
+          <option value="OM" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">عُمان</option>
+          <option value="EG" data-hint="رسوم التوصيل وفق سعر منشور (بوسطة). بقية الأرقام للتوضيح.">مصر</option>
+          <option value="JO" data-hint="رسوم التوصيل وفق سعر منشور (وكّلني). بقية الأرقام للتوضيح.">الأردن</option>
+          <option value="IQ" data-hint="رسوم التوصيل وفق سعر منشور (شفق نيوز). بقية الأرقام للتوضيح.">العراق</option>
+        </select></label>
+        <label>العملة<select name="currency">
+          <option value="SAR">ريال سعودي</option>
+          <option value="AED">درهم إماراتي</option>
+          <option value="KWD">دينار كويتي</option>
+          <option value="QAR">ريال قطري</option>
+          <option value="BHD">دينار بحريني</option>
+          <option value="OMR">ريال عماني</option>
+          <option value="EGP">جنيه مصري</option>
+          <option value="JOD">دينار أردني</option>
+          <option value="IQD">دينار عراقي</option>
+        </select></label>
+      </div>
+      <div class="row">
+        <label><span>سعر الشراء</span><input name="buy" type="text" inputmode="decimal" autocomplete="off" value="٦٠"></label>
+        <label><span>سعر البيع</span><input name="sell" type="text" inputmode="decimal" autocomplete="off" value="١٥٠"></label>
+      </div>
+      <div class="row">
+        <label><span>رسوم التوصيل لكل طلب</span><input name="delivery" type="text" inputmode="decimal" autocomplete="off" value="١٧٫٢١"></label>
+        <label><span>تكلفة الإعلانات لكل طلب</span><input name="ads" type="text" inputmode="decimal" autocomplete="off" value="١٠"></label>
+      </div>
+      <div class="row">
+        <label><span>رسوم التحصيل</span><input name="fee" type="text" inputmode="decimal" autocomplete="off" value="٨"></label>
+        <label><span>رسوم التحصيل (% من سعر البيع)</span><input name="pct" type="text" inputmode="decimal" autocomplete="off" value="٢"></label>
+      </div>
+      <div class="row">
+        <label><span>الطرود المرفوضة من <span data-n="100">١٠٠</span> طلب</span><input name="refused" type="text" inputmode="decimal" autocomplete="off" value="٢٠"></label>
+        <label><span>رسوم الإرجاع لكل طرد مرفوض</span><input name="back" type="text" inputmode="decimal" autocomplete="off" value="٠"></label>
+      </div>
+      <p class="quiet" data-out="example">رسوم التوصيل وفق سعر منشور (سمسا عبر سلة). بقية الأرقام للتوضيح.</p>
+    </form>
+    <div class="result" data-out="box">
+      <dl class="big" aria-live="polite">
+        <div><dt>المتبقي لكل طلب تم تسليمه</dt><dd data-out="perDelivered">‏٤٤٫٩٩ ر.س.‏</dd></div>
+        <div><dt>المتبقي لكل <span data-n="100">١٠٠</span> طلب مرسل</dt><dd data-out="left">‏٣٬٥٩٩٫٠٠ ر.س.‏</dd></div>
+      </dl>
+      <dl class="lines">
+        <div><dt>المبلغ المحصل عند الاستلام</dt><dd data-out="collected">‏١٢٬٠٠٠٫٠٠ ر.س.‏</dd></div>
+        <div><dt>تكلفة البضاعة المباعة</dt><dd data-out="goods">‏٤٬٨٠٠٫٠٠ ر.س.‏</dd></div>
+        <div><dt>رسوم التوصيل والإرجاع</dt><dd data-out="delivery">‏١٬٧٢١٫٠٠ ر.س.‏</dd></div>
+        <div><dt>رسوم التحصيل</dt><dd data-out="collection">‏٨٨٠٫٠٠ ر.س.‏</dd></div>
+        <div><dt>تكلفة الإعلانات</dt><dd data-out="ads">‏١٬٠٠٠٫٠٠ ر.س.‏</dd></div>
+      </dl>
+      <p class="note" role="status" data-out="note" data-loss="بهذه الأرقام ستخسر مالًا." data-check="راجع الحقل المحدد بالأحمر."></p>
+      <noscript><p>تحتاج الحاسبة إلى جافا سكريبت. الأرقام المعروضة تخص المثال من السعودية.</p></noscript>
+    </div>
+  </div>
+  <section>
+    <h2>كيف تحسب الحاسبة الربح؟</h2>
+    <ul class="list">
+      <li>تدفع رسوم التوصيل وتكلفة الإعلانات عن كل طلب من أصل <span data-n="100">١٠٠</span>، حتى إذا رفض العميل الطرد.</li>
+      <li>نحسب تكلفة البضاعة ورسوم التحصيل على الطلبات التي تم تسليمها فقط.</li>
+      <li>إذا رفض العميل الطرد وعاد المنتج سليمًا، فأعده إلى المخزون. إذا عاد أي منتج تالفًا، فاقسم إجمالي تكلفة المنتجات التالفة على عدد الطرود المرفوضة، وأضف الناتج إلى رسوم الإرجاع لكل طرد مرفوض في الحاسبة.</li>
+      <li>غالبًا ما تعرض شركات التوصيل أسعارها قبل الضريبة. أدخل المبلغ الذي تدفعه فعليًا.</li>
+      <li>كل ما تدخله يبقى على جهازك.</li>
+    </ul>
+  </section>
+  <section>
+    <p><a href="/ribh/cod-costs/">أسعار شركات التوصيل ونسب الطرود المرفوضة حسب الدولة</a></p>
+  </section>
+  <div class="cta">
+    <h2>تطبيق ربح يحسب لك صافي الربح</h2>
+    <p>اعرف ربحك من كل منتج بعد خصم تكلفته ورسوم التوصيل، وتابع مستحقاتك لدى شركات التوصيل.</p>
+    <div class="btns"><a class="btn" href="/ribh/">تعرف على تطبيق ربح</a></div>
+  </div>
+</main>
+<footer>
+  <div class="in">
+    <a href="/ribh/#support">الدعم</a>
+    <a href="https://privacy.ribh.ma/">سياسة الخصوصية</a>
+    <a href="/" lang="en" dir="ltr">Apogee Labs</a>
+  </div>
+</footer>
+<script src="/ribh/cod.js"></script>
+<script>codStart(document.getElementById("calc"));</script>
+</body>
+</html>

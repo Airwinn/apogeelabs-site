@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash on delivery profit calculator</title>
+<meta name="description" content="What is really left of each order paid on delivery, after delivery, collection, refused parcels and ads. For the Gulf, Egypt, Jordan and Iraq.">
+<meta name="theme-color" content="#1B2570">
+<link rel="canonical" href="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<link rel="alternate" hreflang="ar" href="https://apogeelabs.org/ribh/cod-profit-calculator/">
+<link rel="alternate" hreflang="en" href="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://apogeelabs.org/ribh/en/cod-profit-calculator/">
+<meta property="og:title" content="Cash on delivery profit calculator">
+<meta property="og:description" content="What is really left of each order paid on delivery, after delivery, collection, refused parcels and ads. For the Gulf, Egypt, Jordan and Iraq.">
+<meta property="og:image" content="https://apogeelabs.org/ribh/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6779765564">
+<link rel="icon" href="/ribh/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/ribh/icon.png">
+<link rel="stylesheet" href="/ribh/ribh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ribh","item":"https://apogeelabs.org/ribh/en/"},{"@type":"ListItem","position":2,"name":"Cash on delivery profit calculator","item":"https://apogeelabs.org/ribh/en/cod-profit-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <div class="in">
+    <nav>
+      <a class="logo" href="/ribh/en/"><img src="/ribh/icon.png" width="46" height="46" alt="Ribh"></a>
+      <a href="/ribh/en/cod-profit-calculator/" aria-current="page">Calculator</a>
+      <a href="/ribh/en/cod-costs/">What it costs</a>
+      <a class="lang" href="/ribh/cod-profit-calculator/" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+    <h1>What is left of an order paid on delivery?</h1>
+    <p class="lead">One product, 100 orders sent. Type your own numbers.</p>
+  </div>
+</header>
+<main id="main" class="in">
+  <div class="calc">
+    <form class="panel" id="calc">
+      <div class="row">
+        <label>Country<select name="country">
+          <option value="SA" data-hint="The delivery price is a published one (SMSA through Salla). Everything else is an example.">Saudi Arabia</option>
+          <option value="AE" data-hint="The delivery price is a published one (Quiqup). Everything else is an example.">United Arab Emirates</option>
+          <option value="KW" data-hint="These numbers are an example. We found no published courier price for this country.">Kuwait</option>
+          <option value="QA" data-hint="The delivery price is a published one (Qatar Post). Everything else is an example.">Qatar</option>
+          <option value="BH" data-hint="These numbers are an example. We found no published courier price for this country.">Bahrain</option>
+          <option value="OM" data-hint="These numbers are an example. We found no published courier price for this country.">Oman</option>
+          <option value="EG" data-hint="The delivery price is a published one (Bosta). Everything else is an example.">Egypt</option>
+          <option value="JO" data-hint="The delivery price is a published one (Wakilni). Everything else is an example.">Jordan</option>
+          <option value="IQ" data-hint="The delivery price is a published one (Shafaq News). Everything else is an example.">Iraq</option>
+        </select></label>
+        <label>Currency<select name="currency">
+          <option value="SAR">Saudi Riyal</option>
+          <option value="AED">United Arab Emirates Dirham</option>
+          <option value="KWD">Kuwaiti Dinar</option>
+          <option value="QAR">Qatari Riyal</option>
+          <option value="BHD">Bahraini Dinar</option>
+          <option value="OMR">Omani Rial</option>
+          <option value="EGP">Egyptian Pound</option>
+          <option value="JOD">Jordanian Dinar</option>
+          <option value="IQD">Iraqi Dinar</option>
+        </select></label>
+      </div>
+      <div class="row">
+        <label><span>Buying price</span><input name="buy" type="text" inputmode="decimal" autocomplete="off" value="60"></label>
+        <label><span>Selling price</span><input name="sell" type="text" inputmode="decimal" autocomplete="off" value="150"></label>
+      </div>
+      <div class="row">
+        <label><span>Delivery per order</span><input name="delivery" type="text" inputmode="decimal" autocomplete="off" value="17.21"></label>
+        <label><span>Ads per order</span><input name="ads" type="text" inputmode="decimal" autocomplete="off" value="10"></label>
+      </div>
+      <div class="row">
+        <label><span>Collection fee</span><input name="fee" type="text" inputmode="decimal" autocomplete="off" value="8"></label>
+        <label><span>Collection fee, % of the price</span><input name="pct" type="text" inputmode="decimal" autocomplete="off" value="2"></label>
+      </div>
+      <div class="row">
+        <label><span>Refused parcels, out of 100</span><input name="refused" type="text" inputmode="decimal" autocomplete="off" value="20"></label>
+        <label><span>Return fee per refused parcel</span><input name="back" type="text" inputmode="decimal" autocomplete="off" value="0"></label>
+      </div>
+      <p class="quiet" data-out="example">The delivery price is a published one (SMSA through Salla). Everything else is an example.</p>
+    </form>
+    <div class="result" data-out="box">
+      <dl class="big" aria-live="polite">
+        <div><dt>Left per delivered order</dt><dd data-out="perDelivered">SAR 44.99</dd></div>
+        <div><dt>Left per 100 orders sent</dt><dd data-out="left">SAR 3,599.00</dd></div>
+      </dl>
+      <dl class="lines">
+        <div><dt>Collected at the door</dt><dd data-out="collected">SAR 12,000.00</dd></div>
+        <div><dt>Goods sold</dt><dd data-out="goods">SAR 4,800.00</dd></div>
+        <div><dt>Delivery and returns</dt><dd data-out="delivery">SAR 1,721.00</dd></div>
+        <div><dt>Collection fees</dt><dd data-out="collection">SAR 880.00</dd></div>
+        <div><dt>Ads</dt><dd data-out="ads">SAR 1,000.00</dd></div>
+      </dl>
+      <p class="note" role="status" data-out="note" data-loss="With these numbers you lose money." data-check="Check the field marked in red."></p>
+      <noscript><p>The calculator needs JavaScript. The numbers shown are the example for Saudi Arabia.</p></noscript>
+    </div>
+  </div>
+  <section>
+    <h2>How is it calculated?</h2>
+    <ul class="list">
+      <li>Delivery and ads are paid on all 100 orders, refused ones included.</li>
+      <li>Goods and collection fees count only for the orders that were delivered.</li>
+      <li>A refused product goes back to your stock. If some come back damaged, spread their cost over the refused parcels and add it to the return fee.</li>
+      <li>Couriers often show prices before tax. Type what you really pay.</li>
+      <li>Nothing you type leaves your device.</li>
+    </ul>
+  </section>
+  <section>
+    <p><a href="/ribh/en/cod-costs/">Courier prices and refused parcels, country by country</a></p>
+  </section>
+  <div class="cta">
+    <h2>Let Ribh do the counting</h2>
+    <p>Your profit on each product after its cost and its delivery, and what the couriers still owe you.</p>
+    <div class="btns"><a class="btn" href="/ribh/en/">See the app</a></div>
+  </div>
+</main>
+<footer>
+  <div class="in">
+    <a href="/ribh/en/#support">Support</a>
+    <a href="https://privacy.ribh.ma/">Privacy policy</a>
+    <a href="/" lang="en" dir="ltr">Apogee Labs</a>
+  </div>
+</footer>
+<script src="/ribh/cod.js"></script>
+<script>codStart(document.getElementById("calc"));</script>
+</body>
+</html>
