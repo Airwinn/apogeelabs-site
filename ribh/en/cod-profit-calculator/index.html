@@ -43,15 +43,15 @@
     <form class="panel" id="calc">
       <div class="row">
         <label>Country<select name="country">
-          <option value="SA" data-hint="The delivery price is a published one (SMSA through Salla). Everything else is an example.">Saudi Arabia</option>
-          <option value="AE" data-hint="The delivery price is a published one (Quiqup). Everything else is an example.">United Arab Emirates</option>
+          <option value="SA" data-hint="Courier fees come from published prices (source: SMSA through Salla); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">Saudi Arabia</option>
+          <option value="AE" data-hint="Courier fees come from published prices (source: Quiqup); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">United Arab Emirates</option>
           <option value="KW" data-hint="These numbers are an example. We found no published courier price for this country.">Kuwait</option>
-          <option value="QA" data-hint="The delivery price is a published one (Qatar Post). Everything else is an example.">Qatar</option>
+          <option value="QA" data-hint="Courier fees come from published prices (source: Qatar Post); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">Qatar</option>
           <option value="BH" data-hint="These numbers are an example. We found no published courier price for this country.">Bahrain</option>
           <option value="OM" data-hint="These numbers are an example. We found no published courier price for this country.">Oman</option>
-          <option value="EG" data-hint="The delivery price is a published one (Bosta). Everything else is an example.">Egypt</option>
-          <option value="JO" data-hint="The delivery price is a published one (Wakilni). Everything else is an example.">Jordan</option>
-          <option value="IQ" data-hint="The delivery price is a published one (Shafaq News). Everything else is an example.">Iraq</option>
+          <option value="EG" data-hint="Courier fees come from published prices (source: Bosta); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">Egypt</option>
+          <option value="JO" data-hint="Courier fees come from published prices (source: Wakilni); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">Jordan</option>
+          <option value="IQ" data-hint="Courier fees come from published prices (source: Shafaq News); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.">Iraq</option>
         </select></label>
         <label>Currency<select name="currency">
           <option value="SAR">Saudi Riyal</option>
@@ -81,7 +81,7 @@
         <label><span>Refused parcels, out of 100</span><input name="refused" type="text" inputmode="decimal" autocomplete="off" value="20"></label>
         <label><span>Return fee per refused parcel</span><input name="back" type="text" inputmode="decimal" autocomplete="off" value="0"></label>
       </div>
-      <p class="quiet" data-out="example">The delivery price is a published one (SMSA through Salla). Everything else is an example.</p>
+      <p class="quiet" data-out="example">Courier fees come from published prices (source: SMSA through Salla); 0 means we found none. Buying price, selling price, ads and refused parcels are only examples.</p>
     </form>
     <div class="result" data-out="box">
       <dl class="big" aria-live="polite">

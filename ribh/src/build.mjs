@@ -58,7 +58,7 @@ function page(l, name, { title, desc, hero, body, end = "", ld }) {
   const other = l === "ar" ? "en" : "ar", t = (k) => text(l, k);
   const link = (p, k) => `<a href="${path(l, p)}"${p === name ? ' aria-current="page"' : ""}>${t(k)}</a>`;
   const html = `<!doctype html>
-<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file.${l === "ar" ? " Arabic written by ChatGPT, read again by a second ChatGPT call, not read by a native." : ""} -->
+<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file. -->
 <html lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
@@ -126,7 +126,7 @@ function calc(l) {
   const t = (k) => text(l, k), n = (k) => text(l, k, "SA", true);
   const c = cod.COD_COUNTRIES.SA, ex = { ...c.ex, refused: cod.COD_REFUSED }, loc = cod.codLocale(l, "SA"), r = cod.codProfit(ex);
   const cur = new Intl.DisplayNames([l], { type: "currency" });
-  const hint = (iso) => (T[l].names[iso] ? t("ex_src").replace("{name}", t("names." + iso)) : t("ex_none"));
+  const hint = (iso) => (T[l].names[iso] ? text(l, "ex_src", iso).replace("{name}", t("names." + iso)) : t("ex_none"));
   const field = (k) => `<label><span>${n("f_" + k)}</span><input name="${k}" type="text" inputmode="decimal" autocomplete="off" value="${cod.codPlain(ex[k], loc)}"></label>`;
   const line = (k, label) => `<div><dt>${n(label)}</dt><dd data-out="${k}">${cod.codMoney(r[k], c.cur, loc)}</dd></div>`;
   return page(l, "calc", {
@@ -169,7 +169,7 @@ ${cta(l)}`,
   });
 }
 
-export const EXAMPLE = { sell: 150, buy: 60, delivery: 22, fee: 0, pct: 2.5, back: 0, ads: 10 };
+export const EXAMPLE = { sell: 150, buy: 60, delivery: 22, fee: 0, pct: 2.5, back: 22, ads: 10 };
 function costs(l) {
   const t = (k) => text(l, k), ae = (k) => text(l, k, "AE");
   const left = (refused) => text(l, "example_left", "AE").replace("{left}", new Intl.NumberFormat("en").format(cod.codProfit({ ...EXAMPLE, refused }).left));

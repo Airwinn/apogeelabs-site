@@ -57,7 +57,7 @@ input[aria-invalid="true"] { border-color:var(--bad); background:#FBE3E0; }
 .lines div { display:flex; justify-content:space-between; gap:14px; padding-block:5px; }
 .lines dd { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .note { margin-top:12px; font-weight:650; }
-.note:empty { display:none; }
+.note:empty, .quiet:empty { display:none; }
 
 /* guide */
 .bars { display:grid; gap:14px; margin-block:20px; }

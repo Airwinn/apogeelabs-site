@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file. Arabic written by ChatGPT, read again by a second ChatGPT call, not read by a native. -->
+<!-- Written by ribh/src/build.mjs. Change src/ar.json, src/en.json or build.mjs, not this file. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -43,15 +43,15 @@
     <form class="panel" id="calc">
       <div class="row">
         <label>الدولة<select name="country">
-          <option value="SA" data-hint="رسوم التوصيل وفق سعر منشور (سمسا عبر سلة). بقية الأرقام للتوضيح.">السعودية</option>
-          <option value="AE" data-hint="رسوم التوصيل وفق سعر منشور (Quiqup). بقية الأرقام للتوضيح.">الإمارات العربية المتحدة</option>
+          <option value="SA" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: سمسا عبر سلة). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">السعودية</option>
+          <option value="AE" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: Quiqup). الرقم 0 يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">الإمارات العربية المتحدة</option>
           <option value="KW" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">الكويت</option>
-          <option value="QA" data-hint="رسوم التوصيل وفق سعر منشور (بريد قطر). بقية الأرقام للتوضيح.">قطر</option>
+          <option value="QA" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: بريد قطر). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">قطر</option>
           <option value="BH" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">البحرين</option>
           <option value="OM" data-hint="هذه الأرقام للتوضيح. لم نجد أسعارًا منشورة لشركات التوصيل في هذه الدولة.">عُمان</option>
-          <option value="EG" data-hint="رسوم التوصيل وفق سعر منشور (بوسطة). بقية الأرقام للتوضيح.">مصر</option>
-          <option value="JO" data-hint="رسوم التوصيل وفق سعر منشور (وكّلني). بقية الأرقام للتوضيح.">الأردن</option>
-          <option value="IQ" data-hint="رسوم التوصيل وفق سعر منشور (شفق نيوز). بقية الأرقام للتوضيح.">العراق</option>
+          <option value="EG" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: بوسطة). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">مصر</option>
+          <option value="JO" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: وكّلني). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">الأردن</option>
+          <option value="IQ" data-hint="رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: شفق نيوز). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.">العراق</option>
         </select></label>
         <label>العملة<select name="currency">
           <option value="SAR">ريال سعودي</option>
@@ -81,7 +81,7 @@
         <label><span>الطرود المرفوضة من <span data-n="100">١٠٠</span> طلب</span><input name="refused" type="text" inputmode="decimal" autocomplete="off" value="٢٠"></label>
         <label><span>رسوم الإرجاع لكل طرد مرفوض</span><input name="back" type="text" inputmode="decimal" autocomplete="off" value="٠"></label>
       </div>
-      <p class="quiet" data-out="example">رسوم التوصيل وفق سعر منشور (سمسا عبر سلة). بقية الأرقام للتوضيح.</p>
+      <p class="quiet" data-out="example">رسوم شركات التوصيل مأخوذة من الأسعار المنشورة (المصدر: سمسا عبر سلة). الرقم ٠ يعني أننا لم نجد رسومًا منشورة. القيم المعروضة لسعر الشراء وسعر البيع وتكلفة الإعلانات وعدد الطرود المرفوضة مجرد أمثلة.</p>
     </form>
     <div class="result" data-out="box">
       <dl class="big" aria-live="polite">
