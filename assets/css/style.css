@@ -1005,6 +1005,7 @@ a.badge:hover {
   }
   .pin__visual {
     aspect-ratio: auto !important;
+    height: auto !important; /* the phone rule fixes one: words and picture lay on each other */
     max-height: none !important;
     display: grid;
     gap: clamp(34px, 6vh, 56px);
