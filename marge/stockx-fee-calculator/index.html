@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StockX Fee Calculator (2026): Levels 1 to 5, $5 Min</title>
-<meta name="description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<title>StockX Fee Calculator: Seller Fees by Level</title>
+<meta name="description" content="StockX sellers pay 12% at Level 1 down to 10% at Level 5, with a $5.00 minimum, plus shipping. See your payout at every level, with examples from $90 to $320.">
 <meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apogee Labs">
 <meta property="og:url" content="https://apogeelabs.org/marge/stockx-fee-calculator/">
-<meta property="og:title" content="StockX Fee Calculator (2026): Levels 1 to 5, $5 Min">
-<meta property="og:description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<meta property="og:title" content="StockX Fee Calculator: Seller Fees by Level">
+<meta property="og:description" content="StockX sellers pay 12% at Level 1 down to 10% at Level 5, with a $5.00 minimum, plus shipping. See your payout at every level, with examples from $90 to $320.">
 <meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="StockX Fee Calculator (2026): Levels 1 to 5, $5 Min">
-<meta name="twitter:description" content="StockX fee calculator for the Verified Marketplace: 3% processing plus 9% to 7% by Seller Level, $5.00 minimum. Level 1 vs Level 3 at $90, $180 and $320.">
+<meta name="twitter:title" content="StockX Fee Calculator: Seller Fees by Level">
+<meta name="twitter:description" content="StockX sellers pay 12% at Level 1 down to 10% at Level 5, with a $5.00 minimum, plus shipping. See your payout at every level, with examples from $90 to $320.">
 <meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6776045609">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -48,9 +48,9 @@
   <div class="inner">
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; StockX</p>
-      <h1>StockX fee calculator: Level 1 to Level 5</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 8 Dec 2026.</p>
-      <div class="answer"><p>StockX charges 3% payment processing plus a transaction fee set by your Seller Level (9% at Level 1 down to 7% at Level 5), with a $5.00 minimum fee. On a $180.00 sale that is $21.60 at Level 1 and $19.80 at Level 3.</p></div>
+      <h1>StockX fee calculator: seller fees by level</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 23 Dec 2026.</p>
+      <div class="answer"><p>StockX takes 12% of the sale at Seller Level 1, down to 10% at Level 5, with a $5.00 minimum. It also deducts about $5.00 for shipping. A $180.00 pair at Level 1 pays $21.60, so $153.40 reaches you.</p></div>
 
       <h2 id="calculator">StockX calculator</h2>
       <form class="calc" id="calc" onsubmit="return false">
@@ -108,7 +108,7 @@
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">28%</dd></div>
         </dl>
         <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$180.00 sale: $180.00 &times; 12% = $21.60 platform fee. Profit = $180.00 &minus; $21.60 fee &minus; $120.00 item cost &minus; $5.00 label &minus; $0.00 supplies = $33.40.</span></p>
-        <p class="meta" style="margin:0">Fee rules checked 8 Dec 2026 on StockX's seller-fee page (see Sources). Sales tax is not included.</p>
+        <p class="meta" style="margin:0">Fee rules checked 23 Dec 2026 on StockX's seller-fee page (see Sources). Sales tax is not included.</p>
       </form>
       <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
 
@@ -128,12 +128,27 @@
         </table>
       </div>
 
+      <h2 id="levels">StockX Seller Levels and rates</h2>
+      <p class="meta">You reach a level by the number of sales or by their value in a calendar quarter, and keep it through the next quarter. Sales on the Verified Marketplace, the Listings Marketplace and StockX Live all count.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="StockX Seller Levels and rates">
+        <table style="min-width:0">
+          <thead><tr><th>Seller Level</th><th>Sales in a quarter</th><th>Transaction fee</th><th>With 3% processing</th></tr></thead>
+          <tbody>
+          <tr><td>Level 1</td><td>No minimum</td><td>9%</td><td>12%</td></tr>
+          <tr><td>Level 2</td><td>12 sales or $1,500</td><td>8.5%</td><td>11.5%</td></tr>
+          <tr><td>Level 3</td><td>40 sales or $5,000</td><td>8%</td><td>11%</td></tr>
+          <tr><td>Level 4</td><td>200 sales or $25,000</td><td>7.5%</td><td>10.5%</td></tr>
+          <tr><td>Level 5</td><td>800 sales or $100,000</td><td>7%</td><td>10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2 id="gotchas">StockX gotchas</h2>
       <ul>
-        <li><strong>At $90 the $5.00 minimum does not kick in.</strong> Level 1 pays $10.80 and Level 3 pays $9.90, both above $5.00. The minimum only matters on cheap items: a $40.00 sale works out to $4.80 at Level 1 and $4.40 at Level 3 by percentage (9% + 3% and 8% + 3%), so StockX charges the $5.00 minimum on both: $5.00 and $5.00. StockX does not say whether the $5.00 includes the 3% processing; this page assumes it does.</li>
-        <li><strong>Your Level is worth real money.</strong> On the $320.00 sale, Level 3 keeps $3.20 more than Level 1. Level 5 pays $32.00 on the same sale.</li>
+        <li><strong>The $5.00 minimum only matters on cheap items.</strong> A $40.00 sale would come to $4.80 at Level 1 and $4.40 at Level 3, so StockX charges the $5.00 minimum at both. StockX does not say whether the $5.00 includes the 3% processing; this page assumes it does.</li>
+        <li><strong>Each level saves half a point.</strong> On a $320.00 sale, Level 3 keeps $3.20 more than Level 1, and Level 5 keeps $6.40 more.</li>
         <li><strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.</li>
-        <li><strong>Verified Marketplace only.</strong> These are the Verified Marketplace rates. Sales tax is not included.</li>
+        <li><strong>Verified Marketplace only.</strong> StockX Live, open to select sellers, has had its own transaction fee since 1 December 2026, two points lower at every level. Sellers who joined Live by 9 November pay half of it until 31 January 2027, and those who join by 31 December pay half for their first 60 days. StockX says there is no seller fee on its Listings Marketplace for now.</li>
       </ul>
       <p>Every rate above is an estimate. Check StockX's fee page before you list or accept an offer.</p>
 
@@ -147,11 +162,21 @@
       <h3>Who pays for shipping on StockX?</h3>
       <p>StockX deducts shipping from the seller's payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay in the calculator.</p>
 
-      <p>Selling on more than one platform? Compare them side by side in the <a href="/marge/profit-calculator/">all-platform reseller profit calculator</a>.</p>
+      <h2 id="more">More calculators for resellers</h2>
+      <ul>
+        <li><a href="/marge/profit-calculator/">Reseller profit calculator</a>: the same item on every platform, side by side</li>
+        <li><a href="/marge/ebay-fee-calculator/">eBay fee calculator</a></li>
+        <li><a href="/marge/poshmark-fee-calculator/">Poshmark fee calculator</a></li>
+        <li><a href="/marge/mercari-fee-calculator/">Mercari fee calculator</a></li>
+        <li><a href="/marge/depop-fee-calculator/">Depop fee calculator</a></li>
+        <li><a href="/marge/whatnot-fee-calculator/">Whatnot fee calculator</a></li>
+        <li><a href="/marge/1099-k-checker/">1099-K checker</a>: will a marketplace send you a tax form for 2026?</li>
+        <li><a href="/marge/reseller-spreadsheet/">Reseller spreadsheet</a>: the columns to keep, with a CSV template</li>
+      </ul>
 
       <div class="answer">
-        <p>Marge tracks this for every item: log what you paid with a photo of the item, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. Inventory and ROI per item and, on the Expert plan, a yearly tax summary.</p>
-        <p class="meta" style="margin:10px 0 0">The fee preset in the app is an estimate on the sale price you enter; you can type the exact fee from your order. On eBay, Mercari, Depop and shipped Facebook Marketplace orders, if the buyer paid shipping, enter the total they paid as the sale price.</p>
+        <p>This page works out one sale and forgets it. Marge keeps every item: log what you paid with a photo, or scan the barcode when it has one, mark it sold, and it takes the platform fee off for you. You see profit and ROI per item, what is still unsold and, on the Expert plan, a yearly tax summary.</p>
+        <p class="meta" style="margin:10px 0 0">The fee preset in the app is an estimate on the sale price you enter; you can type the exact fee from your order. If the buyer paid shipping on eBay, Mercari, Depop, Whatnot or a shipped Facebook Marketplace order, enter it under "Shipping the buyer paid" and Marge counts the fee on it.</p>
         <div style="display:flex;gap:10px;margin:16px 0 0">
           <img src="../profit-calculator/img/marge-profit-dashboard.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge profit screen showing net profit, money tied up, revenue and fees paid" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
           <img src="../profit-calculator/img/marge-sale-fees.webp" width="900" height="1956" loading="lazy" decoding="async" alt="Marge sold item screen with the fees subtracted and net profit, ROI and margin shown" style="flex:1 1 0;min-width:0;max-width:33%;height:auto;border-radius:12px">
@@ -162,16 +187,17 @@
           <a class="btn btn--block" href="https://apps.apple.com/app/id6776045609?ct=marge_us_stockx_calc">Download on the App Store</a>
           <a class="btn btn--ghost btn--block" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_stockx_calc">Get it on Google Play</a>
         </div>
-        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
+        <p class="meta" style="margin-top:14px">How items get in: you add each item with a photo or a barcode scan, or bring in past sales from a marketplace sales export file (CSV or Excel). Marge does not connect to your eBay, Poshmark or other marketplace accounts.</p>
         <p class="meta" style="margin-top:8px">Try it now on the App Store and Google Play. Pro and Expert plans inside the app.</p>
       </div>
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>StockX, What are StockX's fees for sellers? (Verified Marketplace): <a href="https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers</a>, checked 8 Dec 2026</li>
-        <li>StockX, How much does shipping cost for sellers?: <a href="https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers</a>, checked 8 Dec 2026</li>
+        <li>StockX, What are StockX's fees for sellers? (Verified Marketplace): <a href="https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers</a>, checked 23 Dec 2026</li>
+        <li>StockX, How much does shipping cost for sellers?: <a href="https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers" rel="nofollow noopener">https://stockx.com/help/articles/how-much-does-shipping-cost-for-sellers</a>, checked 23 Dec 2026</li>
+        <li>StockX, What are Seller Levels?: <a href="https://stockx.com/help/articles/what-is-the-stockx-seller-program-what-are-seller-levels" rel="nofollow noopener">https://stockx.com/help/articles/what-is-the-stockx-seller-program-what-are-seller-levels</a>, checked 23 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 8 Dec 2026. Apogee Labs is not affiliated with StockX. Informational only; not tax or accounting advice.</p>
+      <p class="meta">Updated 23 Dec 2026. Apogee Labs is not affiliated with StockX. Informational only; not tax or accounting advice.</p>
 <script src="../profit-calculator/fees.js"></script>
 <script>
 (function () {
@@ -193,7 +219,8 @@
   function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
   function num(name) {
-    var v = parseFloat(String(f.elements[name].value || "").trim().replace(",", "."));
+    // "$1,250" is 1250; "12,50" from a phone with a comma key is 12.5
+    var v = parseFloat(String(f.elements[name].value || "").replace(/[$\s]/g, "").replace(/,(?=\d{3}(?!\d))/g, "").replace(",", "."));
     return isFinite(v) ? v : 0;
   }
   function usd(cents) {
@@ -345,6 +372,7 @@
   run();
 })();
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"StockX fee calculator: seller fees by level","url":"https://apogeelabs.org/marge/stockx-fee-calculator/","description":"StockX sellers pay 12% at Level 1 down to 10% at Level 5, with a $5.00 minimum, plus shipping. See your payout at every level, with examples from $90 to $320.","dateModified":"2026-12-23","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the $5.00 StockX minimum apply on a $90 sale?","acceptedAnswer":{"@type":"Answer","text":"No. At $90.00 the fee is $10.80 at Level 1 and $9.90 at Level 3, both above the $5.00 minimum. The minimum only applies when the percentage fee comes out below $5.00."}},{"@type":"Question","name":"How much is the StockX fee at Level 1 vs Level 3?","acceptedAnswer":{"@type":"Answer","text":"Level 1 is 9% plus 3% processing, 12% in total. Level 3 is 8% plus 3%, 11% in total. On a $180.00 sale that is $21.60 against $19.80."}},{"@type":"Question","name":"What do I get on a $320 StockX sale?","acceptedAnswer":{"@type":"Answer","text":"At Level 1 the fee is $38.40, so you receive $276.60 after about $5.00 shipping. At Level 3 the fee is $35.20 and you receive $279.80."}},{"@type":"Question","name":"Who pays for shipping on StockX?","acceptedAnswer":{"@type":"Answer","text":"StockX deducts shipping from the seller's payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay in the calculator."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"StockX fee calculator","item":"https://apogeelabs.org/marge/stockx-fee-calculator/"}]}</script>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
