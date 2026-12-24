@@ -102,7 +102,7 @@ ${body}
 <footer>
   <div class="in">
     <a href="${path(l, "app")}#support">${t("support")}</a>
-    <a href="https://privacy.ribh.ma/">${t("privacy")}</a>
+    <a href="https://privacy.ribh.ma/${l === "ar" ? "ar.html" : ""}">${t("privacy")}</a>
     <a href="/" lang="en" dir="ltr">Apogee Labs</a>
   </div>
 </footer>

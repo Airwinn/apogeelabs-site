@@ -57,6 +57,7 @@ for (const [file, html] of Object.entries(pages)) {
   assert.doesNotMatch(seen, /undefined|NaN|[{}#]/, file + ": unfilled text");
   assert.doesNotMatch(html, /ChatGPT/, file + ": working note in a public page");
   assert.doesNotMatch(seen, /\b(free|gratis|gratuit|trial|morocco|maroc|darija|dirhams? marocain|MAD)\b|مجان|تجرب|تجريب|بلا مقابل|المغرب|الدارجة/i, file + ": banned word");
+  assert.ok(html.includes(`<a href="https://privacy.ribh.ma/${ar ? "ar.html" : ""}">`), file + ": privacy policy in another language");
   if (ar && !file.includes("costs")) assert.doesNotMatch(seen, /\d/, file + ": 0123 in an Arabic page");
   assert.ok(html.includes(`<title>`) && html.match(/<title>(.*?)<\/title>/)[1].length <= 60, file + ": title");
   assert.ok(html.match(/name="description" content="(.*?)"/)[1].length <= 160, file + ": description");
