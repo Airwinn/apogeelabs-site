@@ -49,25 +49,12 @@
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; Whatnot</p>
       <h1>Whatnot fee calculator: commission plus processing</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked 23 Dec 2026.</p>
-      <div class="answer"><p>Whatnot takes 8% of the item price (4% for coins) plus 2.9% + $0.30 for processing. On a $40.00 item with $7.00 buyer shipping that is $4.86, so $42.14 is left before your label and what you paid for the item.</p></div>
-
-      <h2 id="calculator">Whatnot calculator</h2>
       <form class="calc" id="calc" onsubmit="return false">
-        <label>Platform
-          <select name="platform">
-            <option value="ebay">eBay (13.6% + $0.40; $10 or less: + $0.30)</option>
-            <option value="ebay_sneakers">eBay sneakers ($150 or more: 8%, no per-order fee)</option>
-            <option value="poshmark">Poshmark (20%; under $15: $2.95 flat)</option>
-            <option value="mercari">Mercari (10%)</option>
-            <option value="depop">Depop US (3.3% + $0.45)</option>
-            <option value="stockx">StockX (3% + level rate, $5.00 min)</option>
-            <option value="whatnot" selected>Whatnot entry tier (8% + 2.9% + $0.30)</option>
-            <option value="facebook">Facebook Marketplace shipped (10%, $0.80 min)</option>
-            <option value="facebook_local">Facebook Marketplace local pickup (no fee)</option>
-            <option value="custom">Custom</option>
-          </select>
-        </label>
+        <input type="hidden" name="platform" value="whatnot">
+        <div class="row row--2">
+          <label>Sale price ($)<input name="sale" type="text" inputmode="decimal" value="40"></label>
+          <label>Item cost ($)<input name="cost" type="text" inputmode="decimal" value="12"></label>
+        </div>
         <label id="stockx-level-wrap" hidden style="display:none">StockX seller level
           <select name="stockxLevel">
             <option value="1" selected>Level 1 (9% + 3% = 12%)</option>
@@ -77,44 +64,49 @@
             <option value="5">Level 5 (7% + 3% = 10%)</option>
           </select>
         </label>
+        <label id="whatnot-commission-wrap">Whatnot commission
+          <select name="whatnotCommission">
+            <option value="8" selected>8% (most categories)</option>
+            <option value="4">4% (coins, or half of 8%)</option>
+            <option value="2">2% (half of 4%)</option>
+          </select>
+        </label>
         <div class="row" id="custom-row" hidden style="display:none">
           <label>Custom fee (%)<input name="customPct" type="text" inputmode="decimal" value="0"></label>
           <label>Custom flat fee ($)<input name="customFlat" type="text" inputmode="decimal" value="0"></label>
         </div>
-        <div>
-          <label>Sale price ($)<input name="sale" type="text" inputmode="decimal" value="40" aria-describedby="sale-hint"></label>
-          <p class="meta" id="sale-hint" style="margin:6px 0 0">The item price, before shipping.</p>
+        <dl class="result" aria-live="polite">
+          <div><dt>Whatnot fee</dt><dd id="o-fee">$4.86</dd></div>
+          <div><dt>Profit</dt><dd id="o-profit">$22.64</dd></div>
+        </dl>
+        <p class="meta" id="whatnot-promo" hidden style="display:none;margin:0">Commission is halved on sales from December 24 to 26, 2026: 8% becomes 4%, coins pay 2%.</p>
+        <p class="meta" id="o-working" style="margin:0"><span id="o-working-text">$40.00 sale: $40.00 &times; 10.9% + $7.00 shipping &times; 2.9% + $0.30 = $4.86 platform fee. Profit = $47.00 &minus; $4.86 fee &minus; $12.00 item cost &minus; $7.00 label &minus; $0.50 supplies = $22.64.</span></p>
+        <div class="row row--2">
+          <label id="ship-label-wrap">Shipping label you pay ($)<input name="ship" type="text" inputmode="decimal" value="7"></label>
+          <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0.5"></label>
         </div>
         <div id="buyer-ship-wrap">
           <label>Shipping the buyer pays ($)<input name="buyerShip" type="text" inputmode="decimal" value="7" aria-describedby="buyer-ship-hint"></label>
           <p class="meta" id="buyer-ship-hint" style="margin:6px 0 0">Only the 2.9% + $0.30 part is charged on it.</p>
         </div>
+        <p class="meta" id="platform-ship-hint" hidden style="display:none;margin:0"></p>
         <div id="ad-wrap" hidden style="display:none">
           <label>Promoted listing ad rate (%)<input name="adRate" type="text" inputmode="decimal" value="0" aria-describedby="ad-hint"></label>
           <p class="meta" id="ad-hint" style="margin:6px 0 0">eBay Promoted Listings only. eBay charges the ad rate on the item's total sale amount, including shipping and applicable taxes. This page uses item price plus buyer shipping and leaves sales tax out, so the real ad fee is slightly higher. Leave at 0 if you do not promote.</p>
         </div>
-        <p class="meta" id="platform-ship-hint" hidden style="display:none;margin:0"></p>
-        <div class="row">
-          <label>Item cost ($)<input name="cost" type="text" inputmode="decimal" value="12"></label>
-          <label id="ship-label-wrap">Shipping label you pay ($)<input name="ship" type="text" inputmode="decimal" value="7"></label>
-        </div>
-        <label>Supplies / packaging ($)<input name="supplies" type="text" inputmode="decimal" value="0.5"></label>
-        <dl aria-live="polite">
-          <div><dt>Platform fee</dt><dd id="o-fee">$4.86</dd></div>
+        <dl>
           <div id="o-ad-row" hidden style="display:none"><dt>Promoted listing ad fee</dt><dd id="o-ad">$0.00</dd></div>
           <div><dt>Total costs</dt><dd id="o-costs">$24.36</dd></div>
-          <div><dt>Profit</dt><dd id="o-profit">$22.64</dd></div>
           <div><dt>Margin (profit &divide; what the buyer paid)</dt><dd id="o-margin">48%</dd></div>
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="o-roi">189%</dd></div>
         </dl>
-        <p class="meta" id="o-working" style="margin:0"><strong>Worked example:</strong> <span id="o-working-text">$40.00 sale: $40.00 &times; 10.9% + $7.00 shipping &times; 2.9% + $0.30 = $4.86 platform fee. Profit = $47.00 &minus; $4.86 fee &minus; $12.00 item cost &minus; $7.00 label &minus; $0.50 supplies = $22.64.</span></p>
-        <p class="meta" style="margin:0">Fee rules checked 23 Dec 2026 on Whatnot's seller-fee page (see Sources). Sales tax is not included.</p>
+        <p class="meta" style="margin:0">Fee rules checked 24 Dec 2026 on Whatnot's seller-fee page (see Sources). Sales tax is not included.</p>
       </form>
       <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
-      <p class="meta"><strong>About the buyer shipping field.</strong> Enter what the buyer pays you for shipping. Whatnot's 2.9% + $0.30 processing is charged on it as well as on the item, but the 8% commission is not. The shipping label you pay is a separate field further down.</p>
+      <div class="answer"><p>Whatnot takes 8% of the item price (4% for coins) plus 2.9% + $0.30 for processing. On a $40.00 item with $7.00 buyer shipping that is $4.86, so $42.14 is left before your label and what you paid for the item. On sales from December 24 to 26, 2026 the commission is halved, and the same sale pays $3.26.</p></div>
 
       <h2 id="examples">Whatnot fee on a $10, $40 and $150 sale with buyer shipping</h2>
-      <p class="meta">Entry-tier rates. Left after fee is item plus buyer shipping minus the fee; your label cost, item cost and supplies are not deducted here.</p>
+      <p class="meta">Entry-tier rates, without the December 24 to 26 discount. Left after fee is item plus buyer shipping minus the fee; your label cost, item cost and supplies are not deducted here.</p>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Whatnot fee on a $10, $40 and $150 sale with buyer shipping">
         <table style="min-width:0">
           <thead><tr><th>Item</th><th>Buyer shipping</th><th>How the fee adds up</th><th>Whatnot fee</th><th>Left after fee</th></tr></thead>
@@ -145,9 +137,10 @@
 
       <h2 id="gotchas">Whatnot gotchas</h2>
       <ul>
+        <li><strong>Commission is halved from December 24 to 26, 2026.</strong> 8% becomes 4% and coins pay 2%, on live and marketplace sales processed on those days in your local time. Processing stays at 2.9% + $0.30. An offer sent before December 24 does not count, even if you accept it later. On a $50.00 sale the fee is $3.75 instead of $5.75.</li>
         <li><strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On $12.00 of shipping that is $0.35, not $1.31.</li>
         <li><strong>The $0.30 hurts small sales.</strong> On the $10.00 item with $5.00 shipping the fee is $1.54, 15.4% of the item price. On the $150.00 item it is 11.3%.</li>
-        <li><strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.</li>
+        <li><strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: pick it under Whatnot commission. Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.</li>
         <li><strong>Expensive items can pay less.</strong> In comics, toys, coins, trading card games, entertainment cards, sports singles, bags and jewelry, Whatnot takes no commission on the part of a sale above $1,500.00. Its own example is a $2,000.00 sale with $120.00 commission. This is a promotion Whatnot can end, and the calculator does not apply it.</li>
         <li><strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax. Whatnot also adds state tax to its commission for sellers in the District of Columbia, Hawaii, New Mexico and West Virginia, and to its processing fee in a few more states.</li>
       </ul>
@@ -194,11 +187,12 @@
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>Whatnot, Seller fees: <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees</a>, checked 23 Dec 2026</li>
-        <li>Whatnot, Reduced commission on high-value orders: <a href="https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders</a>, checked 23 Dec 2026</li>
-        <li>Whatnot, Taxes on Whatnot commissions and fees: <a href="https://help.whatnot.com/hc/en-us/articles/32083195713421-Taxes-on-Whatnot-commissions-and-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/32083195713421-Taxes-on-Whatnot-commissions-and-fees</a>, checked 23 Dec 2026</li>
+        <li>Whatnot, Seller fees: <a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees</a>, checked 24 Dec 2026</li>
+        <li>Whatnot, 50% off commission, December 24 to 26: <a href="https://help.whatnot.com/hc/en-us/articles/51158975907341-50-Off-Commission-December-24-26-FAQs" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/51158975907341-50-Off-Commission-December-24-26-FAQs</a>, checked 24 Dec 2026</li>
+        <li>Whatnot, Reduced commission on high-value orders: <a href="https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders</a>, checked 24 Dec 2026</li>
+        <li>Whatnot, Taxes on Whatnot commissions and fees: <a href="https://help.whatnot.com/hc/en-us/articles/32083195713421-Taxes-on-Whatnot-commissions-and-fees" rel="nofollow noopener">https://help.whatnot.com/hc/en-us/articles/32083195713421-Taxes-on-Whatnot-commissions-and-fees</a>, checked 24 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 23 Dec 2026. Apogee Labs is not affiliated with Whatnot. Informational only; not tax or accounting advice.</p>
+      <p class="meta">Updated 24 Dec 2026. Apogee Labs is not affiliated with Whatnot. Informational only; not tax or accounting advice.</p>
 <script src="../profit-calculator/fees.js"></script>
 <script>
 (function () {
@@ -211,11 +205,15 @@
   var shipLabelWrap = document.getElementById("ship-label-wrap");
   var compareBody = document.getElementById("compare-body");
   var PRESETS = Object.keys(MARGE_FEES).filter(function (k) { return k !== "custom"; });
-  var stockxAutoShip = false;
+  var shipTouched = false;
   var stockxLevelWrap = document.getElementById("stockx-level-wrap");
   var adWrap = document.getElementById("ad-wrap");
   var adRow = document.getElementById("o-ad-row");
-  function opts() { return { stockxLevel: f.elements.stockxLevel.value }; }
+  var whatnotWrap = document.getElementById("whatnot-commission-wrap");
+  var whatnotPromo = document.getElementById("whatnot-promo");
+  var halfPrice = whatnotHalfPrice(new Date());
+  if (halfPrice) f.elements.whatnotCommission.value = "4";
+  function opts() { return { stockxLevel: f.elements.stockxLevel.value, whatnotCommission: f.elements.whatnotCommission.value }; }
   function setShown(el, on) { el.hidden = !on; el.style.display = on ? "" : "none"; }
   function trimNum(n) { return String(Math.round(n * 100) / 100); }
 
@@ -319,6 +317,8 @@
     setShown(adWrap, hasAd);
     setShown(adRow, hasAd);
     setShown(stockxLevelWrap, platform === "stockx");
+    setShown(whatnotWrap, platform === "whatnot");
+    setShown(whatnotPromo, platform === "whatnot" && halfPrice);
     var adCents = hasAd ? adFeeCents(platform, saleCents, effectiveBuyerShipCents, num("adRate")) : 0;
     document.getElementById("o-ad").textContent = usd(adCents);
     var totalCostsCents = costCents + effectiveShipCents + suppliesCents + fee + adCents;
@@ -348,21 +348,12 @@
     renderCompare(platform, saleCents, costCents, suppliesCents);
   }
   f.elements.ship.addEventListener("input", function () {
-    stockxAutoShip = false;
+    shipTouched = true;
   });
   f.elements.platform.addEventListener("change", function () {
     var platform = f.elements.platform.value;
-    if (platform === "stockx") {
-      if (Math.round(num("ship") * 100) === 0) {
-        f.elements.ship.value = "5.00";
-        stockxAutoShip = true;
-      }
-    } else if (stockxAutoShip) {
-      if (Math.round(num("ship") * 100) === 500) {
-        f.elements.ship.value = "0";
-      }
-      stockxAutoShip = false;
-    }
+    // until the visitor types a label cost, it follows the platform: on Poshmark the buyer pays it, StockX takes $5.00
+    if (!shipTouched) f.elements.ship.value = { poshmark: "0", stockx: "5.00" }[platform] || "6";
     if (platform === "facebook_local" && Math.round(num("supplies") * 100) === 50) {
       f.elements.supplies.value = "0";
     }
@@ -373,7 +364,7 @@
   run();
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Whatnot fee calculator: commission plus processing","url":"https://apogeelabs.org/marge/whatnot-fee-calculator/","description":"Whatnot sellers pay 8% commission (coins 4%) plus 2.9% + $0.30 processing. Enter a sale to see what you keep, with every commission tier by category.","dateModified":"2026-12-23","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Whatnot fee calculator: commission plus processing","url":"https://apogeelabs.org/marge/whatnot-fee-calculator/","description":"Whatnot sellers pay 8% commission (coins 4%) plus 2.9% + $0.30 processing. Enter a sale to see what you keep, with every commission tier by category.","dateModified":"2026-12-24","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Whatnot take from a $40 sale?","acceptedAnswer":{"@type":"Answer","text":"With $7.00 buyer shipping the fee is $4.86: $4.36 on the item at 10.9%, $0.20 on the shipping at 2.9% and $0.30 flat. That leaves $42.14 before your label, item cost and supplies."}},{"@type":"Question","name":"Is the 8% Whatnot commission charged on shipping?","acceptedAnswer":{"@type":"Answer","text":"No. The 8% commission is charged on the item only. The 2.9% + $0.30 processing applies to the item, the shipping the buyer pays and any sales tax."}},{"@type":"Question","name":"What is the Whatnot fee on a $10 sale?","acceptedAnswer":{"@type":"Answer","text":"With $5.00 buyer shipping the fee is $1.54, which leaves $13.46 before your label, item cost and supplies."}},{"@type":"Question","name":"Do these rates apply to every Whatnot seller?","acceptedAnswer":{"@type":"Answer","text":"They are the entry-tier rates for most categories; coins pay a 4% commission instead of 8%. Whatnot also has volume tiers with a lower commission for high-volume sellers, listed by tier on this page."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Profit calculator","item":"https://apogeelabs.org/marge/profit-calculator/"},{"@type":"ListItem","position":4,"name":"Whatnot fee calculator","item":"https://apogeelabs.org/marge/whatnot-fee-calculator/"}]}</script>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>

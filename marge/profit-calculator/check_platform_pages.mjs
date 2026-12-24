@@ -15,7 +15,7 @@ const eq = (n, g, w) => { if (g === w) pass++; else { fail++; console.log("FAIL"
 const usd = (c) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&rsquo;/g, "'").trim();
 const sitemap = rd("sitemap.xml"), main = rd("marge/profit-calculator/index.html");
-const keys = ["ebay", "poshmark", "whatnot", "mercari", "stockx", "depop"], checked = "23 Dec 2026";
+const keys = ["ebay", "poshmark", "whatnot", "mercari", "stockx", "depop"], checked = "24 Dec 2026";
 // Depop cites its own loaded pages, under another URL than the main page's Depop line
 const depopSrc = ["https://depophelp.zendesk.com/hc/en-us/articles/360001791127", "https://depophelp.zendesk.com/hc/en-gb/articles/360012516318-State-Sales-Tax-in-the-US", "https://depophelp.zendesk.com/hc/en-gb/articles/9253129255569-Boosted-Listings-Policy", "https://news.depop.com/depop-removes-selling-fees-in-the-united-states-evolves-fee-structure/"];
 for (const key of keys) {
@@ -30,7 +30,7 @@ for (const key of keys) {
   eq(key + " plans line", html.includes("Pro and Expert plans inside the app."), true);
   eq(key + " how items get in", html.includes("How items get in:"), true);
   eq(key + " store buttons", html.includes("Download on the App Store") && html.includes("Get it on Google Play"), true);
-  eq(key + " checked date", html.includes(`checked ${checked}`) && !/(6|8|11|19) Dec 2026/.test(html), true);
+  eq(key + " checked date", html.includes(`checked ${checked}`) && !/(6|8|11|19|23) Dec 2026/.test(html), true);
   // sources: the first one, the fee page, must be on the main page with the same date
   const srcs = [...html.matchAll(/<li>([^<]*): <a href="([^"]+)" rel="nofollow noopener">([^<]*)<\/a>, checked ([^<]*)<\/li>/g)];
   if (key === "depop") eq("depop sources = vetted list", JSON.stringify(srcs.map((m) => [m[2], m[3], m[4]])), JSON.stringify(depopSrc.map((u) => [u, u, checked])));
@@ -69,10 +69,17 @@ for (const key of keys) {
     eq("depop names 12% boost", /Boosted listings cost 12% on top/.test(visible) && /12% for listings created from 23 March 2026,/.test(visible) && !/8% on older/.test(visible), true);
     eq("depop tax note", visible.includes("leaves sales tax out, so the real fee is slightly higher, by 3.3% of the tax"), true);
   }
-  if (key === "stockx") eq("stockx Live: half fee said, no column of full rates", visible.includes("pay half of it until 31 January 2027") && !visible.includes("StockX Live transaction fee"), true);
+  if (key === "whatnot") eq("whatnot half commission, both fees", visible.includes("the same sale pays $3.26") && visible.includes("On a $50.00 sale the fee is $3.75 instead of $5.75"), true);
+  if (key === "stockx") eq("stockx Live: half fee said, no column of full rates", visible.includes("pay half of it until 31 January 2027") && visible.includes("those who start from 1 January 2027 pay it in full") && !visible.includes("StockX Live transaction fee"), true);
   if (key === "whatnot") eq("whatnot tier is all categories", visible.includes("Your tier is your total sales in all categories over four weeks"), true);
   if (key === "whatnot") eq("whatnot coins and tax", visible.includes("coins pay a 4% commission instead of 8%") && visible.includes("by 2.9% of the tax"), true);
   eq(key + " no fake social proof", /review|rated|stars?\b|users|testimonial/i.test(visible.replace(/top.rated/gi, "")), false);
+}
+// every calculator answers first: title, price and cost, result; everything else comes after
+const formOf = (p) => { const h = rd(p); return h.slice(h.indexOf("<h1>"), h.indexOf("</form>")); };
+for (const p of ["marge/profit-calculator/index.html", ...keys.map((k) => `marge/${k}-fee-calculator/index.html`), "marge/fr/calculer-benefice-vinted/index.html"]) {
+  const before = formOf(p).split('<dl class="result"')[0].replace(/<label id="stockx-level-wrap" hidden[\s\S]*?<\/label>/, "");
+  eq(p + " result right under price and cost", /name="sale"[\s\S]*name="(cost|buy)"/.test(before) && !/<h2|class="(answer|lead)"|name="(ship|label|supplies|pack)"/.test(before), true);
 }
 eq("main banned (platform section)", /free|trial|gratuit/i.test(main.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")), false);
 eq("static pages fresh", spawnSync("node", [fileURLToPath(new URL("./build_static.mjs", import.meta.url)), "--check"]).status, 0);

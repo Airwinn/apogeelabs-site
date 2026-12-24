@@ -82,7 +82,8 @@ eq("links IRS page", hrefs.has("https://www.irs.gov/businesses/understanding-you
 eq("says estimate, not tax advice", html.includes("An estimate, not tax advice."), true);
 eq("taxable without a form", html.includes("taxable whether or not a form arrives"), true);
 eq("paid plan said", html.includes("Expert is a paid plan"), true);
-eq("checked date", (html.match(/checked 11 Dec 2026/g) || []).length === 1 && html.includes("checked 23 Dec 2026"), true);
+eq("checked date", html.includes("checked 24 Dec 2026") && !/(11|23) Dec 2026/.test(html), true);
+eq("2027: same federal line, $2,100 for the others", html.includes("keeps more than $20,000 and more than 200 transactions") && html.includes("from $2,000 to $2,100 for payments made in 2027"), true);
 eq("one h1", (html.match(/<h1>/g) || []).length, 1);
 
 // banned words anywhere a reader can see them (text, JSON-LD, script messages); the Play package id is exempt

@@ -1,4 +1,4 @@
-// eBay final value fees by category and Store level, as eBay publishes them (read 23 Dec 2026).
+// eBay final value fees by category and Store level, as eBay publishes them (read 24 Dec 2026).
 // No Store and Starter: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822
 // Basic and up:         https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809
 // A rate is a list of [up to this many dollars, percent]; 0 means "and above".

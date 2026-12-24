@@ -1070,3 +1070,14 @@ a.badge:hover {
 .detail .links-list { padding: 0; list-style: none; display: grid; gap: 10px; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 @media (max-width: 480px) { .calc .row { grid-template-columns: minmax(0, 1fr); } }
+/* Calculators: price and cost side by side, the result right under them, in sight while the other fields are filled in. */
+.calc .row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.calc .result {
+  position: sticky; top: 56px; z-index: 2; margin: 0; padding: 10px 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  border: 1px solid var(--hair); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+.calc .result div { display: grid; gap: 0; }
+.calc .result dt { font-size: .875rem; }
+.calc .result dd { font-size: 1.5rem; line-height: 1.25; }
