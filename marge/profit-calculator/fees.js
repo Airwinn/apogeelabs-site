@@ -13,6 +13,14 @@ const STOCKX_LEVELS = {
   5: { transaction: 7, pct: 10 },
 };
 
+// Whatnot commission on the item: 8% in most categories, 4% for coins. Half of that on sales processed from
+// 24 to 26 December 2026, seller's local time; processing (2.9% + $0.30) does not change.
+// https://help.whatnot.com/hc/en-us/articles/51158975907341-50-Off-Commission-December-24-26-FAQs
+const WHATNOT_COMMISSIONS = [8, 4, 2];
+function whatnotHalfPrice(now) {
+  return now >= new Date(2026, 11, 24) && now < new Date(2026, 11, 27);
+}
+
 const MARGE_FEES = {
   ebay: {
     label: "eBay",
@@ -83,8 +91,7 @@ const MARGE_FEES = {
   },
   whatnot: {
     label: "Whatnot (entry tier)",
-    pct: 10.9,
-    shipPct: 2.9,
+    shipPct: 2.9, // the item pays this too, on top of the commission (whatnotCommission)
     flat: 0.3,
     minFee: 0,
     usesBuyerShip: true,
@@ -117,13 +124,20 @@ function stockxLevel(opts) {
   return STOCKX_LEVELS[level] ? level : 1;
 }
 
+function whatnotCommission(opts) {
+  var pct = opts && Number(opts.whatnotCommission);
+  return WHATNOT_COMMISSIONS.indexOf(pct) >= 0 ? pct : 8;
+}
+
 function platformLabel(key, opts) {
+  if (key === "whatnot" && whatnotCommission(opts) !== 8) return "Whatnot (" + whatnotCommission(opts) + "% commission)";
   if (key === "stockx") return "StockX (Level " + stockxLevel(opts) + ")";
   return MARGE_FEES[key] ? MARGE_FEES[key].label : "";
 }
 
 // Every part of the platform fee, so the page can show its working.
 // opts.stockxLevel (1-5) picks the StockX rate; default Level 1.
+// opts.whatnotCommission (8, 4 or 2) picks the Whatnot commission; default 8.
 function feeParts(key, itemCents, custom, buyerShipCents = 0, opts) {
   var none = { fee: 0, pct: 0, flat: 0, baseCents: 0, ship: 0, shipPct: null, minFee: 0, minApplied: false, small: false };
   if (!Number.isFinite(itemCents) || itemCents <= 0) return none;
@@ -136,12 +150,13 @@ function feeParts(key, itemCents, custom, buyerShipCents = 0, opts) {
       : 0;
 
   if (typeof rule.shipPct === "number") {
+    var itemPct = whatnotCommission(opts) + rule.shipPct;
     return {
       fee:
-        Math.round((itemCents * rule.pct) / 100) +
+        Math.round((itemCents * itemPct) / 100) +
         Math.round((ship * rule.shipPct) / 100) +
         Math.round((rule.flat || 0) * 100),
-      pct: rule.pct,
+      pct: itemPct,
       flat: rule.flat || 0,
       baseCents: itemCents,
       ship: ship,
@@ -216,5 +231,5 @@ function adFeeCents(key, itemCents, buyerShipCents = 0, ratePct = 0) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { MARGE_FEES, STOCKX_LEVELS, feeCents, feeParts, adFeeCents, adBaseCents, platformLabel };
+  module.exports = { MARGE_FEES, STOCKX_LEVELS, feeCents, feeParts, adFeeCents, adBaseCents, platformLabel, whatnotHalfPrice };
 }

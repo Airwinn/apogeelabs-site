@@ -12,11 +12,11 @@ const main = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 export const usd = (c) => ((c === 0 ? 0 : c) / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const pct = (r) => { const x = Math.round(Math.abs(r) * 100); return x === 0 ? "0%" : (r < 0 ? "-" : "") + x + "%"; };
 const trim = (n) => String(Math.round(n * 100) / 100);
-const fee = (key, sale, ship = 0, level) => feeParts(key, sale, null, ship, { stockxLevel: level });
+const fee = (key, sale, ship = 0, level, commission) => feeParts(key, sale, null, ship, { stockxLevel: level, whatnotCommission: commission });
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 // The day each source was last read. The first source of each platform is on the main calculator page too.
-const READ = "23 Dec 2026", ISO = "2026-12-23";
+const READ = "24 Dec 2026", ISO = "2026-12-24";
 const SRC = {
   ebay: [
     ["eBay, Selling fees", "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"],
@@ -24,6 +24,7 @@ const SRC = {
     ["eBay, Promoted Listings general campaign strategy", "https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164"],
     ["eBay, Top Rated Seller Program", "https://www.ebay.com/sellercenter/protections/top-rated-program"],
     ["eBay, Taxes on selling fees", "https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121"],
+    ["eBay, Selling with Authenticity Guarantee", "https://www.ebay.com/help/selling/selling-tools/ebay-authenticity-guarantee?id=4644"],
     ["eBay, eBay Live selling fees", "https://www.ebay.com/help/selling/ebay-live/ebay-live-selling-fees?id=5870"],
   ],
   poshmark: [
@@ -39,6 +40,7 @@ const SRC = {
   ],
   whatnot: [
     ["Whatnot, Seller fees", "https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees"],
+    ["Whatnot, 50% off commission, December 24 to 26", "https://help.whatnot.com/hc/en-us/articles/51158975907341-50-Off-Commission-December-24-26-FAQs"],
     ["Whatnot, Reduced commission on high-value orders", "https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders"],
     ["Whatnot, Taxes on Whatnot commissions and fees", "https://help.whatnot.com/hc/en-us/articles/32083195713421-Taxes-on-Whatnot-commissions-and-fees"],
   ],
@@ -129,7 +131,7 @@ function build() {
         `<strong>The $5.00 minimum only matters on cheap items.</strong> A ${usd(4000)} sale would come to ${usd(Math.round(4000 * 0.12))} at Level 1 and ${usd(Math.round(4000 * 0.11))} at Level 3, so StockX charges the ${usd(L(4000, 1).fee)} minimum at both. StockX does not say whether the ${usd(500)} includes the 3% processing; this page assumes it does.`,
         `<strong>Each level saves half a point.</strong> On a ${usd(32000)} sale, Level 3 keeps ${usd(L(32000, 1).fee - L(32000, 3).fee)} more than Level 1, and Level 5 keeps ${usd(L(32000, 1).fee - L(32000, 5).fee)} more.`,
         `<strong>Shipping comes out of the payout.</strong> StockX deducts shipping from your payout, about $5.00 base in the US, depending on the item. Enter it under Shipping label you pay.`,
-        `<strong>Verified Marketplace only.</strong> StockX Live, open to select sellers, has had its own transaction fee since 1 December 2026, two points lower at every level. Sellers who joined Live by 9 November pay half of it until 31 January 2027, and those who join by 31 December pay half for their first 60 days. StockX says there is no seller fee on its Listings Marketplace for now.`,
+        `<strong>Verified Marketplace only.</strong> StockX Live, open to select sellers, has had its own transaction fee since 1 December 2026, two points lower at every level. Sellers who joined Live by 9 November pay half of it until 31 January 2027, those who join by 31 December pay half for their first 60 days, and those who start from 1 January 2027 pay it in full. StockX says there is no seller fee on its Listings Marketplace for now.`,
       ],
       extra: [{
         id: "levels", h2: "StockX Seller Levels and rates",
@@ -149,22 +151,23 @@ function build() {
   {
     const ex = [[1000, 500], [4000, 700], [15000, 1200]].map(([s, b]) => ({ sale: s, ship: b }));
     const p = (s, b) => fee("whatnot", s, b);
+    const half = (s, b) => fee("whatnot", s, b, undefined, 4).fee;
     const itemPart = (s) => Math.round(s * 10.9 / 100), shipPart = (b) => Math.round(b * 2.9 / 100);
     P.whatnot = {
       name: "Whatnot", title: "Whatnot Fee Calculator: Commission and Processing Fees",
       desc: `Whatnot sellers pay 8% commission (coins 4%) plus 2.9% + $0.30 processing. Enter a sale to see what you keep, with every commission tier by category.`,
       h1: "Whatnot fee calculator: commission plus processing",
-      answer: `Whatnot takes 8% of the item price (4% for coins) plus 2.9% + $0.30 for processing. On a ${usd(4000)} item with ${usd(700)} buyer shipping that is ${usd(p(4000, 700).fee)}, so ${usd(4700 - p(4000, 700).fee)} is left before your label and what you paid for the item.`,
+      answer: `Whatnot takes 8% of the item price (4% for coins) plus 2.9% + $0.30 for processing. On a ${usd(4000)} item with ${usd(700)} buyer shipping that is ${usd(p(4000, 700).fee)}, so ${usd(4700 - p(4000, 700).fee)} is left before your label and what you paid for the item. On sales from December 24 to 26, 2026 the commission is halved, and the same sale pays ${usd(half(4000, 700))}.`,
       form: { sale: 40, buyerShip: 7, cost: 12, ship: 7, supplies: 0.5 },
-      buyerShipNote: true,
       exTitle: "Whatnot fee on a $10, $40 and $150 sale with buyer shipping",
-      exNote: "Entry-tier rates. Left after fee is item plus buyer shipping minus the fee; your label cost, item cost and supplies are not deducted here.",
+      exNote: "Entry-tier rates, without the December 24 to 26 discount. Left after fee is item plus buyer shipping minus the fee; your label cost, item cost and supplies are not deducted here.",
       head: ["Item", "Buyer shipping", "How the fee adds up", "Whatnot fee", "Left after fee"],
       rows: ex.map((e) => { const q = p(e.sale, e.ship); return { e, cells: [usd(e.sale), usd(e.ship), `${usd(itemPart(e.sale))} on item (10.9%) + ${usd(shipPart(e.ship))} on shipping (2.9%) + ${usd(30)}`, usd(q.fee), usd(e.sale + e.ship - q.fee)] }; }),
       gotchas: [
+        `<strong>Commission is halved from December 24 to 26, 2026.</strong> 8% becomes 4% and coins pay 2%, on live and marketplace sales processed on those days in your local time. Processing stays at 2.9% + $0.30. An offer sent before December 24 does not count, even if you accept it later. On a ${usd(5000)} sale the fee is ${usd(half(5000, 0))} instead of ${usd(p(5000, 0).fee)}.`,
         `<strong>Buyer shipping is charged only at 2.9%.</strong> Of the item price, 8% commission and 2.9% processing give 10.9%; on the shipping the buyer pays only the 2.9% part applies. On ${usd(1200)} of shipping that is ${usd(shipPart(1200))}, not ${usd(Math.round(1200 * 10.9 / 100))}.`,
         `<strong>The $0.30 hurts small sales.</strong> On the ${usd(1000)} item with ${usd(500)} shipping the fee is ${usd(p(1000, 500).fee)}, ${trim(p(1000, 500).fee / 10)}% of the item price. On the ${usd(15000)} item it is ${trim(Math.round(p(15000, 1200).fee / 150 * 10) / 10)}%.`,
-        `<strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: choose Custom and enter 6.9% + $0.30 (slightly high if the buyer paid shipping). Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.`,
+        `<strong>These are the entry-tier rates for most categories.</strong> Coins pay 4% instead of 8%: pick it under Whatnot commission. Lower commission starts at $15,000 of sales, all categories together, in a four-week period and applies from the next one.`,
         `<strong>Expensive items can pay less.</strong> In comics, toys, coins, trading card games, entertainment cards, sports singles, bags and jewelry, Whatnot takes no commission on the part of a sale above ${usd(150000)}. Its own example is a ${usd(200000)} sale with ${usd(12000)} commission. This is a promotion Whatnot can end, and the calculator does not apply it.`,
         `<strong>Sales tax is not in these numbers.</strong> The processing fee applies to the item, the buyer's shipping and any sales tax. This calculator leaves sales tax out, so the real fee is slightly higher, by 2.9% of the tax. Whatnot also adds state tax to its commission for sellers in the District of Columbia, Hawaii, New Mexico and West Virginia, and to its processing fee in a few more states.`,
       ],
@@ -223,12 +226,13 @@ export const SLUGS = { ebay: "ebay-fee-calculator", poshmark: "poshmark-fee-calc
 function formHtml(key, pg) {
   let f = main.match(/<form class="calc"[\s\S]*?<\/form>/)[0];
   const rule = MARGE_FEES[key];
-  f = f.replace(' value="ebay" selected>', ' value="ebay">').replace(`<option value="${key}">`, `<option value="${key}" selected>`);
+  f = f.replace(/<label>Platform[\s\S]*?<\/label>/, `<input type="hidden" name="platform" value="${key}">`).replace("<dt>Platform fee</dt>", `<dt>${pg.name} fee</dt>`);
   for (const [n, v] of Object.entries(pg.form)) f = f.replace(new RegExp('(name="' + n + '"[^>]*value=")[^"]*'), (_, a) => a + v);
   const hide = (id) => { f = f.replace(new RegExp('(id="' + id + '")(?: hidden style="display:none")?'), '$1 hidden style="display:none"'); };
   hide("ad-wrap");
   if (!rule.usesBuyerShip) hide("buyer-ship-wrap");
   if (pg.level) f = f.replace('id="stockx-level-wrap" hidden style="display:none"', 'id="stockx-level-wrap"');
+  if (key === "whatnot") f = f.replace('id="whatnot-commission-wrap" hidden style="display:none"', 'id="whatnot-commission-wrap"');
   const hint = (t) => { f = f.replace('<p class="meta" id="platform-ship-hint" hidden style="display:none;margin:0"></p>', `<p class="meta" id="platform-ship-hint" style="margin:0">${t}</p>`); };
   if (key === "poshmark") hint("Poshmark sends the buyer's shipping straight to the label. If you offer a shipping discount, enter what you cover under Shipping label you pay.");
   if (key === "stockx") hint("StockX deducts shipping from your payout, about $5.00 base in the US (it varies by item). Enter it under Shipping label you pay.");
@@ -281,8 +285,6 @@ export function renderPage(key) {
 `).join("");
   const others = Object.keys(SLUGS).filter((k) => k !== key).map((k) => `        <li><a href="/marge/${SLUGS[k]}/">${PAGES[k].name} fee calculator</a></li>`).join("\n");
   const pageLd = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: pg.h1, url, description: pg.desc, dateModified: ISO, inLanguage: "en-US", publisher: { "@type": "Organization", name: "Apogee Labs", url: "https://apogeelabs.org/" } });
-  const shipNote = pg.buyerShipNote ? `
-      <p class="meta"><strong>About the buyer shipping field.</strong> Enter what the buyer pays you for shipping. Whatnot's 2.9% + $0.30 processing is charged on it as well as on the item, but the 8% commission is not. The shipping label you pay is a separate field further down.</p>` : "";
   const t = pg.title, d = pg.desc;
   return `<!doctype html>
 <html lang="en">
@@ -316,12 +318,9 @@ ${nav}
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; <a href="/marge/profit-calculator/">Profit calculator</a> &rsaquo; ${pg.name}</p>
       <h1>${pg.h1}</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. Fee rules checked ${READ}.</p>
-      <div class="answer"><p>${esc(pg.answer)}</p></div>
-
-      <h2 id="calculator">${pg.name} calculator</h2>
       ${form}
-      <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>${shipNote}
+      <noscript><p class="meta">The calculator needs JavaScript. The worked examples below use the same math.</p></noscript>
+      <div class="answer"><p>${esc(pg.answer)}</p></div>
 
       <h2 id="examples">${pg.exTitle}</h2>
       <p class="meta">${pg.exNote}</p>

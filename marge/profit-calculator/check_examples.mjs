@@ -1,5 +1,5 @@
 // Run: node marge/profit-calculator/check_examples.mjs
-// The worked examples the marketplaces print on their own help pages (read 23 Dec 2026), run through our fee code,
+// The worked examples the marketplaces print on their own help pages (read 24 Dec 2026), run through our fee code,
 // then the eBay page's own claims. Mercari and StockX print no worked example: check_fees.mjs covers their rules.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";

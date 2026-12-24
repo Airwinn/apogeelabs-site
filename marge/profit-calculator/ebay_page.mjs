@@ -29,36 +29,38 @@ const formHtml = () => {
 ${Object.entries(EBAY_CATS).map(([k, c]) => `            <option value="${k}"${k === DEFAULTS.cat ? " selected" : ""}>${c.label}</option>`).join("\n")}
           </select>
         </label>
+        <div class="row row--2">
+          ${field("sale", "Item price ($)", 100)}
+          ${field("cost", "Item cost ($)", 30)}
+        </div>
+        <dl class="result" aria-live="polite">
+          <div><dt>eBay fee</dt><dd id="e-fee">${o.fee}</dd></div>
+          <div><dt>Profit</dt><dd id="e-profit">${o.profit}</dd></div>
+        </dl>
+        <p class="meta" style="margin:0"><span id="e-how">${txt(o.how)}</span></p>
         <label>eBay Store
           <select name="store">
 ${Object.entries(EBAY_STORES).map(([k, s]) => `            <option value="${k}"${k === DEFAULTS.store ? " selected" : ""}>${s.label}${k === "none" ? "" : " Store"}</option>`).join("\n")}
           </select>
         </label>
-        <div class="row">
-          ${field("sale", "Item price ($)", 100)}
-          ${field("ship", "Shipping the buyer pays ($)", 0)}
-        </div>
         ${field("tax", "Sales tax the buyer pays (%)", TAX, "eBay takes its fee on the sales tax too. 6% is the rate in eBay's own examples; use the rate where your buyer lives.")}
-        <div class="row">
-          ${field("cost", "What you paid for it ($)", 30)}
+        <div class="row row--2">
+          ${field("ship", "Shipping the buyer pays ($)", 0)}
           ${field("label", "Shipping label you pay ($)", 8)}
         </div>
-        <div class="row">
+        <div class="row row--2">
           ${field("supplies", "Supplies / packaging ($)", "0.50")}
           ${field("ad", "Promoted Listings ad rate (%)", 0)}
         </div>
-        <dl aria-live="polite">
-          <div><dt>eBay fee</dt><dd id="e-fee">${o.fee}</dd></div>
+        <dl>
           <div><dt>Fee as a share of the item price</dt><dd id="e-share">${o.share}</dd></div>
           <div><dt id="e-otherName">${o.otherName}</dt><dd id="e-other">${o.other}</dd></div>
           <div><dt>Ad fee</dt><dd id="e-ad">${o.ad}</dd></div>
           <div><dt>Total costs</dt><dd id="e-costs">${o.costs}</dd></div>
-          <div><dt>Profit</dt><dd id="e-profit">${o.profit}</dd></div>
           <div><dt>Margin (profit &divide; item and shipping)</dt><dd id="e-margin">${o.margin}</dd></div>
           <div><dt>ROI (profit &divide; item cost)</dt><dd id="e-roi">${o.roi}</dd></div>
         </dl>
-        <p class="meta" style="margin:0"><strong>Working:</strong> <span id="e-how">${txt(o.how)}</span></p>
-        <p class="meta" style="margin:0">One item in one order, sold on eBay.com by a US seller. Insertion fees, listing upgrades, the 1.65% international fee, seller-level surcharges, state tax on the fees and vehicles are not included.</p>
+        <p class="meta" style="margin:0">One item in one order, sold on eBay.com by a US seller. Insertion fees, listing upgrades, the 1.65% international fee, currency conversion, seller-level surcharges, state tax on the fees and vehicles are not included.</p>
       </form>`;
 };
 
@@ -122,8 +124,9 @@ export function ebayPage() {
       `<strong>Sneakers have a $150 line.</strong> Below it they pay 13.6% + $0.40; from $150.00 they pay 8% and no per-order fee. eBay takes no fee on the shipping of a pair that goes through Authenticity Guarantee on the label it gives you. On any other pair it does: at ${usd(6000)} with ${usd(1200)} shipping and ${TAX}% tax that is ${usd(fee("sneakersPlain", "none", 6000, 1200))} instead of ${usd(fee("sneakers", "none", 6000, 1200))}. Pick the line that matches your pair.`,
       `<strong>Promoted Listings are charged on top.</strong> You pick an ad rate from 2% to 100%, and eBay takes it on the total sale, tax included, if the item sells within 30 days of a click on your ad.`,
       `<strong>Your seller level moves the percentage.</strong> A Below Standard account pays 6 points more on the next month's sales, and 7 after four months in a row. A very high "not as described" return rate in a category adds 5 points there, then 6. Top Rated Plus listings get 10% off the final value fee.`,
-      `<strong>Buyers abroad cost 1.65% more</strong> unless you use eBay International Shipping. If eBay finds you responsible for a payment dispute, it adds $20.00.`,
+      `<strong>Buyers abroad cost 1.65% more</strong> unless you use eBay International Shipping. If you list on an eBay site in another country, eBay keeps 3.25% when it converts the money. If eBay finds you responsible for a payment dispute, it adds $20.00.`,
       `<strong>Some states tax the fee.</strong> eBay adds tax to final value fees for sellers in Hawaii and West Virginia, and to some other selling fees in New Mexico, South Dakota, Texas and Washington.`,
+      `<strong>Shipping changes from January 18, 2027 for authenticated items.</strong> For watches, jewelry, handbags, sneakers and fashion, starting with new listings from individual sellers, the buyer pays shipping at checkout and eBay gives you a prepaid label. eBay does not say whether its fee applies to that shipping. Today it leaves it out for sneakers only.`,
       `<strong>eBay Live has its own rates</strong> and is not in this calculator.`,
     ],
     faq: [
