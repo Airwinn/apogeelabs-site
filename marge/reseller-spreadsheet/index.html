@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reseller Spreadsheet or App? Track Cost of Goods and Profit</title>
-<meta name="description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<title>Reseller Spreadsheet Template for Google Sheets and Excel</title>
+<meta name="description" content="Copy a one-row-per-item reseller spreadsheet: 13 columns, the profit formula and a CSV template, a worked eBay sale, and what the IRS counts as cost.">
 <meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apogee Labs">
 <meta property="og:url" content="https://apogeelabs.org/marge/reseller-spreadsheet/">
-<meta property="og:title" content="Reseller Spreadsheet or App? Track Cost of Goods and Profit">
-<meta property="og:description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<meta property="og:title" content="Reseller Spreadsheet Template for Google Sheets and Excel">
+<meta property="og:description" content="Copy a one-row-per-item reseller spreadsheet: 13 columns, the profit formula and a CSV template, a worked eBay sale, and what the IRS counts as cost.">
 <meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Reseller Spreadsheet or App? Track Cost of Goods and Profit">
-<meta name="twitter:description" content="The one-row-per-item reseller spreadsheet: columns, profit formula, a CSV template, IRS cost of goods basics, and when an app saves time.">
+<meta name="twitter:title" content="Reseller Spreadsheet Template for Google Sheets and Excel">
+<meta name="twitter:description" content="Copy a one-row-per-item reseller spreadsheet: 13 columns, the profit formula and a CSV template, a worked eBay sale, and what the IRS counts as cost.">
 <meta name="twitter:image" content="https://apogeelabs.org/assets/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6776045609">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -48,11 +48,12 @@
   <div class="inner">
     <article class="doc">
       <p class="crumbs"><a href="/marge/">Marge</a> &rsaquo; Reseller spreadsheet</p>
-      <h1>Reseller spreadsheet or app? How to track cost of goods and real profit</h1>
-      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. IRS pages checked 11 Dec 2026, eBay fee rule checked 8 Dec 2026.</p>
+      <h1>Reseller spreadsheet template: cost of goods and real profit</h1>
+      <p class="meta" style="margin:8px 0 0">From Marge, a profit tracker for resellers. IRS pages and eBay fee rule checked 23 Dec 2026.</p>
 
       <div class="answer">
-        <p><strong>Short answer.</strong> A spreadsheet is enough if you keep one row per item and fill it in the day you buy and the day you sell. Profit on each item is the sold price plus the shipping the buyer paid, minus platform fees, what you paid for the item (sales tax included), the shipping label and other costs. An app saves time once you sell on several marketplaces with different fee rules, or the sheet keeps falling behind.</p>
+        <p><strong>Short answer.</strong> Keep one row per item and fill it in the day you buy and the day you sell. Profit is the sold price plus the shipping the buyer paid, minus platform fees, what you paid for the item (sales tax included), the shipping label and other costs. A $45.00 jacket that cost $10.70 leaves $26.34 in the <a href="#example">example below</a>.</p>
+        <p>A spreadsheet is enough for that. An app saves time once you sell on several marketplaces with different fee rules, or the sheet keeps falling behind.</p>
         <p>Copy the <a href="#layout">13 columns below</a> or <a href="reseller-spreadsheet.csv" download>download the CSV template</a>. You type four columns when you buy and up to seven when it sells; the last two are formulas you paste once.</p>
         <p>Got a Form 1099-K? It shows the gross amount, not your profit. The IRS says the fees, refunds and shipping in it are not taxable income, and the cost of the items you sold comes off on Schedule C (<a href="#taxes">Taxes, below</a>).</p>
       </div>
@@ -97,7 +98,7 @@
         <li><strong>Profit:</strong> $45.00 + $8.00 &minus; $7.61 &minus; $10.70 &minus; $7.85 &minus; $0.50 = <strong>$26.34</strong>.</li>
         <li><strong>Days to sell:</strong> November 2 to November 18 = <strong>16</strong>.</li>
       </ul>
-      <p class="meta">eBay fee rule checked 8 Dec 2026 on eBay's selling fees page (see Sources), the same rule as our <a href="/marge/profit-calculator/">reseller profit calculator</a>.</p>
+      <p class="meta">eBay fee rule checked 23 Dec 2026 on eBay's selling fees page (see Sources). Other categories and Store sellers pay other rates: see the <a href="/marge/ebay-fee-calculator/">eBay fee calculator</a>.</p>
 
       <h2 id="shipping">Shipping and fees differ by marketplace</h2>
       <ul>
@@ -149,7 +150,7 @@
           <tbody>
           <tr><td>Date bought, source, item, cost</td><td>Log a buy: add the item with a photo or a barcode scan, what you paid and where.</td></tr>
           <tr><td>Date sold, platform, sold price</td><td>Mark it sold and pick the marketplace.</td></tr>
-          <tr><td>Buyer-paid shipping</td><td>No field of its own: enter the total the buyer paid, item plus shipping, as the sale price. On Whatnot, also type the fee from your order, because the preset would count the commission on shipping.</td></tr>
+          <tr><td>Buyer-paid shipping</td><td>Shipping the buyer paid, on the sale screen for eBay, Mercari, Depop, Whatnot and Facebook Marketplace. The fee preset counts the fee on it, and on Whatnot only the processing part.</td></tr>
           <tr><td>Platform fees</td><td>Fee presets for eBay, Poshmark, Mercari, Depop, Whatnot, StockX and Facebook Marketplace, small-sale fees included, or your own fee for any other platform.</td></tr>
           <tr><td>Shipping cost, other costs</td><td>Shipping and other costs on each sale.</td></tr>
           <tr><td>Profit, days to sell</td><td>Net profit, ROI, margin and days to sell for every item.</td></tr>
@@ -177,6 +178,7 @@
       <h2 id="tools">Calculators and checkers</h2>
       <ul>
         <li><a href="/marge/profit-calculator/">Reseller profit calculator</a>: eBay, Poshmark, Mercari, Depop, StockX, Whatnot and Facebook Marketplace</li>
+        <li><a href="/marge/ebay-fee-calculator/">eBay fee calculator</a>, by category and Store level</li>
         <li><a href="/marge/poshmark-fee-calculator/">Poshmark fee calculator</a></li>
         <li><a href="/marge/mercari-fee-calculator/">Mercari fee calculator</a></li>
         <li><a href="/marge/depop-fee-calculator/">Depop fee calculator</a></li>
@@ -197,20 +199,21 @@
 
       <h2 id="sources">Sources</h2>
       <ul class="src">
-        <li>IRS, What to do with Form 1099-K: <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/what-to-do-with-form-1099-k</a>, checked 11 Dec 2026</li>
-        <li>IRS, Publication 334 (2025), Tax Guide for Small Business: <a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">https://www.irs.gov/publications/p334</a>, checked 11 Dec 2026</li>
-        <li>IRS, Instructions for Schedule C (Form 1040) (2026): <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow noopener">https://www.irs.gov/instructions/i1040sc</a>, checked 11 Dec 2026</li>
-        <li>IRS, What kind of records should I keep: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep</a>, checked 11 Dec 2026</li>
-        <li>IRS, Recordkeeping: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping</a>, checked 11 Dec 2026</li>
-        <li>IRS, Self-employment tax (Social Security and Medicare taxes): <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes</a>, checked 11 Dec 2026</li>
-        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked 8 Dec 2026</li>
+        <li>IRS, What to do with Form 1099-K: <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow noopener">https://www.irs.gov/businesses/what-to-do-with-form-1099-k</a>, checked 23 Dec 2026</li>
+        <li>IRS, Publication 334 (2025), Tax Guide for Small Business: <a href="https://www.irs.gov/publications/p334" rel="nofollow noopener">https://www.irs.gov/publications/p334</a>, checked 23 Dec 2026</li>
+        <li>IRS, Instructions for Schedule C (Form 1040) (2026): <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow noopener">https://www.irs.gov/instructions/i1040sc</a>, checked 23 Dec 2026</li>
+        <li>IRS, What kind of records should I keep: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep</a>, checked 23 Dec 2026</li>
+        <li>IRS, Recordkeeping: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping</a>, checked 23 Dec 2026</li>
+        <li>IRS, Self-employment tax (Social Security and Medicare taxes): <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow noopener">https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes</a>, checked 23 Dec 2026</li>
+        <li>eBay, Selling fees: <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow noopener">https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822</a>, checked 23 Dec 2026</li>
       </ul>
-      <p class="meta">Updated 19 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Fee rules for the other marketplaces are on each calculator page, with its own check date.</p>
+      <p class="meta">Updated 23 Dec 2026. Apogee Labs is not affiliated with eBay, Poshmark, Mercari, Depop, StockX, Whatnot or Meta. Fee rules for the other marketplaces are on each calculator page, with its own check date.</p>
       <p class="fine"><a href="/marge/">Marge</a> &middot; <a href="/marge/profit-calculator/">Profit calculator</a> &middot; <a href="/marge/privacy.html">Privacy</a> &middot; <a href="/marge/terms.html">Terms</a> &middot; <a class="back" href="/">&larr; Apogee Labs</a></p>
     </article>
   </div>
 </main>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I track my reselling business in a spreadsheet or use an app?","acceptedAnswer":{"@type":"Answer","text":"A spreadsheet is enough if you keep one row per item and update it the day you buy and the day you sell. Except in a few cases, the IRS does not require a special kind of records, only records that clearly show your income and expenses. An app saves time when you sell on several marketplaces with different fee rules, or want inventory and yearly totals without building formulas."}},{"@type":"Question","name":"How do I keep track of cost of goods and profit for my reselling side hustle?","acceptedAnswer":{"@type":"Answer","text":"Log each item the day you buy it, with what you paid including sales tax. When it sells, add the sold price, the shipping the buyer paid, the platform fees, the shipping label and other costs. Profit is the sold price plus buyer-paid shipping, minus fees, cost, label and other costs. Items you have not sold yet stay in your inventory."}},{"@type":"Question","name":"I flip thrift store finds part time. What's the easiest way to know my real profit for taxes?","acceptedAnswer":{"@type":"Answer","text":"Keep one row per item and keep your thrift receipts. At the end of the year, the items you sold that year give you sales, fees and cost; items still on hand are not part of that year's cost of goods sold. The IRS says sole proprietors report on Schedule C, and self-employment tax applies once net earnings from self-employment reach $400."}},{"@type":"Question","name":"Do I pay tax on the whole amount on my Form 1099-K?","acceptedAnswer":{"@type":"Answer","text":"Not on the whole amount. Box 1a is the gross amount, not adjusted for fees, refunds or shipping. The IRS says those are not taxable income and you can deduct them from the gross amount. As a reseller, the cost of the items you sold also comes off on Schedule C."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reseller spreadsheet template","url":"https://apogeelabs.org/marge/reseller-spreadsheet/","description":"Copy a one-row-per-item reseller spreadsheet: 13 columns, the profit formula and a CSV template, a worked eBay sale, and what the IRS counts as cost.","dateModified":"2026-12-23","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Apogee Labs","url":"https://apogeelabs.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apogee Labs","item":"https://apogeelabs.org/"},{"@type":"ListItem","position":2,"name":"Marge","item":"https://apogeelabs.org/marge/"},{"@type":"ListItem","position":3,"name":"Reseller spreadsheet","item":"https://apogeelabs.org/marge/reseller-spreadsheet/"}]}</script>
 
 <script src="../../assets/js/site.js" defer></script>

@@ -33,7 +33,13 @@ let how = `${usd(sale)} sale: ${usd(p.baseCents)} × ${trim(p.pct)}%` + (p.flat 
 how = how.replace(/−/g, "&minus;").replace(/×/g, "&times;");
 set("o-working-text", how);
 
-// the 5 platform pages (poshmark, mercari, depop, stockx, whatnot) are rendered from fees.js too
+// the FAQ schema is the visible FAQ, word for word
+const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&").trim();
+const faq = [...html.slice(html.indexOf('<h2 id="faq">'), html.indexOf('<div class="answer">', html.indexOf('<h2 id="faq">'))).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+  .map((m) => ({ "@type": "Question", name: plain(m[1]), acceptedAnswer: { "@type": "Answer", text: plain(m[2]) } }));
+html = html.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq })}</script>`);
+
+// the 6 platform pages are rendered from fees.js and ebay_fees.js too
 // (platform_pages.mjs reads the on-disk index.html, so run this twice after editing the main form)
 const check = process.argv.includes("--check");
 let stale = html !== readFileSync(file, "utf8");

@@ -19,7 +19,7 @@ const money = (c) => (c / 100).toFixed(2);
 // head
 const title = html.match(/<title>([^<]*)<\/title>/)[1];
 const desc = html.match(/<meta name="description" content="([^"]*)">/)[1];
-eq("title", title, "Reseller Spreadsheet or App? Track Cost of Goods and Profit");
+eq("title", title, "Reseller Spreadsheet Template for Google Sheets and Excel");
 eq("title 45-60", title.length >= 45 && title.length <= 60, true);
 eq("description < 155", desc.length < 155, true);
 eq("og/twitter title", html.includes(`<meta property="og:title" content="${title}">`) && html.includes(`<meta name="twitter:title" content="${title}">`), true);
@@ -49,7 +49,7 @@ eq("fee from fees.js", col["Platform fees"], money(fee));
 const profit = c("Sold price") + c("Buyer-paid shipping") - fee - c("Cost") - c("Shipping cost") - c("Other costs");
 eq("profit", col["Profit"], money(profit));
 eq("days to sell", Number(col["Days to sell"]), (Date.parse(col["Date sold"]) - Date.parse(col["Date bought"])) / 864e5);
-for (const t of [`$${money(fee)}</strong> before sales tax.`, "Got a Form 1099-K? It shows the gross amount, not your profit.", "as plain values. Paste the two <a href=\"#formula\">formulas below</a>", "Facebook Marketplace local pickup:</strong> no fee and no shipping", "sold items are never limited", "Most columns of the sheet have a place in Marge", "enter the total the buyer paid, item plus shipping, as the sale price", "add Buyer-paid shipping to Sold price on each sold row ($53.00 in the example)", `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 8 Dec 2026", "IRS pages checked 11 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
+for (const t of [`$${money(fee)}</strong> before sales tax.`, "Got a Form 1099-K? It shows the gross amount, not your profit.", "as plain values. Paste the two <a href=\"#formula\">formulas below</a>", "Facebook Marketplace local pickup:</strong> no fee and no shipping", "sold items are never limited", "Most columns of the sheet have a place in Marge", "<td>Shipping the buyer paid, on the sale screen for eBay, Mercari, Depop, Whatnot and Facebook Marketplace.", "add Buyer-paid shipping to Sold price on each sold row ($53.00 in the example)", `$${money(profit)}</strong>`, "$53.00 &times; 13.6% = $7.21, plus $0.40", "eBay fee rule checked 23 Dec 2026", "IRS pages and eBay fee rule checked 23 Dec 2026", '=IF(E2="","",G2+H2-I2-D2-J2-K2)', 'href="reseller-spreadsheet.csv" download'])
   eq("text has " + t, html.includes(t), true);
 
 // FAQ JSON-LD = visible FAQ, with the question wording from the AI-answer baseline (q07, q08, q10)
@@ -73,7 +73,7 @@ for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
   if (existsSync(p) && statSync(p).isDirectory()) p += (p.endsWith("/") ? "" : "/") + "index.html";
   eq("resolves " + ref, existsSync(p), true);
 }
-for (const s of ["profit-calculator", "poshmark-fee-calculator", "mercari-fee-calculator", "depop-fee-calculator", "stockx-fee-calculator", "whatnot-fee-calculator", "1099-k-checker"])
+for (const s of ["profit-calculator", "ebay-fee-calculator", "poshmark-fee-calculator", "mercari-fee-calculator", "depop-fee-calculator", "stockx-fee-calculator", "whatnot-fee-calculator", "1099-k-checker"])
   eq("links " + s, html.includes(`href="/marge/${s}/"`), true);
 
 // taxes: each IRS link is irs.gov and listed in Sources; the 1099-K point links our checker; one disclaimer

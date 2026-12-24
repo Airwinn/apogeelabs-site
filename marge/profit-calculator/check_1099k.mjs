@@ -76,12 +76,13 @@ eq("canonical", html.includes(`<link rel="canonical" href="${url}">`), true);
 eq("og:url", html.includes(`<meta property="og:url" content="${url}">`), true);
 eq("App Store ct", html.includes('href="https://apps.apple.com/app/id6776045609?ct=marge_us_1099k"'), true);
 eq("Play utm", html.includes("utm_source%3Dapogeelabs%26utm_medium%3Dweb%26utm_campaign%3Dmarge_us_1099k\""), true);
-eq("links profit calculator", html.includes('href="/marge/profit-calculator/"'), true);
+for (const s of ["profit", "ebay-fee", "poshmark-fee", "mercari-fee", "depop-fee", "stockx-fee", "whatnot-fee"]) eq("links " + s, html.includes(`href="/marge/${s}-calculator/"`), true);
+eq("Whatnot: Stripe sellers get all earnings", html.includes("the form covers all your Whatnot earnings for the year"), true);
 eq("links IRS page", hrefs.has("https://www.irs.gov/businesses/understanding-your-form-1099-k"), true);
 eq("says estimate, not tax advice", html.includes("An estimate, not tax advice."), true);
 eq("taxable without a form", html.includes("taxable whether or not a form arrives"), true);
 eq("paid plan said", html.includes("Expert is a paid plan"), true);
-eq("checked date", html.includes("checked 11 Dec 2026"), true);
+eq("checked date", (html.match(/checked 11 Dec 2026/g) || []).length === 1 && html.includes("checked 23 Dec 2026"), true);
 eq("one h1", (html.match(/<h1>/g) || []).length, 1);
 
 // banned words anywhere a reader can see them (text, JSON-LD, script messages); the Play package id is exempt
