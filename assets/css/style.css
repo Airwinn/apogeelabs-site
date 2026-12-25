@@ -64,7 +64,7 @@
   /* Per-app colours. Each app owns one; the studio owns the violet. */
   --c-marge: #12B981;
   --c-notch: #FF4D4D;
-  --c-ribh:  #1F9E57;
+  --c-ribh:  #1B2570;         /* its icon: blue here, the amber ground on dark */
   --c-kept:  #DE9A33;
 
   --link: var(--brand-ink);
@@ -85,6 +85,7 @@
     --band-a-ink: #f5f5f7;
     --band-a-ink-2: #a1a1a6;
     --band-a-hair: rgba(255, 255, 255, .12);
+    --c-ribh: #F5B13D;
     --brand-ink: #9C8FFF;     /* 6.2:1 on the dark band */
     --glass: rgba(20, 20, 26, .8);
     --glass-hair: rgba(255, 255, 255, .12);
