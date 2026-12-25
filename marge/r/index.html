@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your invite to Marge</title>
+<meta name="description" content="A friend invited you to Marge, the profit tracker for resellers. Install it and type their code.">
+<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://apogeelabs.org/marge/r/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marge">
+<meta property="og:url" content="https://apogeelabs.org/marge/r/">
+<meta property="og:title" content="Your invite to Marge">
+<meta property="og:description" content="Your real profit after every fee.">
+<meta property="og:image" content="https://apogeelabs.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apps/marge-touch-180.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<style>#detail li::before { display: none; }</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__in">
+    <a class="brand" href="../../">
+      <svg class="mark" viewBox="3 16 96 68" aria-hidden="true" focusable="false">
+        <path class="orbit-arc" d="M75.23 63.47A40 26 -20 1 1 60.15 22.03" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="apogee" cx="85.36" cy="36.32" r="13"/>
+      </svg>
+      <span>Apogee Labs</span>
+    </a>
+    <a href="../">Marge</a>
+    <a href="../../#notch">Notch</a>
+  </div>
+</nav>
+
+<main class="band page" id="main" style="--accent:var(--c-marge)">
+  <div class="inner">
+    <div class="card">
+      <img class="card__icon" src="../../assets/img/apps/marge-touch-180.png" alt="" width="88" height="88" fetchpriority="high">
+      <i class="rule" aria-hidden="true"></i>
+      <p class="eyebrow">Marge</p>
+      <h1 id="heading">A friend invited you to Marge.</h1>
+      <p class="sub" id="tag">Marge shows resellers their real profit after every fee.</p>
+
+      <div class="invite" id="invite" hidden>
+        <p class="invite__lab" id="invite-lab">Your code: a month of Marge Pro</p>
+        <p class="invite__code" id="invite-code" style="user-select:all;-webkit-user-select:all;font-size:clamp(1.6rem,8vw,2.4rem)"></p>
+        <p class="invite__hint" id="copied" role="status" hidden></p>
+      </div>
+
+      <div class="stack">
+        <a class="btn btn--block" id="primary" href="https://apps.apple.com/app/id6776045609?ct=marge_invite">Download on the App Store</a>
+        <a class="btn btn--ghost btn--block" id="secondary" href="https://play.google.com/store/apps/details?id=com.flipfolio.flipfolio&referrer=utm_source%3Dinvite%26utm_medium%3Dlink%26utm_campaign%3Dmarge_invite">Get it on Google Play</a>
+      </div>
+
+      <section class="detail" id="detail">
+        <ol>
+          <li>Install Marge and sign in.</li>
+          <li>Add your first item.</li>
+          <li>In Settings, tap &ldquo;Have a code?&rdquo; and type it.</li>
+        </ol>
+      </section>
+
+      <p class="fine" id="terms">For new members, in their first week and before choosing a plan. The month needs a card and renews at the store price unless you cancel.</p>
+      <p class="fine"><a id="priv" href="../privacy.html">Privacy</a> &middot; <a class="back" id="back" href="../">About Marge</a></p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  // The menu name in step 3 is the app's own label (codeHave) in each language.
+  var S = {
+    en: {
+      title: "Your invite to Marge", h: "A friend invited you to Marge.", tag: "Marge shows resellers their real profit after every fee.",
+      no: "The code is in your friend's message.", lab: "Your code: a month of Marge Pro",
+      ios: "Download on the App Store", play: "Get it on Google Play", copied: "Code copied",
+      b: ["Install Marge and sign in.", "Add your first item.", "In Settings, tap “Have a code?” and type it."],
+      terms: "For new members, in their first week and before choosing a plan. The month needs a card and renews at the store price unless you cancel.",
+      priv: "Privacy", back: "About Marge", skip: "Skip to content"
+    },
+    fr: {
+      title: "Votre invitation sur Marge", h: "Un ami vous invite sur Marge.", tag: "Marge montre aux revendeurs leur vrai bénéfice, frais déduits.",
+      no: "Le code est dans le message de votre ami.", lab: "Votre code : un mois de Marge Pro",
+      ios: "Télécharger sur l'App Store", play: "Disponible sur Google Play", copied: "Code copié",
+      b: ["Installez Marge et connectez-vous.", "Ajoutez votre premier article.", "Dans Réglages, touchez « Vous avez un code ? » et saisissez-le."],
+      terms: "Pour les nouveaux membres, pendant leur première semaine et avant de choisir une formule. Le mois demande une carte et se renouvelle au prix affiché sauf résiliation.",
+      priv: "Confidentialité", back: "À propos de Marge", skip: "Aller au contenu"
+    },
+    es: {
+      title: "Tu invitación a Marge", h: "Un amigo te invita a Marge.", tag: "Marge muestra a los revendedores su beneficio real después de comisiones.",
+      no: "El código está en el mensaje de tu amigo.", lab: "Tu código: un mes de Marge Pro",
+      ios: "Descargar en el App Store", play: "Disponible en Google Play", copied: "Código copiado",
+      b: ["Instala Marge e inicia sesión.", "Añade tu primer artículo.", "En Ajustes, toca «¿Tienes un código?» y escríbelo."],
+      terms: "Para miembros nuevos, durante su primera semana y antes de elegir un plan. El mes pide una tarjeta y se renueva al precio de la tienda salvo que canceles.",
+      priv: "Privacidad", back: "Sobre Marge", skip: "Saltar al contenido"
+    },
+    de: {
+      title: "Deine Einladung zu Marge", h: "Jemand hat dich zu Marge eingeladen.", tag: "Marge zeigt Wiederverkäufern ihren echten Gewinn nach Gebühren.",
+      no: "Der Code steht in der Nachricht, die du bekommen hast.", lab: "Dein Code: ein Monat Marge Pro",
+      ios: "Laden im App Store", play: "Jetzt bei Google Play", copied: "Code kopiert",
+      b: ["Installiere Marge und melde dich an.", "Füge deinen ersten Artikel hinzu.", "Tippe in den Einstellungen auf „Hast du einen Code?“ und gib ihn ein."],
+      terms: "Für neue Mitglieder in ihrer ersten Woche, bevor sie einen Plan wählen. Der Monat braucht eine Karte und verlängert sich zum Store-Preis, wenn du nicht kündigst.",
+      priv: "Datenschutz", back: "Über Marge", skip: "Zum Inhalt springen"
+    },
+    pt: {
+      title: "O seu convite para a Marge", h: "Tem um convite para a Marge.", tag: "A Marge mostra aos revendedores o lucro real depois das taxas.",
+      no: "O código está na mensagem que recebeu.", lab: "O seu código: um mês de Marge Pro",
+      ios: "Transferir na App Store", play: "Disponível no Google Play", copied: "Código copiado",
+      b: ["Instale a Marge e inicie sessão.", "Adicione o seu primeiro artigo.", "Nas Definições, toque em “Tem um código?” e escreva-o."],
+      terms: "Para novos membros, na primeira semana e antes de escolher um plano. O mês pede um cartão e renova ao preço da loja, a não ser que cancele.",
+      priv: "Privacidade", back: "Sobre a Marge", skip: "Saltar para o conteúdo"
+    }
+  };
+
+  var q = new URLSearchParams(location.search);
+  // ?lang= is a testing override; visitors get their browser's language.
+  var base = (q.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
+  var L = S[base] || S.en;
+  function el(id) { return document.getElementById(id); }
+
+  document.documentElement.lang = S[base] ? base : "en";
+  document.title = L.title;
+  el("heading").textContent = L.h;
+  el("invite-lab").textContent = L.lab;
+  el("terms").textContent = L.terms;
+  el("priv").textContent = L.priv;
+  el("back").textContent = L.back;
+  document.querySelector(".skip-link").textContent = L.skip;
+  var lis = document.querySelectorAll("#detail li");
+  for (var i = 0; i < lis.length; i++) lis[i].textContent = L.b[i];
+
+  // /marge/r/<CODE>, the link the app shares, arrives here as ?c= through 404.html.
+  // The letters the server hands out: never I, O, 0 or 1. What a message app glued on behind them is dropped.
+  var found = /^\s*([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/.exec((q.get("c") || "").toUpperCase());
+  var valid = !!found, code = valid ? found[1] : "";
+  el("tag").textContent = valid ? L.tag : L.no;
+  if (valid) {
+    el("invite-code").textContent = code;
+    el("invite").hidden = false;
+  }
+
+  var primary = el("primary"), secondary = el("secondary");
+  var ios = primary.href, play = secondary.href;
+  var android = /Android/.test(navigator.userAgent || "");
+  primary.href = android ? play : ios; primary.textContent = android ? L.play : L.ios;
+  secondary.href = android ? ios : play; secondary.textContent = android ? L.ios : L.play;
+
+  // The code is on the clipboard when the store opens, ready to paste in the app.
+  function copyInvite(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (res, rej) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? res() : rej();
+    });
+  }
+  function onStore(ev) {
+    if (!valid) return;
+    var href = ev.currentTarget.href;
+    ev.preventDefault();
+    var went = false;
+    function go() { if (went) return; went = true; location.href = href; }
+    var timer = setTimeout(go, 150); // never hold anyone longer, copied or not
+    var p;
+    try { p = copyInvite(code); } catch (e) { p = Promise.reject(e); }
+    p.then(function () {
+      el("copied").textContent = L.copied;
+      el("copied").hidden = false;
+      clearTimeout(timer);
+      go();
+    }, function () { clearTimeout(timer); go(); });
+  }
+  primary.addEventListener("click", onStore);
+  secondary.addEventListener("click", onStore);
+})();
+</script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
