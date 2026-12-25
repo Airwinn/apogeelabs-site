@@ -52,7 +52,7 @@
 
       <div class="invite" id="invite" hidden>
         <p class="invite__lab" id="invite-lab">Your code: a month of Marge Pro</p>
-        <p class="invite__code" id="invite-code" style="user-select:all;-webkit-user-select:all"></p>
+        <p class="invite__code" id="invite-code" style="user-select:all;-webkit-user-select:all;font-size:clamp(1.6rem,8vw,2.4rem)"></p>
         <p class="invite__hint" id="copied" role="status" hidden></p>
       </div>
 
@@ -69,7 +69,7 @@
         </ol>
       </section>
 
-      <p class="fine" id="terms">For new members, in their first week. The month needs a card and renews at the store price unless you cancel.</p>
+      <p class="fine" id="terms">For new members, in their first week and before choosing a plan. The month needs a card and renews at the store price unless you cancel.</p>
       <p class="fine"><a id="priv" href="../privacy.html">Privacy</a> &middot; <a class="back" id="back" href="../">About Marge</a></p>
     </div>
   </div>
@@ -84,7 +84,7 @@
       no: "The code is in your friend's message.", lab: "Your code: a month of Marge Pro",
       ios: "Download on the App Store", play: "Get it on Google Play", copied: "Code copied",
       b: ["Install Marge and sign in.", "Add your first item.", "In Settings, tap “Have a code?” and type it."],
-      terms: "For new members, in their first week. The month needs a card and renews at the store price unless you cancel.",
+      terms: "For new members, in their first week and before choosing a plan. The month needs a card and renews at the store price unless you cancel.",
       priv: "Privacy", back: "About Marge", skip: "Skip to content"
     },
     fr: {
@@ -92,7 +92,7 @@
       no: "Le code est dans le message de votre ami.", lab: "Votre code : un mois de Marge Pro",
       ios: "Télécharger sur l'App Store", play: "Disponible sur Google Play", copied: "Code copié",
       b: ["Installez Marge et connectez-vous.", "Ajoutez votre premier article.", "Dans Réglages, touchez « Vous avez un code ? » et saisissez-le."],
-      terms: "Pour les nouveaux membres, pendant leur première semaine. Le mois demande une carte et se renouvelle au prix affiché sauf résiliation.",
+      terms: "Pour les nouveaux membres, pendant leur première semaine et avant de choisir une formule. Le mois demande une carte et se renouvelle au prix affiché sauf résiliation.",
       priv: "Confidentialité", back: "À propos de Marge", skip: "Aller au contenu"
     },
     es: {
@@ -100,7 +100,7 @@
       no: "El código está en el mensaje de tu amigo.", lab: "Tu código: un mes de Marge Pro",
       ios: "Descargar en el App Store", play: "Disponible en Google Play", copied: "Código copiado",
       b: ["Instala Marge e inicia sesión.", "Añade tu primer artículo.", "En Ajustes, toca «¿Tienes un código?» y escríbelo."],
-      terms: "Para miembros nuevos, durante su primera semana. El mes pide una tarjeta y se renueva al precio de la tienda salvo que canceles.",
+      terms: "Para miembros nuevos, durante su primera semana y antes de elegir un plan. El mes pide una tarjeta y se renueva al precio de la tienda salvo que canceles.",
       priv: "Privacidad", back: "Sobre Marge", skip: "Saltar al contenido"
     },
     de: {
@@ -108,15 +108,15 @@
       no: "Der Code steht in der Nachricht, die du bekommen hast.", lab: "Dein Code: ein Monat Marge Pro",
       ios: "Laden im App Store", play: "Jetzt bei Google Play", copied: "Code kopiert",
       b: ["Installiere Marge und melde dich an.", "Füge deinen ersten Artikel hinzu.", "Tippe in den Einstellungen auf „Hast du einen Code?“ und gib ihn ein."],
-      terms: "Für neue Mitglieder in ihrer ersten Woche. Der Monat braucht eine Karte und verlängert sich zum Store-Preis, wenn du nicht kündigst.",
+      terms: "Für neue Mitglieder in ihrer ersten Woche, bevor sie einen Plan wählen. Der Monat braucht eine Karte und verlängert sich zum Store-Preis, wenn du nicht kündigst.",
       priv: "Datenschutz", back: "Über Marge", skip: "Zum Inhalt springen"
     },
     pt: {
       title: "O seu convite para a Marge", h: "Tem um convite para a Marge.", tag: "A Marge mostra aos revendedores o lucro real depois das taxas.",
       no: "O código está na mensagem que recebeu.", lab: "O seu código: um mês de Marge Pro",
-      ios: "Transferir na App Store", play: "Obtém no Google Play", copied: "Código copiado",
+      ios: "Transferir na App Store", play: "Disponível no Google Play", copied: "Código copiado",
       b: ["Instale a Marge e inicie sessão.", "Adicione o seu primeiro artigo.", "Nas Definições, toque em “Tem um código?” e escreva-o."],
-      terms: "Para novos membros, na primeira semana. O mês pede um cartão e renova ao preço da loja, a não ser que cancele.",
+      terms: "Para novos membros, na primeira semana e antes de escolher um plano. O mês pede um cartão e renova ao preço da loja, a não ser que cancele.",
       priv: "Privacidade", back: "Sobre a Marge", skip: "Saltar para o conteúdo"
     }
   };
@@ -139,9 +139,9 @@
   for (var i = 0; i < lis.length; i++) lis[i].textContent = L.b[i];
 
   // /marge/r/<CODE>, the link the app shares, arrives here as ?c= through 404.html.
-  // The letters the server hands out: never I, O, 0 or 1.
-  var code = (q.get("c") || "").toUpperCase();
-  var valid = /^[A-HJ-NP-Z2-9]{8}$/.test(code);
+  // The letters the server hands out: never I, O, 0 or 1. What a message app glued on behind them is dropped.
+  var found = /^\s*([A-HJ-NP-Z2-9]{8})(?![A-Z0-9])/.exec((q.get("c") || "").toUpperCase());
+  var valid = !!found, code = valid ? found[1] : "";
   el("tag").textContent = valid ? L.tag : L.no;
   if (valid) {
     el("invite-code").textContent = code;
