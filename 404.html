@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found. Apogee Labs</title>
+<script>
+// The link Marge's "Invite friends" shares. GitHub Pages has no routes, so the code is handed on here.
+var invite = /^\/marge\/r\/([A-HJ-NP-Z2-9]{8})\/?$/i.exec(location.pathname);
+if (invite) location.replace("/marge/r/?c=" + invite[1].toUpperCase());
+</script>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
