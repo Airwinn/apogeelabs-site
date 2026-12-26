@@ -136,6 +136,6 @@ export function ebayPage() {
       [`How much are eBay fees on trading cards?`, `Trading cards, card games and comic books pay 13.25% up to $7,500, and 12.35% up to $2,500 with a Basic Store or higher, plus the per-order fee. A ${usd(5000)} card with ${TAX}% sales tax pays ${usd(fee("cards", "none", 5000))}, or ${usd(fee("cards", "basic", 5000))} with the Store. eBay's own example is a $9,500 card: ${usd(fee("cards", "none", 950000))}.`],
       [`How much are eBay fees on sneakers?`, `Athletic shoes pay 8% with no per-order fee when the total is $150.00 or more, and 13.6% + $0.40 below that. A ${usd(20000)} pair with ${TAX}% sales tax pays ${usd(fee("sneakers", "none", 20000))}; a ${usd(10000)} pair pays ${usd(fee("sneakers", "none", 10000))}. With a Basic Store or higher the rates are 7% and 12.7%.`],
     ],
-    appNote: `Marge's own eBay preset is 13.6% + $0.40 ($0.30 at $10.00 or less), and there is one for eBay sneakers. The app has no category or Store picker, so for a handbag, a trading card or a Store rate, copy the fee from this page or from your eBay order.`,
+    appNote: `Marge fills in the eBay fee from the item's category: sneakers, trading cards, media, bags, jewelry and watches have their own rate, and the rest is 13.6% + $0.40 ($0.30 at $10.00 or less). The app has no Store picker, so for a Store rate, copy the fee from this page or from your eBay order.`,
   };
 }
