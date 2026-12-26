@@ -60,7 +60,7 @@ const o = ebayOut({ cat: "most", store: "none", sale: 10000, ship: 0, tax: 6, co
 eq("$100 example", [o.fee, o.other, o.profit].join(), "$14.82,$13.86,$46.68");
 for (const [k, v] of Object.entries(o)) if (k !== "how") eq("static output " + k, html.includes(`id="e-${k}">${v}<`), true);
 eq("Basic Store pays for itself", html.includes("about $3,106 of") && html.includes("about $2,439."), true);
-eq("no category picker claimed for the app", html.includes("The app has no category or Store picker"), true);
+eq("no Store picker claimed for the app", html.includes("The app has no Store picker"), true);
 eq("one table row for athletic shoes", html.split("<td>Athletic shoes").length - 1, 1);
 eq("graphics cards have a row", html.includes("graphics cards and other computer parts"), true);
 
