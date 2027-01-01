@@ -44,7 +44,7 @@
     <div class="card" style="width:min(100%, 720px); text-align:left">
       <p class="eyebrow" style="text-align:center">Marge</p>
       <h1 style="text-align:center; font-size:clamp(1.8rem, 6vw, 2.4rem)">Privacy Policy</h1>
-      <p class="sub" style="text-align:center">Last updated 22 December 2026. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
+      <p class="sub" style="text-align:center">Last updated 1 January 2027. Questions: <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>.</p>
       <section class="detail" style="border-top:none">
 <div class="wrap">
   
@@ -73,13 +73,14 @@
       account. With Sign in with Apple you may use Apple’s “Hide My Email” relay.</li>
     <li>We may email you about your account, for example service problems or changes to your plan; you can opt out at any time by replying STOP to any such email or writing to hello@apogeelabs.org.</li>
     <li>Your <strong>flips, sales, expenses, mileage trips and goal</strong> are mirrored to our database (hosted by Supabase) so they can sync
-      to your other devices. Each row is tied to your account and protected by row-level security, so only
-      you can read it.</li>
+      to your other devices. Each row is tied to your account and protected by row-level security, so no
+      other user can read it.</li>
     <li>Item <strong>photos stay on each device</strong> and are not synced. Only an AI feature you use sends one (section 2).</li>
   </ul>
   <p>You can <strong>delete your account</strong> at any time from Settings → Account → Delete account. This
   permanently removes your account and the data it synced to our server, and the app wipes its copy on this
-  device. Copies on your other devices stay there until you delete them or the app. A few code, invite,
+  device. Your account is gone from our weekly safety copies within 30 days (section 6). Copies on your other
+  devices stay there until you delete them or the app. A few code, invite,
   purchase and AI allowance records stay (section 6).</p>
       </section>
       <section class="detail">
@@ -293,7 +294,8 @@
       <section class="detail">
 <h2 id="retention">6. Data retention</h2>
   <p>Your inventory: kept on your device until you delete it or uninstall the app. If you sign in, your synced
-  data is kept on our server until you delete it or delete your account. AI/lookup content, including the text
+  data is kept on our server until you delete your account. What you delete in the app stays there until then, marked
+  as deleted. AI/lookup content, including the text
   of what you said and the screenshots you send: not stored by us after the request completes. Your voice is
   never recorded. Usage limits: a count per account and feature per day (for codes, also per hashed IP
   address).</p>
@@ -310,6 +312,11 @@
   <p><strong>Erasure.</strong> You can ask us to erase them by writing to
   <a href="mailto:hello@apogeelabs.org">hello@apogeelabs.org</a>. We will, unless a legal duty, or an abuse case
   that is still open, means we must keep them. If so, we tell you which.</p>
+  <p><strong>Our weekly safety copy.</strong> Once a week we save a copy of our database on an encrypted drive that
+  only we hold, in case the database is damaged or lost. We use these copies for nothing else and delete each one within
+  30 days. Passwords are not in them. So a deleted account, or a record we erased for you, is gone from the copies within
+  30 days too. If restoring a copy ever brings a deleted account back, we delete it again. If we miss yours, write to
+  us.</p>
       </section>
       <section class="detail">
 <h2>7. Your rights</h2>
@@ -330,9 +337,9 @@
     <li><strong>Consent</strong>: sending a photo, screenshot or text to the AI, which you accept in the notice
       the app shows first, and usage statistics, which you allow or refuse when the app asks.</li>
     <li><strong>Legitimate interest</strong>: stopping abuse and fraud (hashed email, phone ID and IP address,
-      the kept records in section 6), keeping AI costs in check (usage limits), and keeping the app working
-      (crash reports). Crash reports are sent for as long as you use the app. If you object to them, write to
-      us.</li>
+      the kept records in section 6), keeping AI costs in check (usage limits), not losing your data (the
+      weekly safety copy in section 6), and keeping the app working (crash reports). Crash reports are sent for
+      as long as you use the app. If you object to them, write to us.</li>
   </ul>
       </section>
       <section class="detail">
@@ -343,7 +350,7 @@
       <section class="detail">
 <h2>9. Security</h2>
   <p>Requests to our servers use HTTPS. Secrets (such as the Google Gemini key) live only on the server, never in the
-  app. No method of transmission is 100% secure, but we keep the data we touch minimal and transient.</p>
+  app. No method of transmission is 100% secure, but we keep the data we touch minimal.</p>
       </section>
       <section class="detail">
 <h2>10. Changes</h2>
